@@ -8,6 +8,9 @@
     "dark": "#0D47A1"
   },
   "favicon": "/logo/favicon.svg",
+  "icons": {
+    "library": "lucide"
+  },
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg",
