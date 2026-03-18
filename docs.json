@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "prism",
+  "theme": "maple",
   "name": "Finance Context",
   "colors": {
     "primary": "#0D47A1",
