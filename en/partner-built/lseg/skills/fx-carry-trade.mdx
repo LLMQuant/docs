@@ -15,7 +15,9 @@ Carry trades are fundamentally **short-volatility** strategies. They earn steady
 
 ## Why It Matters
 
-Carry is one of the most persistent risk premia in financial markets. Academic research shows that carry strategies have generated positive returns over long periods, making it a core building block for many macro hedge funds and FX desks. However, the returns are not free -- they compensate for the risk of sudden, large adverse moves.
+Carry is one of the most persistent risk premia in financial markets. Academic research shows that carry strategies have generated positive returns over long periods, making it a core building block for many macro hedge funds and FX desks. However, the returns are not free -- they compensate for the risk of sudden, large adverse moves ("crash risk").
+
+Understanding carry dynamics is essential for anyone trading FX, managing international portfolios, or analyzing currency risk. Even investors who do not explicitly trade carry are exposed to carry dynamics through their international equity and bond allocations.
 
 ## Key Concepts
 
@@ -24,10 +26,11 @@ Carry is one of the most persistent risk premia in financial markets. Academic r
 | **Forward Points** | The difference between the forward rate and the spot rate, reflecting the interest rate differential between two currencies |
 | **Annualized Carry** | The interest rate differential expressed as an annualized percentage return |
 | **Carry-to-Vol Ratio** | Annualized carry divided by ATM implied volatility -- the key risk-adjusted metric (>0.5 is generally attractive) |
-| **Risk Reversal** | The difference in implied vol between an out-of-the-money call and put at the same delta -- measures directional skew in the options market |
-| **Butterfly** | The difference between the average of out-of-the-money put and call vols and the ATM vol -- measures tail risk pricing |
+| **Risk Reversal** | The difference in implied vol between an OTM call and put at the same delta -- measures directional skew in the options market |
+| **Butterfly** | The average of OTM put and call vols minus ATM vol -- measures tail risk pricing |
 | **Funding Currency** | The low-interest-rate currency you borrow in (classic: JPY, CHF) |
 | **Target Currency** | The high-interest-rate currency you invest in (classic: AUD, NZD, EM currencies) |
+| **Realized Volatility** | The actual volatility observed in the spot rate, computed from historical price data |
 
 ## How It Works
 
@@ -39,6 +42,140 @@ Carry is one of the most persistent risk premia in financial markets. Academic r
   <Step title="Historical Context">Call `tscc_historical_pricing_summaries` for 1Y daily data. Assess 52-week range, trend, and positioning.</Step>
   <Step title="Synthesize">Combine into a carry profile with recommendation, carry-to-vol ratio, vol signals, and historical context.</Step>
 </Steps>
+
+## Worked Example: AUD/JPY Carry Trade Analysis
+
+### Step 1: Spot Rate
+
+| Field | Value |
+|-------|-------|
+| Pair | AUD/JPY |
+| Spot Mid | 98.45 |
+| Bid | 98.42 |
+| Ask | 98.48 |
+| Bid-Ask Spread | 6 pips (0.06%) |
+| Liquidity Assessment | Good (G10 cross, tight spread) |
+
+### Step 2: Forward Pricing (3-Month Tenor)
+
+| Field | Value |
+|-------|-------|
+| 3M Forward Points | -105 pips (forward discount on AUD) |
+| 3M Forward Rate | 97.40 |
+| Days to Settlement | 92 |
+| Annualized Carry | (98.45 - 97.40) / 98.45 x (365/92) = **4.23%** |
+
+### Step 3: Carry Term Structure
+
+| Tenor | Forward Points (pips) | Annualized Carry (%) | ATM Vol (%) | Carry-to-Vol |
+|-------|----------------------|---------------------|-------------|-------------|
+| 1M | -38 | 4.63% | 10.8% | 0.43 |
+| 3M | -105 | 4.23% | 11.2% | 0.38 |
+| 6M | -198 | 3.98% | 11.8% | 0.34 |
+| 1Y | -375 | 3.81% | 12.5% | 0.30 |
+
+**Optimal Tenor:** 1M offers the best carry-to-vol ratio (0.43), but shorter tenors have higher roll costs and require more frequent management. The 3M tenor (0.38) offers a reasonable balance of carry, risk, and management effort.
+
+**Assessment:** Carry-to-vol ratios below 0.5 across all tenors suggest the trade is marginally attractive at best. The 1M tenor barely clears the 0.4 threshold. In a low-vol environment with carry-to-vol above 0.5, this trade would be more compelling.
+
+### Step 4: Volatility Surface Analysis
+
+| Tenor | ATM Vol | 25d Put Vol | 25d Call Vol | 25d RR | 25d BF |
+|-------|---------|-------------|-------------|--------|--------|
+| 1M | 10.8% | 12.1% | 10.2% | -1.9% | 0.35% |
+| 3M | 11.2% | 12.8% | 10.5% | -2.3% | 0.55% |
+| 6M | 11.8% | 13.5% | 11.0% | -2.5% | 0.35% |
+| 1Y | 12.5% | 14.2% | 11.6% | -2.6% | 0.35% |
+
+**Risk Reversal Interpretation:** The negative risk reversal (puts more expensive than calls) indicates the market is pricing in more downside risk for AUD/JPY than upside. At -2.3% for the 3M, this is moderately bearish -- the options market is warning that a sell-off in AUD/JPY is more likely than a rally. This is a cautionary signal for carry traders.
+
+**Butterfly Interpretation:** The 3M butterfly of 0.55% is slightly elevated, suggesting the market prices modest tail risk. Not alarming, but worth monitoring.
+
+### Step 5: Historical Context
+
+| Metric | Value |
+|--------|-------|
+| Current Spot | 98.45 |
+| 52-Week High | 104.20 (Aug 2025) |
+| 52-Week Low | 88.50 (Mar 2025) |
+| Position in Range | 63rd percentile |
+| 1-Month Move | +2.8% |
+| 3-Month Move | -1.5% |
+| 6-Month Move | +5.2% |
+| 20-Day Realized Vol | 9.8% |
+| 60-Day Realized Vol | 10.5% |
+
+**Implied vs. Realized:** 3M implied vol (11.2%) is above 60-day realized vol (10.5%), meaning options are modestly rich. This slightly favors carry (the implied risk premium is higher than what has actually materialized).
+
+### Carry Trade Recommendation
+
+| Field | Value |
+|-------|-------|
+| Pair | Long AUD/JPY |
+| Direction | Long AUD, Short JPY |
+| Tenor | 3 months |
+| Annualized Carry | 4.23% |
+| Carry-to-Vol | 0.38 |
+| Skew Signal | Moderately bearish (RR = -2.3%) |
+| Conviction | **Low-Medium** |
+| Key Risks | BoJ policy shift (JPY strengthening), global risk-off event, China slowdown (AUD negative) |
+
+**Recommendation:** Marginal. The carry of 4.23% is reasonable but the carry-to-vol ratio of 0.38 is below the 0.5 threshold we prefer. The negative risk reversal adds caution -- the options market is pricing downside. Recommend a half-size position with a tight stop-loss (3% adverse move) rather than a full-size carry allocation.
+
+**Position Sizing:** For a $100M FX portfolio with 10% allocated to carry strategies ($10M), a half-size position would be $5M notional long AUD/JPY via 3-month forward.
+
+## Daily Workflow for FX Carry Analysis
+
+**Morning:** Pull spot rates and forward points for all monitored carry pairs. Update the carry-to-vol dashboard. Flag any pairs where carry-to-vol has crossed above 0.5 (potential entry) or below 0.3 (potential exit).
+
+**Mid-Day:** Check vol surface updates. Monitor risk reversal changes -- a sudden move toward more negative RR signals increasing downside risk and may warrant reducing carry positions.
+
+**End of Day:** Review the day's realized vol vs. implied vol. If realized vol is spiking above implied, the carry trade is becoming more dangerous. Assess whether stop-losses on existing positions need tightening.
+
+**Weekly:** Run a cross-sectional carry screen across all G10 and major EM pairs. Rank by carry-to-vol ratio. Identify the top 3 opportunities and the bottom 3 (pairs to avoid or short).
+
+## Practice Exercise
+
+Analyze the following carry trade opportunity:
+
+**USD/MXN (Long MXN -- earn Mexican rates, pay US rates)**
+
+| Data Point | Value |
+|------------|-------|
+| Spot | 17.25 |
+| 3M Forward Points | +0.42 (MXN forward premium = carry for long MXN) |
+| Mexican policy rate | 10.50% |
+| US policy rate | 4.50% |
+| 3M ATM Vol | 14.2% |
+| 25d Risk Reversal | -3.8% |
+| 52-week range | 16.20 - 19.80 |
+| Current position in range | 29th percentile (MXN is strong) |
+
+**Tasks:**
+1. Calculate the annualized carry for a long MXN/short USD position.
+2. Calculate the carry-to-vol ratio. Is it above or below the 0.5 threshold?
+3. Interpret the risk reversal of -3.8%. What does this tell you about market positioning?
+4. Given that MXN is at the 29th percentile of its range (near its strongest level in a year), what does this imply for the risk/reward of initiating a new carry trade?
+5. Draft a recommendation (initiate / avoid / wait) with position sizing guidance and stop-loss levels.
+6. What specific events or data releases should you monitor for this trade?
+
+## Common Mistakes
+
+1. **Ignoring the risk reversal.** A strongly negative risk reversal means the options market is pricing significant downside risk. Entering a carry trade against a negative RR signal is ignoring the market's warning.
+
+2. **Using the carry-to-vol ratio without a threshold.** A carry-to-vol of 0.2 is not "some carry" -- it is too low to compensate for the risk. Establish a minimum threshold (0.4-0.5 for G10, 0.6+ for EM) and stick to it.
+
+3. **Not considering the macro backdrop.** Carry trades perform best in low-vol, risk-on environments. Entering carry trades ahead of known risk events (elections, central bank meetings, geopolitical tensions) without adjusting position sizes is reckless.
+
+4. **Holding carry trades through risk-off events.** Carry trades are short-volatility -- they blow up during crises. Have clear stop-losses and the discipline to exit when vol spikes. The 2008 JPY carry trade unwind is the classic cautionary tale.
+
+5. **Confusing nominal carry with real carry.** A 10% carry in TRY looks attractive until you realize Turkish inflation is 40%+ -- the real carry is deeply negative. For EM carry trades, always assess the real (inflation-adjusted) interest rate differential.
+
+6. **Not monitoring central bank policy expectations.** Carry trades are bets on interest rate differentials persisting. If the high-rate central bank signals cuts or the low-rate central bank signals hikes, the carry can evaporate.
+
+7. **Over-concentrating in a single carry pair.** Diversify carry exposure across multiple pairs and regions. A portfolio of 5 carry trades with modest sizing per trade has better risk characteristics than a concentrated bet on one pair.
+
+8. **Forgetting about transaction costs for short tenors.** Rolling a 1-month carry trade 12 times a year incurs 12x the bid-ask spread. For narrow-carry pairs, transaction costs can consume a significant portion of the carry.
 
 ## How to Add to Your Local Context
 
@@ -55,3 +192,6 @@ Customize by adding your preferred carry pairs, risk limits, carry-to-vol thresh
 - Rising implied vol is the primary risk signal for carry trades
 - Consider the macro backdrop: carry trades perform best in low-vol, risk-on environments
 - For EM carry, assess sovereign credit risk and capital control risk separately
+- Diversify carry exposure across multiple pairs -- do not concentrate in a single trade
+- Have strict stop-losses and honor them -- the largest carry trade losses come from refusing to cut losing positions
+- Monitor central bank policy expectations continuously -- a surprise rate cut in the target currency kills the trade

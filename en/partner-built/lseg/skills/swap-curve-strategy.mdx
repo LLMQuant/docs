@@ -19,12 +19,12 @@ Swap curve analysis is the daily starting point for rates traders, portfolio man
 
 | Term | Definition |
 |------|-----------|
-| **Swap Rate** | The fixed rate in an interest rate swap that makes the contract's net present value zero at inception |
-| **Swap Spread** | Swap rate minus government bond yield at the same maturity -- measures credit/funding conditions in the banking system |
+| **Swap Rate** | The fixed rate in an interest rate swap that makes the contract's NPV zero at inception |
+| **Swap Spread** | Swap rate minus government bond yield at the same maturity -- measures credit/funding conditions |
 | **2s10s Slope** | 10-year swap rate minus 2-year swap rate -- the most common curve slope measure |
 | **Butterfly** | A three-legged trade (e.g., 2s5s10s) that expresses a view on curve curvature |
-| **DV01** | Dollar Value of 01 -- the P&L from a 1 basis point change in interest rates; used to size curve trades neutrally |
-| **Real Rate** | Nominal swap rate minus inflation breakeven rate -- indicates whether monetary policy is restrictive or accommodative |
+| **DV01** | Dollar Value of 01 -- the P&L from a 1bp rate change; used to size curve trades neutrally |
+| **Real Rate** | Nominal swap rate minus inflation breakeven -- indicates monetary policy stance |
 | **Carry and Roll-Down** | The return from holding a curve trade as time passes (carry from coupon/funding, roll-down from curve shape) |
 
 ## How It Works
@@ -37,6 +37,115 @@ Swap curve analysis is the daily starting point for rates traders, portfolio man
   <Step title="Compute Curve Metrics">From the swap curve: 2s10s slope, 5s30s slope, 2s5s10s butterfly. Classify curve shape (normal/flat/inverted/humped).</Step>
   <Step title="Synthesize">Combine into analysis with swap curve table, swap spreads, real rate decomposition, curve metrics, and trade recommendations with DV01-neutral sizing.</Step>
 </Steps>
+
+## Worked Example: USD Swap Curve Analysis
+
+### Swap Curve Table
+
+| Tenor | Swap Rate (%) | Govt Yield (%) | Swap Spread (bp) | DV01 ($/100K) | Inflation BE (%) | Real Rate (%) |
+|-------|-------------|----------------|-------------------|------|-------------------|---------------|
+| 2Y | 4.18% | 4.10% | +8bp | $196 | 2.35% | 1.83% |
+| 5Y | 4.02% | 3.95% | +7bp | $478 | 2.25% | 1.77% |
+| 7Y | 4.06% | 4.00% | +6bp | $650 | 2.22% | 1.84% |
+| 10Y | 4.08% | 4.05% | +3bp | $880 | 2.30% | 1.78% |
+| 20Y | 4.22% | 4.18% | +4bp | $1,520 | 2.28% | 1.94% |
+| 30Y | 4.28% | 4.30% | -2bp | $1,950 | 2.25% | 2.03% |
+
+### Curve Metrics
+
+| Metric | Current | 3M Ago | 6M Ago | 1Y Ago |
+|--------|---------|--------|--------|--------|
+| 2s10s slope (bp) | -10bp | -45bp | -80bp | -95bp |
+| 5s30s slope (bp) | +26bp | +18bp | +10bp | +5bp |
+| 2s5s10s butterfly (bp) | -10bp | -8bp | -5bp | -2bp |
+| Curve shape | **Mildly inverted / Flat** | Inverted | Deeply inverted | Deeply inverted |
+
+**Curve Shape Analysis:**
+- The 2s10s slope of -10bp represents a mildly inverted curve that has steepened dramatically from -95bp one year ago. This disinversion is driven primarily by the front end rallying (rate cuts priced in) while the long end remains anchored.
+- The 5s30s slope of +26bp and steepening trend suggest the long end is starting to price in fiscal premium (deficit concerns) or term premium normalization.
+- The negative butterfly (-10bp) indicates the belly (5Y) is rich relative to the wings (2Y and 10Y) -- the 5Y point is slightly lower than a straight line between 2Y and 10Y would imply.
+
+### Real Rate Decomposition
+
+| Tenor | Nominal Swap | Inflation BE | Real Rate | Signal |
+|-------|-------------|-------------|-----------|--------|
+| 2Y | 4.18% | 2.35% | 1.83% | Restrictive |
+| 5Y | 4.02% | 2.25% | 1.77% | Restrictive |
+| 10Y | 4.08% | 2.30% | 1.78% | Restrictive |
+| 30Y | 4.28% | 2.25% | 2.03% | Restrictive (highest real rate on the curve) |
+
+**Real Rate Commentary:** Real rates are restrictive across the curve (1.77-2.03%). The 30Y real rate of 2.03% is the highest on the curve, suggesting the market demands a significant term premium for long-duration exposure. This is consistent with fiscal deficit concerns and the unwinding of central bank bond holdings (QT).
+
+### Trade Recommendations
+
+**Trade 1: 2s10s Steepener (Continue the Disinversion)**
+
+| Parameter | Value |
+|-----------|-------|
+| Structure | Receive 2Y fixed, Pay 10Y fixed (steepener) |
+| DV01-Neutral Sizing | For $100K DV01: Receive $100K/$196 = 510 x $100K 2Y notional, Pay $100K/$880 = 114 x $100K 10Y notional. Simplified: $51M 2Y vs. $11.4M 10Y |
+| Current 2s10s | -10bp |
+| 3M Target | +15bp (steepening) |
+| Stop-Loss | -35bp (re-inversion) |
+| Est. 3M Carry | +$12K per $100K DV01 (receive higher 2Y rate, pay lower 10Y rate -- net positive) |
+| Est. 3M Roll-Down | +$8K (as the 2Y position ages, it rolls down the steep short-end of the curve) |
+| Breakeven | -30bp of additional inversion before losses exceed carry + roll-down |
+| **Thesis** | The Fed easing cycle will continue, pulling the front end lower, while the long end stays anchored by supply concerns and term premium. The 2s10s should steepen toward +25-50bp over the next 3-6 months, consistent with historical easing cycle patterns. |
+
+**Trade 2: 2s5s10s Butterfly (Sell the Rich Belly)**
+
+| Parameter | Value |
+|-----------|-------|
+| Structure | Pay 2Y, Receive 2x 5Y, Pay 10Y (sell the butterfly) |
+| Current butterfly | -10bp |
+| Target | +5bp (belly cheapens relative to wings) |
+| **Thesis** | The 5Y point is rich (negative butterfly) due to heavy hedging demand at the 5Y tenor from mortgage servicers and corporate bond hedgers. As the curve normalizes, the belly should cheapen. |
+
+## Daily Workflow for Swap Curve Analysis
+
+**Morning:** Pull swap rates at all standard tenors. Compute slopes and butterfly. Compare to prior day's levels. Note any significant moves (>3bp in slopes, >2bp in butterfly).
+
+**After Central Bank Communications:** Re-compute the curve and assess how the market's rate expectations have shifted. Pay particular attention to the front end (policy-sensitive) vs. the long end (term premium-sensitive).
+
+**Weekly:** Run the full analysis with government curve overlay, inflation decomposition, and swap spreads. Update trade recommendations.
+
+**Monthly:** Produce a comprehensive curve strategy report for the investment committee with historical context, current positioning, and forward recommendations.
+
+## Practice Exercise
+
+Analyze the EUR swap curve and identify a trade:
+
+| Tenor | EUR Swap Rate | German Bund Yield | EUR Inflation BE |
+|-------|-------------|------------------|-----------------|
+| 2Y | 2.65% | 2.45% | 2.15% |
+| 5Y | 2.55% | 2.35% | 2.10% |
+| 10Y | 2.50% | 2.30% | 2.05% |
+| 30Y | 2.70% | 2.55% | 2.00% |
+
+**Tasks:**
+1. Calculate swap spreads at each tenor. Are they normal or elevated?
+2. Calculate real rates at 2Y, 5Y, and 10Y. Is ECB policy accommodative or restrictive?
+3. Compute the 2s10s and 5s30s slopes. Classify the curve shape.
+4. Compare the EUR curve shape to the USD curve from the worked example. Which is more inverted?
+5. Design a DV01-neutral curve trade on the EUR swap curve with a clear thesis, target, and stop-loss.
+
+## Common Mistakes
+
+1. **Not DV01-weighting curve trades.** A 2s10s steepener with equal notional at both tenors is NOT DV01-neutral -- the 10Y leg has ~5x the DV01 of the 2Y leg. The trade must be sized so the dollar DV01 is equal on both legs.
+
+2. **Ignoring carry and roll-down.** A curve trade that looks attractive on a P&L basis but has negative carry will bleed money every day it is held. Always include carry and roll-down estimates.
+
+3. **Treating the swap curve and government curve as interchangeable.** Swap spreads can move independently of government yields. A steepening in the swap curve with flat government yields signals changing bank funding conditions, not changing rate expectations.
+
+4. **Not including real rate decomposition.** A steep nominal curve with flat real rates tells a different story than a steep nominal curve with steep real rates. The first signals rising inflation expectations; the second signals rising real growth expectations or term premium.
+
+5. **Over-concentrating on the 2s10s.** While the 2s10s is the most watched slope, other segments (3M-10Y, 5s30s) often provide better trading opportunities with less crowded positioning.
+
+6. **Assuming curve shape predicts the future.** An inverted curve signals recession risk but does not guarantee recession. Use curve signals as one input among many, not as a standalone forecast.
+
+7. **Not considering cross-market opportunities.** If the USD 2s10s is at -10bp and the EUR 2s10s is at -15bp, a relative value steepener (steepen USD vs. flatten EUR) may be more attractive than an outright position.
+
+8. **Forgetting about the delivery month for futures-based trades.** If implementing curve trades via futures (e.g., 2Y vs. 10Y Treasury futures), account for roll costs and CTD dynamics.
 
 ## How to Add to Your Local Context
 
@@ -51,5 +160,8 @@ Customize by adding your firm's historical curve metrics, preferred trade struct
 - Always include DV01-neutral sizing for trade recommendations -- a steepener without sizing guidance is incomplete
 - Include carry and roll-down estimates for any trade recommendation
 - Compare current curve metrics to historical ranges to assess relative value
-- Real rate decomposition adds critical context -- a steep nominal curve with flat real rates tells a different story than a steep nominal curve with steep real rates
+- Real rate decomposition adds critical context -- a steep nominal curve with flat real rates tells a different story than steep real rates
 - For cross-currency analysis, compare swap curves across currencies to identify relative opportunities
+- Track the transition from inverted to steepening curves -- this is historically the highest-signal period for macro regime change
+- Monitor swap spreads independently -- they reflect banking system stress, not just rate expectations
+- Always state the thesis in 1-2 sentences -- what is the macro view driving the trade?

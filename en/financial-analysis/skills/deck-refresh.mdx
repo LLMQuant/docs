@@ -15,7 +15,150 @@ At first glance, this seems simple: just find-and-replace the old numbers with n
 - **Some numbers are derived from others.** If revenue changed from $485M to $512M, then the "+15% YoY" growth rate that appeared next to it is now wrong. So is the "12% market share" that was calculated from revenue divided by market size.
 - **Formatting must be preserved exactly.** The deck's existing fonts, colors, layout, and style are correct by definition. A refresh that changes the visual appearance of slides -- even subtly -- creates re-work.
 
+**Worked example:** Suppose you are refreshing a 30-slide sector overview deck with Q4 earnings data. The old revenue figure for CompanyA is $485M. Here is where that number hides:
+
+| Location | Format | How It Appears |
+|----------|--------|---------------|
+| Slide 3, text box | Dollar with suffix | "$485M" |
+| Slide 5, bar chart label | Number only | "485" |
+| Slide 5, bar chart data | Hidden in data table | 485 |
+| Slide 8, comps table | Dollar with suffix | "$485M" |
+| Slide 12, footnote | Written out | "$485.0 million" |
+| Slide 15, comparison text | Embedded in sentence | "CompanyA's $485M in revenue exceeds..." |
+| Slide 18, growth calc | Derived | "+15% YoY" (based on $485M / $421M - 1) |
+| Slide 20, market share | Derived | "12%" (based on $485M / $4,000M TAM) |
+
+A simple find-and-replace of "$485M" catches slides 3, 8, and possibly 15. It misses the chart data (slide 5), the footnote variant (slide 12), and -- most dangerously -- the derived numbers (slides 18 and 20) that are now stale.
+
 This skill handles deck refreshes as a four-phase process: get the data, find every instance, present the plan for approval, then execute.
+
+## Detailed Worked Example
+
+Let us walk through a complete deck refresh for a quarterly sector overview.
+
+<Steps>
+  <Step title="Phase 1: Get the Data Mapping">
+    The user provides the update: "Q4 numbers are in. Here are the changes:"
+
+    ```
+    CompanyA Revenue: $485M -> $512M
+    CompanyA EBITDA:  $120M -> $135M
+    CompanyB Revenue: $320M -> $338M
+    CompanyB EBITDA:  $80M  -> $87M
+    Market cap updates: CompanyA $3.2B -> $3.5B, CompanyB $1.8B -> $1.9B
+    Stock prices: CompanyA $45.20 -> $49.80, CompanyB $28.50 -> $30.10
+    ```
+
+    **Clarifying questions to ask:**
+    1. Should derived numbers (growth rates, margins, market share) be recalculated automatically, or left for manual review?
+    2. Should the "As of" date on the cover and data slides be updated?
+    3. Are there any narrative changes needed, or just numbers?
+    4. User answers: "Recalculate growth rates and margins. Update the As-of date to December 31, 2024. Flag any narrative that might be inconsistent."
+  </Step>
+  <Step title="Phase 2: Find Every Instance">
+    Read every slide and catalog all instances:
+
+    ```
+    CompanyA Revenue $485M -> $512M:
+      Slide 3  -- Text box: "CompanyA reported $485M in FY2024 revenue"
+      Slide 5  -- Bar chart label: "485"
+      Slide 5  -- Chart data source: 485 (drives the bar height)
+      Slide 8  -- Comps table cell: "$485M"
+      Slide 12 -- Footnote: "$485.0 million in FY24 revenue"
+      Slide 15 -- Body text: "CompanyA's $485M revenue"
+
+    CompanyA EBITDA $120M -> $135M:
+      Slide 3  -- Text box: "EBITDA of $120M"
+      Slide 8  -- Comps table cell: "$120M"
+      Slide 9  -- Chart data source: 120
+
+    DERIVED -- FLAGGED for recalculation:
+      Slide 3  -- "24.7% EBITDA margin" (was $120/$485 = 24.7%)
+                  New: $135/$512 = 26.4%
+      Slide 3  -- "+15% YoY revenue growth" (was $485/$421 - 1)
+                  New: $512/$421 - 1 = 21.6%  [OR $512/$485 = 5.6% QoQ?]
+                  NEEDS CLARIFICATION: Is the base year still $421M?
+      Slide 18 -- "12% market share" (was $485/$4,000)
+                  New: $512/$4,000 = 12.8%
+                  NEEDS CLARIFICATION: Did the TAM change too?
+
+    CompanyA Market Cap $3.2B -> $3.5B:
+      Slide 8  -- Comps table: "$3,200M"
+      Slide 10 -- EV calculation: uses $3,200M
+
+    DERIVED from market cap change:
+      Slide 8  -- Enterprise Value (changes if debt unchanged)
+      Slide 8  -- EV/Revenue, EV/EBITDA multiples (both numerator and
+                  denominator changed)
+
+    "As of" dates:
+      Slide 1  -- Cover: "As of September 30, 2024"
+      Slide 8  -- Comps header: "Data as of Q3 2024"
+      Slide 20 -- Footer: "Market data as of 9/30/2024"
+    ```
+  </Step>
+  <Step title="Phase 3: Present the Plan">
+    Show the complete change list to the user before editing:
+
+    ```
+    PRIMARY CHANGES (from your mapping):
+    1. CompanyA Revenue: $485M -> $512M (6 locations across 5 slides)
+    2. CompanyA EBITDA: $120M -> $135M (3 locations across 3 slides)
+    3. CompanyB Revenue: $320M -> $338M (4 locations)
+    4. CompanyB EBITDA: $80M -> $87M (3 locations)
+    5. CompanyA Mkt Cap: $3.2B -> $3.5B (2 locations)
+    6. CompanyB Mkt Cap: $1.8B -> $1.9B (2 locations)
+    7. Stock prices updated (2 locations each)
+    8. All "As of" dates -> "December 31, 2024" (3 locations)
+
+    DERIVED CHANGES (recalculated per your instructions):
+    9.  CompanyA EBITDA margin: 24.7% -> 26.4% (Slide 3)
+    10. CompanyA EV: recalculated from new mkt cap (Slide 8)
+    11. CompanyA EV/Revenue: recalculated (Slide 8)
+    12. CompanyA EV/EBITDA: recalculated (Slide 8)
+    13. CompanyB equivalent derived metrics recalculated
+
+    FLAGGED -- NEEDS YOUR INPUT:
+    14. Slide 3 -- "+15% YoY revenue growth"
+        Is the base year still $421M? If so, new growth = 21.6%
+    15. Slide 18 -- "12% market share"
+        Did the TAM change from $4,000M? If not, new share = 12.8%
+    16. Slide 3 -- Narrative says "stable margins" but margins expanded
+        from 24.7% to 26.4%. Should this be updated?
+
+    Total: 28 value changes + 3 items needing your input
+    Proceed as shown? Or revise the mapping first?
+    ```
+  </Step>
+  <Step title="Phase 4: Execute and Report">
+    After user approval (including answers to the 3 flagged items), execute each change:
+
+    - Match the deck's style for each location. If slide 12 uses "$485.0 million" format, the replacement is "$512.0 million" -- not "$512M".
+    - For chart data, update both the data source and the label.
+    - For the comps table, update raw inputs and let formulas recalculate multiples (if the deck has live Excel links) or update the computed values directly (if the values are pasted).
+
+    **Post-edit report:**
+    ```
+    Updated 31 values across 14 slides.
+
+    Changed:
+    - CompanyA Revenue: $485M -> $512M (6 instances)
+    - CompanyA EBITDA: $120M -> $135M (3 instances)
+    - CompanyA EBITDA Margin: 24.7% -> 26.4% (1 instance)
+    - CompanyA YoY Growth: +15% -> +21.6% (1 instance, base confirmed at $421M)
+    - CompanyA Market Share: 12% -> 12.8% (1 instance, TAM confirmed at $4B)
+    - [CompanyB changes listed similarly]
+    - All "As of" dates updated to December 31, 2024
+
+    Still flagged -- NOT changed:
+    - Slide 3 narrative "stable margins" -- user chose to update to
+      "margins expanded to 26.4% from 24.7% in the prior year"
+      (revised separately after this refresh)
+
+    Visual check: No text overflow detected. All charts render correctly.
+    ```
+  </Step>
+</Steps>
 
 ## Why It Matters
 
@@ -36,6 +179,8 @@ The risk of doing this poorly is the same as having errors in the original deck:
 | **Derived Numbers** | Values calculated from the primary numbers being updated (growth rates, market share, margins). | These need to be flagged because they may be stale after the primary numbers change. |
 | **Unit Variants** | Different representations of the same number ($485M, $485MM, $485 million, 485). | All variants must be found and updated. Missing one creates an inconsistency. |
 | **Approval Gate** | The step where Claude presents the full change plan before editing anything. | Prevents wrong changes. Much easier to review a plan than to undo edits across 30 slides. |
+| **Chart Source Data** | The underlying data table that drives a chart's visual representation (bar heights, line positions). | Updating only the label without updating the source data creates a chart that visually misrepresents the numbers. |
+| **Style Matching** | Ensuring the replacement value uses the same format as the original (font, size, color, unit convention). | A refresh that changes "$485M" in 14pt navy bold to "$512M" in 12pt black regular introduces a visual inconsistency. |
 
 ## How It Works
 
@@ -70,26 +215,147 @@ Read every slide and find every instance of each old value, including all varian
 
 ### Phase 3: Present the Plan and Get Approval
 
-Show the full change list before editing anything:
-
-```
-$485M to $512M (Revenue)
-  Slide 3  -- Title box: "Revenue grew to $485M"
-  Slide 8  -- Chart axis label: "485"
-  Slide 15 -- Footnote: "$485.0 million in FY24 revenue"
-
-FLAGGED -- possibly derived, not in your mapping:
-  Slide 3  -- "+15% YoY" (growth rate -- stale if base year didn't change?)
-  Slide 7  -- "12% market share" (was this computed from $485M / market size?)
-```
-
-<Tip>
-  The FLAGGED section is where this skill earns its keep. You are not just executing find-replace -- you are catching the second-order effects the user would have missed at 11pm.
-</Tip>
+Show the full change list before editing anything. Include a FLAGGED section for derived numbers that may be stale but are not in the user's mapping. This is where the skill earns its value -- catching the second-order effects the user would have missed.
 
 ### Phase 4: Execute and Report
 
 Make the smallest edit that accomplishes each change. Do not reformat anything you did not need to touch. After editing, report what happened and what was not changed.
+
+## Common Mistakes
+
+<Accordion title="1. Updating labels but not chart source data">
+  **The mistake:** Changing the chart label from "$485M" to "$512M" but leaving the underlying data at 485. The label now says $512M but the bar still shows the height of $485M.
+
+  **Why it happens:** Labels are visible text that is easy to edit. Source data requires opening the chart's data table, which is an extra step.
+
+  **The fix:** For every chart that contains updated values, verify both the label AND the underlying data. The bar height, line position, or pie slice size must reflect the new number, not just the annotation.
+</Accordion>
+
+<Accordion title="2. Skipping the approval gate">
+  **The mistake:** Immediately executing changes without showing the plan first. The user discovers that 3 of the 15 changes were wrong and now needs to undo them across multiple slides.
+
+  **Why it happens:** The changes seem straightforward and the approval step feels like unnecessary overhead.
+
+  **The fix:** Never skip the approval gate. Reviewing the change plan takes 2 minutes. Re-doing 30 slides of wrong edits takes hours. The FLAGGED section is especially important -- it surfaces derived numbers the user may not have thought of.
+</Accordion>
+
+<Accordion title="3. Matching the mapping's style instead of the deck's style">
+  **The mistake:** The user's mapping says "$512M" but the deck uses "$MM" convention (e.g., "$485MM"). The refresh writes "$512M", creating a formatting inconsistency.
+
+  **Why it happens:** The natural instinct is to use the format provided by the user.
+
+  **The fix:** Match the deck's existing style, not the mapping. If the deck says "$485MM", the replacement should be "$512MM". If the deck says "$485.0 million", the replacement should be "$512.0 million". Values change; style stays.
+</Accordion>
+
+<Accordion title="4. Not checking for text overflow">
+  **The mistake:** A number that got longer ($9.8M to $10.2M, or $485M to $1,205M) overflows its text box or pushes a table column past its boundary.
+
+  **Why it happens:** The text box was sized for the original number. Longer numbers do not fit.
+
+  **The fix:** After making changes, visually verify that every updated value fits within its container. Pay special attention to numbers that gained a digit (going from 3 digits to 4, or from millions to billions).
+</Accordion>
+
+<Accordion title="5. Silently rewriting narrative text">
+  **The mistake:** A slide's narrative says "margins compressed" but the new numbers show margins expanding. The refresh silently rewrites the narrative to "margins expanded" without flagging the change.
+
+  **Why it happens:** The AI tries to be helpful by fixing the inconsistency.
+
+  **The fix:** Flag narrative inconsistencies for the user but do NOT silently rewrite them. The user may want to rewrite the narrative differently, or there may be context you do not have (e.g., "margins compressed" might refer to a specific quarter, not the full year).
+</Accordion>
+
+<Accordion title="6. Forgetting to update "As of" dates">
+  **The mistake:** All financial figures are updated to Q4 data but the cover slide still says "As of September 30, 2024" and the comps header still says "Q3 2024."
+
+  **Why it happens:** Dates are not in the value mapping because they are metadata, not financial data.
+
+  **The fix:** Always include "As of" dates in the refresh scope. Check the cover slide, data section headers, chart footnotes, and any date references in the body text. If the data is now Q4, every date reference should say Q4.
+</Accordion>
+
+<Accordion title="7. Only checking text boxes and missing table cells">
+  **The mistake:** The text box on slide 3 is updated but the same number in a table on slide 8 is missed.
+
+  **Why it happens:** Text boxes are prominent. Table cells are dense and easy to overlook, especially in a 10-column comps table.
+
+  **The fix:** Build a complete location list during Phase 2 that covers all container types: text boxes, table cells, chart labels, chart data, footnotes, and speaker notes. Do not start editing until the location list is complete.
+</Accordion>
+
+<Accordion title="8. Not flagging stale derived numbers">
+  **The mistake:** Revenue is updated from $485M to $512M, but the "+15% YoY growth" on the same slide is left unchanged. The growth rate is now wrong.
+
+  **Why it happens:** The growth rate was not in the user's mapping, so it was not touched.
+
+  **The fix:** The FLAGGED section in Phase 3 exists precisely for this. Every number that sits adjacent to an updated primary number should be checked: Is it derived from the primary number? If so, flag it. Even if the user asked you not to recalculate derived numbers, flag them so the user can review them manually.
+</Accordion>
+
+## Daily Workflow
+
+<Accordion title="Scenario 1: Quarterly Comps Roll">
+  It is the first week of February. Q4 earnings are in for your sector coverage. You need to refresh the comps table in the standard sector deck with updated financials and market data.
+
+  **Workflow:**
+  1. Pull updated LTM financials from FactSet/Bloomberg for all companies in the comps table
+  2. Build the value mapping: old Q3 LTM figures to new Q4 LTM figures for each company
+  3. Update stock prices, market caps, and enterprise values as of the latest trading day
+  4. Find every instance of each old value in the deck (comps slides, financial summary slides, footnotes)
+  5. Flag all derived metrics: multiples will change because both EV (numerator) and EBITDA (denominator) changed
+  6. Present the plan -- typically 50-100 individual value changes across 8-12 slides
+  7. Execute after approval
+  8. Update the "As of" date on the cover and all data slides
+</Accordion>
+
+<Accordion title="Scenario 2: Deal Process Update">
+  Your M&A deal team is 6 weeks into a sell-side process. The client's preliminary Q4 results are in and better than expected. The MD wants the CIM financial pages updated before sending to the next round of buyers.
+
+  **Workflow:**
+  1. Receive the updated financial data from the client (revenue, EBITDA, margins, key KPIs)
+  2. Build the value mapping: Q3 figures to preliminary Q4 figures
+  3. Identify all slides in the CIM that reference the updated figures (typically 8-15 slides in a 50-page CIM)
+  4. Flag derived metrics: growth rates, margins, year-over-year comparisons, management projections that were based on the old run-rate
+  5. Flag narrative text that references the old performance ("FY2024 revenue is tracking to $485M" needs to become "FY2024 revenue was $512M")
+  6. Present the plan to the deal team for approval -- CIM updates are particularly sensitive because buyers rely on this data
+  7. Execute and provide a change log for the team's records
+</Accordion>
+
+<Accordion title="Scenario 3: Monthly Board Materials Refresh">
+  The CFO's office sends you updated KPIs every month. You need to refresh the standard 15-slide board deck with the latest month's data.
+
+  **Workflow:**
+  1. Receive the monthly data package (revenue, bookings, pipeline, headcount, burn rate, cash balance)
+  2. Map each KPI from last month's value to this month's value
+  3. Update all instances across the board deck
+  4. Recalculate trend metrics (3-month trailing average, month-over-month growth)
+  5. Update all charts -- both labels and source data
+  6. Check that all conditional formatting (green/yellow/red indicators) reflects the new values
+  7. Update the date on the cover slide
+  8. Send to the CFO's office for review before the board meeting
+</Accordion>
+
+## Practice Exercise
+
+**Scenario:** You are refreshing a 20-slide pitch deck with the following changes:
+
+**Value Mapping:**
+| Metric | Old Value | New Value |
+|--------|-----------|-----------|
+| Target Revenue | $650M | $695M |
+| Target EBITDA | $130M | $148M |
+| Target Stock Price | $32.50 | $36.20 |
+| Target Market Cap | $4.1B | $4.5B |
+| Target Net Debt | $200M | $180M |
+| Peer A EV/EBITDA | 12.5x | 13.1x |
+| Peer B EV/EBITDA | 10.8x | 11.2x |
+| Peer Median EV/EBITDA | 11.5x | 12.0x |
+
+**Your tasks:**
+1. Calculate the derived changes: Target EBITDA margin (old and new), Target EV (old and new), Target EV/EBITDA (old and new)
+2. Identify all unit variants that need to be searched (e.g., "$650M", "$650MM", "$650 million", "650", "$0.65B")
+3. List the "As of" dates that need updating (assume the deck currently says "September 30, 2024" and should become "December 31, 2024")
+4. Identify potential narrative flags: if the deck says "trading at a discount to peers" based on the old 11.3x vs peer median 11.5x, check whether the relationship still holds with new numbers
+5. Calculate whether text overflow is likely: the target's EV went from ~$4.3B to ~$4.68B. Would "$4,300M" -> "$4,680M" overflow a text box sized for the original?
+
+<Tip>
+  The Target EV calculation: Old EV = $4,100M market cap + $200M net debt = $4,300M. New EV = $4,500M + $180M = $4,680M. Old EV/EBITDA = $4,300M / $130M = 33.1x. New EV/EBITDA = $4,680M / $148M = 31.6x. The target's multiple actually decreased despite the stock price going up -- because EBITDA grew faster than EV. If the deck says "premium to peers" based on 33.1x vs 11.5x median, it is still true at 31.6x vs 12.0x, but the magnitude of the premium decreased. Flag this for the user.
+</Tip>
 
 ## How to Add to Your Local Context
 
@@ -124,8 +390,12 @@ Make the smallest edit that accomplishes each change. Do not reformat anything y
 
 ## Best Practices
 
-- **Never skip the approval gate.** Reviewing the change plan takes 2 minutes. Re-doing 30 slides of wrong edits takes hours.
-- **Match the deck's style, not the mapping.** If the deck uses "$MM" and the mapping says "$M", use "$MM". Values change; style stays.
-- **Check chart source data, not just labels.** Updating a chart label without updating the underlying data creates a chart that lies.
-- **Watch for overflow.** A number that got longer ($485M to $1,205M) might overflow its text box or push a table column width.
-- **Do not rewrite narratives.** If a slide's narrative no longer makes sense with new numbers ("margins compressed" but margins went up), flag it for the user. Do not silently rewrite it.
+<Warning>
+  These habits prevent the most common refresh errors:
+
+  - **Never skip the approval gate.** Reviewing the change plan takes 2 minutes. Re-doing 30 slides of wrong edits takes hours.
+  - **Match the deck's style, not the mapping.** If the deck uses "$MM" and the mapping says "$M", use "$MM". Values change; style stays.
+  - **Check chart source data, not just labels.** Updating a chart label without updating the underlying data creates a chart that lies.
+  - **Watch for overflow.** A number that got longer ($485M to $1,205M) might overflow its text box or push a table column width.
+  - **Do not rewrite narratives.** If a slide's narrative no longer makes sense with new numbers ("margins compressed" but margins went up), flag it for the user. Do not silently rewrite it.
+</Warning>

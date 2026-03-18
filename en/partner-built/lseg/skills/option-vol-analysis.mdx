@@ -25,13 +25,14 @@ Volatility analysis is the foundation of every options trading strategy. Whether
 | **Implied Volatility (IV)** | The market's expectation of future volatility, derived from current option prices |
 | **Realized Volatility (RV)** | Historical volatility calculated from actual price movements (typically close-to-close) |
 | **Vol Premium** | IV minus RV -- positive means options are expensive; negative means cheap |
-| **Delta** | How much the option price changes for a $1 move in the underlying (ranges from 0 to 1 for calls, -1 to 0 for puts) |
-| **Gamma** | How much delta changes for a $1 move in the underlying -- measures the "acceleration" of the option |
+| **Delta** | How much the option price changes for a $1 move in the underlying (0 to 1 for calls, -1 to 0 for puts) |
+| **Gamma** | How much delta changes for a $1 move -- measures the "acceleration" of the option |
 | **Vega** | How much the option price changes for a 1% change in implied volatility |
-| **Theta** | How much the option price decays per day as time passes -- the cost of holding an option |
-| **Risk Reversal (RR)** | The difference in IV between an OTM call and an OTM put at the same delta -- measures directional skew |
-| **Butterfly (BF)** | The average of OTM put and call vols minus ATM vol -- measures smile curvature / tail risk pricing |
-| **SABR Model** | A stochastic volatility model commonly used to fit and interpolate FX vol surfaces |
+| **Theta** | How much the option price decays per day as time passes |
+| **Risk Reversal (RR)** | IV difference between OTM call and OTM put at same delta -- measures directional skew |
+| **Butterfly (BF)** | Average of OTM put and call vols minus ATM vol -- measures smile curvature / tail risk pricing |
+| **SABR Model** | A stochastic volatility model commonly used to fit and interpolate vol surfaces |
+| **Vol Regime** | Classification of the current vol environment: low (<15%), normal (15-20%), elevated (20-30%), crisis (>30%) for equities |
 
 ## How It Works
 
@@ -43,6 +44,130 @@ Volatility analysis is the foundation of every options trading strategy. Whether
   <Step title="Realized Vol Computation">From historical prices, compute close-to-close realized vol over 20-day, 60-day, and 90-day windows. Compare to matching implied vol tenors.</Step>
   <Step title="Synthesize">Combine surface shape, Greeks, and IV-vs-RV comparison into a vol assessment with strategy recommendations.</Step>
 </Steps>
+
+## Worked Example: S&P 500 Volatility Analysis
+
+### Vol Surface Summary
+
+| Tenor | ATM Vol | 25d Put Vol | 25d Call Vol | 25d RR | 25d BF |
+|-------|---------|-------------|-------------|--------|--------|
+| 1W | 12.5% | 15.8% | 11.2% | -4.6% | 1.0% |
+| 1M | 14.2% | 17.5% | 12.8% | -4.7% | 0.85% |
+| 3M | 16.1% | 19.2% | 14.5% | -4.7% | 0.80% |
+| 6M | 17.3% | 20.1% | 15.8% | -4.3% | 0.65% |
+| 1Y | 18.5% | 21.0% | 17.0% | -4.0% | 0.50% |
+
+**Surface Shape Observations:**
+- **Term structure: Contango (upward sloping).** Longer-dated options are more expensive than shorter-dated ones. This is the normal state for equity vol -- it signals no immediate crisis but acknowledges that uncertainty compounds over time.
+- **Skew: Negative (puts more expensive than calls).** The 25d risk reversal of -4.7% at 1M means downside protection is priced at a premium. This is the structural norm for equity indices -- investors persistently bid up put protection.
+- **Butterfly: Modest (0.85% at 1M).** Tail risk pricing is moderate -- not elevated enough to signal crisis concerns.
+
+### Implied vs. Realized Comparison
+
+| Window | Realized Vol | Implied Vol (matching tenor) | Vol Premium (IV - RV) | Signal |
+|--------|-------------|------------------------------|--------------------|---------|
+| 20-day | 11.8% | 1M ATM: 14.2% | +2.4% | **Rich** -- options overpriced |
+| 60-day | 13.5% | 3M ATM: 16.1% | +2.6% | **Rich** |
+| 90-day | 14.2% | 6M ATM: 17.3% | +3.1% | **Rich** |
+
+**Assessment:** Options are moderately rich across all tenors. The vol premium of 2.4-3.1% suggests that selling vol (short options strategies) has positive expected value at current levels. However, the premium is not extreme -- in a low-vol environment, premiums of 3-5% are common and can persist.
+
+### Specific Option Pricing (1-Month ATM Options)
+
+**S&P 500 at 5,250. 1-Month expiry (30 days).**
+
+| Greek | ATM Call (5250 strike) | ATM Put (5250 strike) |
+|-------|----------------------|---------------------|
+| Premium | $78.50 ($1.50%) | $76.20 ($1.45%) |
+| Delta | 0.52 | -0.48 |
+| Gamma | 0.0012 | 0.0012 |
+| Vega | $8.45 per 1% vol move | $8.45 per 1% vol move |
+| Theta | -$2.85/day | -$2.65/day |
+| Implied Vol | 14.2% | 14.2% |
+
+**Greeks Interpretation:**
+- **Delta 0.52 / -0.48:** Slightly call-skewed delta (call delta > |put delta|) reflects the lognormal assumption and slight upward drift.
+- **Gamma 0.0012:** For every 1 S&P point move, delta changes by 0.12%. Gamma is highest for ATM, short-dated options.
+- **Vega $8.45:** A 1% increase in implied vol adds $8.45 to the option price. If IV drops from 14.2% to 12.2% (a 2% decline), the option loses $16.90 -- more than the $2.85/day theta decay.
+- **Theta -$2.85/day:** The ATM call loses $2.85 per day to time decay. Over 30 days, total theta decay is $85.50 -- exceeding the premium of $78.50 only because the option is expected to have intrinsic value if vol materializes.
+
+### Strategy Recommendations
+
+**Vol Regime: Low-Normal (14.2% ATM, 11.8% realized)**
+
+Given that IV is 2.4% above RV and the vol term structure is in contango (no near-term stress):
+
+1. **Iron Condor (Sell Vol, Collect Premium):**
+   - Sell 1M 5150 Put / Buy 5050 Put (100-point wide put spread)
+   - Sell 1M 5350 Call / Buy 5450 Call (100-point wide call spread)
+   - Net credit: ~$28 per spread
+   - Max loss: $72 per spread (100 - 28)
+   - Breakevens: 5122 (down 2.4%) and 5378 (up 2.4%)
+   - Probability of profit: ~68% (based on implied vol)
+   - **Rationale:** Vol premium of 2.4% favors selling. Iron condor profits from time decay and vol decline, with defined risk.
+
+2. **Put Spread (Hedge Portfolio):**
+   - Buy 1M 5100 Put / Sell 5000 Put
+   - Net debit: ~$18 per spread
+   - Max payout: $82 (at 5000 or below)
+   - Payout ratio: 4.6x
+   - **Rationale:** Cheap downside hedge given moderate skew pricing. Spending $18 to protect against a 3-5% decline has positive expected value if you believe tail risk is underpriced.
+
+3. **Calendar Spread (Sell Short-Dated, Buy Longer-Dated):**
+   - Sell 1M ATM straddle (vol 14.2%), Buy 3M ATM straddle (vol 16.1%)
+   - **Rationale:** Contango term structure means you collect net theta while maintaining vega exposure to longer-dated vol. Profits if realized vol stays low near-term but term structure steepens.
+
+## Daily Workflow for Vol Analysis
+
+**Pre-Market (8:00):** Pull overnight vol surface changes. Check for any significant events (earnings, macro data, geopolitical) that could affect vol. Note any changes in skew or term structure shape.
+
+**Market Open (9:30-10:00):** Compute the morning's realized vol (intraday or overnight gap). Compare to the implied vol for the front-month. If realized vol is spiking above implied, long-vol trades become more attractive.
+
+**Mid-Day:** Monitor vol surface evolution. Are skew and term structure shifting? Any unusual options flow (large block trades, unusual volume at specific strikes)?
+
+**Close (16:00):** Compute the day's close-to-close realized vol data point. Update the IV-vs-RV dashboard. Assess whether existing vol positions need adjustment based on the day's data.
+
+**Weekly:** Run the full vol analysis across all monitored underlyings. Rank by IV-RV premium. Identify the richest (best short-vol candidates) and cheapest (best long-vol candidates) options.
+
+## Practice Exercise
+
+**Underlying:** Tesla (TSLA) at $245.00
+**Earnings in 12 days**
+
+| Data | Value |
+|------|-------|
+| 1W ATM IV | 55.2% |
+| 1M ATM IV | 42.8% |
+| 3M ATM IV | 38.5% |
+| 25d RR (1M) | -8.5% |
+| 20-day realized vol | 35.2% |
+| 60-day realized vol | 38.8% |
+| Historical earnings day move (avg) | +/- 8.5% |
+
+**Tasks:**
+1. Describe the vol term structure shape. Is it in contango or backwardation? What does this signal?
+2. Calculate the vol premium at the 1M and 3M tenors. Are options rich or cheap?
+3. Interpret the -8.5% risk reversal. What does it tell you about market positioning?
+4. The 1W IV of 55.2% implies a 1-week move of about +/- 5.5%. Given the average earnings day move of 8.5%, is the 1W option pricing in enough or too little earnings risk?
+5. Design a pre-earnings options strategy for a trader who believes TSLA will beat earnings but wants defined risk. Include strike selection, expiry, Greeks profile, and max profit/loss.
+
+## Common Mistakes
+
+1. **Confusing IV level with vol premium.** An ATM vol of 25% is not "rich" in isolation. It is rich only if realized vol is 18%. Always compare implied to realized, not to some arbitrary absolute level.
+
+2. **Using the wrong RV window.** Comparing 1M implied vol to 20-day realized vol makes sense. Comparing 1M IV to 1-year realized vol does not -- the time horizons are mismatched.
+
+3. **Ignoring the vol surface shape.** ATM vol is just one point on the surface. Skew (puts vs. calls pricing), term structure (short vs. long-dated), and smile curvature (tail risk) all convey important information.
+
+4. **Selling vol without defined risk.** Selling naked options exposes you to unlimited losses. Always use spreads (iron condors, verticals) to define maximum loss.
+
+5. **Not accounting for upcoming events.** Vol should be higher before known events (earnings, Fed meetings, elections). A stock with IV of 30% two days before earnings is not "rich" -- it is pricing in a specific catalyst.
+
+6. **Treating all vol regimes the same.** Short-vol strategies work best in low-normal vol environments (VIX 12-18). In elevated vol (VIX 25+), selling options carries significantly more risk because large moves become more likely.
+
+7. **Ignoring gamma risk in short-dated options.** ATM options near expiry have very high gamma -- small moves in the underlying cause large delta changes. This makes short-dated short-vol positions particularly risky.
+
+8. **Not monitoring vega exposure.** Vega tells you how much your position makes or loses for each 1% move in IV. A position that is net short 50 vega per contract loses $50 for every 1% increase in IV -- this can overwhelm theta income during a vol spike.
 
 ## How to Add to Your Local Context
 
@@ -59,3 +184,6 @@ Customize by adding your firm's vol models, preferred strategies by vol regime, 
 - Skew direction matters: in equities, negative skew (puts more expensive than calls) is normal; a flattening of skew can signal changing risk perception
 - Term structure shape (backwardation vs. contango) indicates near-term vs. long-term uncertainty
 - Be explicit about the vol regime (low/normal/elevated/crisis) when making recommendations
+- Always define risk -- do not sell naked options
+- Account for known events (earnings, central bank meetings) when assessing whether vol is rich or cheap
+- Track the relationship between implied and realized vol over time -- persistent rich vol creates opportunities for systematic short-vol strategies

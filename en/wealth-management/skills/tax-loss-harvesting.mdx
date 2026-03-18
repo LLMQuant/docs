@@ -7,7 +7,7 @@ description: "Identify tax-loss harvesting opportunities, suggest replacement se
 
 Tax-loss harvesting (TLH) is a strategy where an investor intentionally sells investments that have declined in value to realize a capital loss for tax purposes. These realized losses can then offset realized capital gains elsewhere in the portfolio, directly reducing the investor's tax bill. If losses exceed gains in a given year, up to $3,000 can be deducted against ordinary income, with any remaining losses carrying forward indefinitely.
 
-The strategy works because of a key nuance in tax law: you can sell a losing investment to capture the tax benefit, then immediately reinvest the proceeds in a **similar but not identical** investment to maintain your market exposure. Your portfolio's risk and return characteristics remain essentially unchanged, but you have generated a tangible tax benefit. Over time, this "tax alpha" can add 1-2% per year in after-tax value -- one of the most reliable sources of advisor-generated value.
+The strategy works because of a key nuance in tax law: you can sell a losing investment to capture the tax benefit, then immediately reinvest the proceeds in a **similar but not identical** investment to maintain your market exposure. Your portfolio's risk and return characteristics remain essentially unchanged, but you have generated a tangible tax benefit. Over time, this "tax alpha" can add 0.5-1.5% per year in after-tax value -- one of the most reliable sources of advisor-generated value.
 
 The critical constraint is the **wash sale rule**: if you buy a "substantially identical" security within 30 days before or after selling at a loss, the IRS disallows the loss. This applies across ALL accounts in the household, including IRAs and Roth accounts, making coordination essential.
 
@@ -22,12 +22,13 @@ TLH also creates optionality: accumulated tax losses can offset gains from rebal
 | Term | Definition |
 |------|-----------|
 | **Unrealized Loss** | A decline in value that has not been "locked in" by selling -- it only becomes a tax benefit when the position is sold |
-| **Short-Term vs. Long-Term** | Losses on positions held <1 year are short-term (offset short-term gains taxed at ordinary income rates up to 37%); positions held >1 year are long-term (offset long-term gains taxed at 15-20%) |
+| **Short-Term vs. Long-Term** | Losses on positions held <1 year are short-term (offset ST gains taxed at ordinary income rates up to 37%); positions held >1 year are long-term (offset LT gains taxed at 15-20%) |
 | **Wash Sale Rule** | If you buy a substantially identical security within 30 days before or after selling at a loss, the loss is disallowed and added to the cost basis of the new purchase |
 | **Substantially Identical** | The same security or one that is functionally identical; ETFs tracking different indexes but the same asset class are generally NOT substantially identical |
 | **Replacement Security** | The similar-but-not-identical security purchased after selling the losing position to maintain market exposure |
 | **Cost Basis Step-Down** | Harvesting resets the cost basis to the lower sale price, meaning more gains will be realized when the replacement security is eventually sold |
-| **Gain/Loss Budget** | The client's cumulative realized gains and losses for the year, used to determine how much harvesting creates additional tax benefit |
+| **Loss Bank** | The client's cumulative unrealized tax losses available for strategic deployment against future gains |
+| **DRIP** | Dividend Reinvestment Plan -- automatic reinvestment of dividends can trigger wash sales if the security was recently sold at a loss |
 
 ## How It Works
 
@@ -52,6 +53,168 @@ TLH also creates optionality: accumulated tax losses can offset gains from rebal
   </Step>
 </Steps>
 
+## Worked Example: Year-End TLH Sweep
+
+### Client Profile
+
+- **Client:** David & Angela Martinez, married filing jointly
+- **Marginal tax rate:** 35% federal + 5% state = 40% combined for ordinary income (short-term gains)
+- **Capital gains rate:** 20% federal + 3.8% NIIT + 5% state = 28.8% for long-term gains
+- **Taxable account value:** $1,200,000
+- **Existing realized gains YTD:** $45,000 long-term gains (from Q2 rebalancing)
+- **Carryforward losses from prior years:** $8,000
+
+### Step 1: Identify Harvest Candidates
+
+| Security | Asset Class | Cost Basis | Current Value | Unrealized Loss | Holding Period | % Loss |
+|----------|-----------|-----------|---------------|-----------------|---------------|--------|
+| VXUS (Total Intl) | Intl Equity | $142,000 | $124,000 | ($18,000) | LT (3 years) | -12.7% |
+| VWO (Emerging Mkts) | EM Equity | $68,000 | $56,000 | ($12,000) | LT (2 years) | -17.6% |
+| JNJ (Johnson & Johnson) | US Healthcare | $35,000 | $28,500 | ($6,500) | ST (8 months) | -18.6% |
+| XLE (Energy ETF) | US Energy | $48,000 | $42,000 | ($6,000) | LT (18 months) | -12.5% |
+| AAPL (Apple) | US Tech | $85,000 | $82,000 | ($3,000) | ST (4 months) | -3.5% |
+
+**Sorted by priority:** JNJ ($6,500 ST loss, highest tax value), VXUS ($18,000 LT loss, largest absolute), VWO ($12,000 LT loss), XLE ($6,000 LT loss), AAPL ($3,000 ST loss -- marginal, may not be worth the hassle).
+
+### Step 2: Gain/Loss Budget
+
+| Category | Amount |
+|----------|--------|
+| Realized LT gains YTD | $45,000 |
+| Realized ST gains YTD | $0 |
+| Realized losses YTD | ($0) |
+| Carryforward losses | ($8,000) |
+| **Net gain position** | **$37,000** |
+| **Harvesting target** | **$37,000** (to fully offset remaining gains) |
+| Additional losses above target | Carry forward or offset $3,000 against ordinary income |
+
+### Step 3: Replacement Securities
+
+| Sell | Replace With | Rationale | Tracking Error Risk |
+|------|-------------|-----------|-------------------|
+| VXUS (Vanguard Total Intl) | IXUS (iShares Core MSCI Total Intl) | Similar index, different provider, different fund family | Minimal (<0.1%) |
+| VWO (Vanguard Emerging Markets) | IEMG (iShares Core MSCI Emerging Markets) | Similar EM exposure, different index methodology | Low (~0.3%) |
+| JNJ (individual stock) | XLV (Health Care Select Sector SPDR) | Broader healthcare exposure, no wash sale risk | Moderate (sector ETF vs. single stock) |
+| XLE (Energy Select Sector SPDR) | IYE (iShares US Energy) | Same sector, different index, different provider | Minimal |
+
+### Step 4: Wash Sale Check
+
+| Security Being Sold | 30-Day Lookback | 30-Day Forward | DRIP Active? | Wash Sale Risk |
+|--------------------|--------------------|----------------|-------------|----------------|
+| VXUS | No recent purchases in any account | Block VXUS purchase until Jan 18 | **Yes -- pause DRIP** | Low if DRIP paused |
+| VWO | No recent purchases | Block VWO purchase until Jan 18 | No DRIP active | Clear |
+| JNJ | David's 401(k) has a healthcare mutual fund -- **check if it holds JNJ** | Block JNJ purchase for 30 days | No | **Possible risk** -- verify 401(k) fund holdings |
+| XLE | No recent purchases | Block XLE purchase until Jan 18 | No DRIP active | Clear |
+
+**JNJ wash sale note:** David's 401(k) holds a diversified equity mutual fund that includes JNJ as 1.2% of the fund. IRS guidance on this is ambiguous, but most advisors consider mutual fund holdings of the same stock to not constitute "substantially identical" securities because the fund has hundreds of holdings. **Proceed, but document the analysis for the compliance file.**
+
+### Step 5: Execution Plan
+
+| Trade # | Account | Action | Security | Shares | Est. Proceeds | Est. Loss | Replacement |
+|---------|---------|--------|----------|--------|--------------|-----------|-------------|
+| 1 | Joint Taxable | Sell | VXUS | All | $124,000 | ($18,000) LT | IXUS |
+| 2 | Joint Taxable | Buy | IXUS | Equivalent | $124,000 | -- | -- |
+| 3 | Joint Taxable | Sell | VWO | All | $56,000 | ($12,000) LT | IEMG |
+| 4 | Joint Taxable | Buy | IEMG | Equivalent | $56,000 | -- | -- |
+| 5 | Joint Taxable | Sell | JNJ | All | $28,500 | ($6,500) ST | XLV |
+| 6 | Joint Taxable | Buy | XLV | Equivalent | $28,500 | -- | -- |
+| 7 | Joint Taxable | Sell | XLE | All | $42,000 | ($6,000) LT | IYE |
+| 8 | Joint Taxable | Buy | IYE | Equivalent | $42,000 | -- | -- |
+
+### Summary
+
+| Metric | Value |
+|--------|-------|
+| **Total losses harvested** | **$42,500** |
+| Long-term losses | $36,000 |
+| Short-term losses | $6,500 |
+| Net gain position after harvesting | ($5,500) net loss |
+| Offset against $45,000 LT gains | $36,000 LT losses + $6,500 ST losses = $42,500 |
+| Remaining net loss | $5,500 (of which $3,000 deducts against ordinary income, $2,500 carries forward) |
+| **Estimated tax savings** | |
+| LT loss offset ($36,000 x 28.8%) | $10,368 |
+| ST loss offset ordinary income ($3,000 x 40%) | $1,200 |
+| ST loss offset (remaining $3,500 applied to LT gains at 28.8%) | $1,008 |
+| **Total estimated tax savings** | **$12,576** |
+| Portfolio impact | Minimal -- replacement securities maintain equivalent market exposure |
+| Wash sale windows | All 4 securities blocked from repurchase until January 18 |
+
+### Post-Harvest Actions (After 31 Days)
+
+After January 18:
+1. **Option A:** Keep the replacement securities permanently (IXUS, IEMG, XLV, IYE). No reason to swap back unless there is a strong preference for the original funds.
+2. **Option B:** Swap back to original securities (VXUS, VWO, JNJ, XLE). This incurs transaction costs and resets the holding period. Only worth doing if there is a meaningful cost or performance difference.
+3. **Update cost basis records:** The new positions (IXUS, IEMG, XLV, IYE) have a cost basis equal to the purchase price. Document the original cost basis of the sold positions for tax records.
+4. **Resume DRIP on VXUS/IXUS:** Once the wash sale window has passed, re-enable automatic dividend reinvestment.
+
+## Daily Workflow for Tax-Loss Harvesting
+
+**Ongoing (Market Dips):** When markets decline 5%+ in a short period, run a TLH scan across all taxable client accounts. Market corrections are the best harvesting opportunities -- do not wait for year-end.
+
+**Quarterly Review:** Run a systematic TLH scan across all clients during quarterly rebalancing. Combine harvesting with rebalancing trades for efficiency.
+
+**October-November (Year-End Planning):** Run the annual TLH sweep for all clients. Identify all harvest candidates. Coordinate with the gain/loss budget and any planned rebalancing, Roth conversions, or concentrated stock sales.
+
+**December (Execution):** Execute all approved TLH trades before December 31. Remember that settlement takes T+1, so trades must be placed by December 29 (approximately) to settle within the tax year.
+
+**January (Documentation):** Compile TLH reports for each client showing: total losses harvested, replacement securities purchased, wash sale windows, estimated tax savings, and positions eligible for swap-back.
+
+## Practice Exercise
+
+Your client has the following taxable account:
+
+**Client:** Margaret Chen, single, 37% federal marginal rate + 9.3% CA state = 46.3% combined for ordinary income; 23.8% federal + 9.3% state = 33.1% for LTCG
+
+**Portfolio ($800,000 taxable account):**
+
+| Security | Cost Basis | Current Value | Holding Period |
+|----------|-----------|---------------|---------------|
+| VTI (US Total Market) | $280,000 | $310,000 | 3 years |
+| VXUS (Intl Equity) | $120,000 | $98,000 | 2 years |
+| BND (Total Bond) | $150,000 | $138,000 | 18 months |
+| AMZN (Amazon) | $95,000 | $115,000 | 6 months |
+| META (Meta) | $60,000 | $72,000 | 4 years |
+| TSLA (Tesla) | $50,000 | $35,000 | 3 months |
+| GOOGL (Alphabet) | $45,000 | $32,000 | 14 months |
+
+**Realized gains YTD:** $28,000 LT gains from Q1 rebalancing.
+**Carryforward losses:** $0.
+
+**Tasks:**
+1. Identify all harvest candidates. Sort by priority (short-term first, then by absolute loss size).
+2. For each candidate, suggest a replacement security and assess the tracking error risk.
+3. Calculate the total harvestable losses (short-term and long-term separately).
+4. Calculate the estimated tax savings, accounting for her specific tax rates and the existing $28K in LT gains.
+5. Build the complete execution plan (trade list with accounts, actions, amounts).
+6. Identify any wash sale risks and mitigation steps.
+7. Should she harvest the small $3,000 unrealized gain on VTI to reset the holding period? Analyze the pros and cons.
+
+## Common Mistakes
+
+<Warning>
+Wash sale rules are strict -- violations disallow the loss AND adjust cost basis. Always coordinate across all household accounts including retirement accounts.
+</Warning>
+
+1. **Not checking for wash sales across all accounts.** The wash sale rule applies across taxable accounts, IRAs, Roth IRAs, spouse accounts, and even certain trust accounts. Selling SPY at a loss in the taxable account while buying SPY in the IRA within 30 days disallows the loss.
+
+2. **Forgetting about DRIP (Dividend Reinvestment Plans).** An automatic dividend reinvestment of $500 into VXUS during the wash sale window is enough to disallow the entire VXUS loss. Pause DRIPs before executing harvesting trades.
+
+3. **Harvesting losses that are too small to matter.** Transaction costs, tracking error from replacement securities, and the administrative complexity of tracking wash sale windows all have real costs. Establish a minimum threshold (e.g., $2,000 loss) below which harvesting is not worthwhile.
+
+4. **Ignoring the cost basis step-down.** Harvesting resets your cost basis to the current (lower) price. When the replacement security eventually recovers, you will have a larger gain to realize. For clients with very long time horizons, the math still favors harvesting (the time value of the tax savings exceeds the future tax cost). But for clients near death (where heirs receive a step-up in basis), harvesting creates unnecessary tax events.
+
+5. **Buying the "replacement" too early.** If you buy the replacement security before selling the losing position, and the purchases are within 30 days, the wash sale rule still applies. The 30-day window extends both before AND after the sale.
+
+6. **Using substantially identical replacements.** Selling SPY and buying VOO (both track the S&P 500 index) is risky -- they are arguably "substantially identical" because they track the same index. Safer: sell SPY and buy IWB (Russell 1000) or SCHX (Schwab US Large Cap) which tracks a different index.
+
+7. **Not documenting trades for the CPA.** Your client's CPA needs to know about every TLH trade for accurate tax reporting. Provide a year-end summary with: security sold, date sold, cost basis, proceeds, loss amount, replacement security, and wash sale window dates.
+
+8. **Harvesting in December without checking settlement dates.** Trades must settle (T+1 for most securities) within the calendar year to count for that year's taxes. A trade placed on December 31 settles on January 2 -- which counts in the next tax year.
+
+9. **Not considering state taxes.** In high-tax states (CA, NY, NJ), the combined federal + state tax rate on short-term gains can exceed 50%. This makes short-term loss harvesting particularly valuable in these states.
+
+10. **Harvesting losses right before a planned Roth conversion.** If you are planning a Roth conversion (which generates ordinary income), harvesting short-term losses first provides the most tax benefit -- short-term losses offset ordinary income at the highest marginal rate.
+
 ## How to Add to Your Local Context
 
 ```bash
@@ -67,27 +230,29 @@ Customize for your practice:
 | SPY | IVV or VOO | US Large Cap | Minimal |
 | VXUS | IXUS or ACWX | International | Low |
 | AGG | BND or SCHZ | US Agg Bond | Minimal |
+| VWO | IEMG or SCHE | Emerging Markets | Low |
 | [Add your firm's pairs] |
 
 ## Minimum Harvest Threshold
-- Do not harvest losses below $[X] -- transaction costs and tracking error are not worth it
+- Do not harvest losses below $[2,000] -- transaction costs and tracking error are not worth it
 - Prioritize short-term losses over long-term when close in size
 
 ## DRIP Wash Sale Policy
-- [Your firm's policy on pausing DRIPs during wash sale windows]
+- Automatically pause DRIPs for any security being harvested
+- Re-enable after 31 days
 ```
 
 Connect to your custodian (Schwab, Fidelity, Pershing) for automated lot-level data and cost basis tracking.
 
 ## Best Practices
 
-<Warning>
-Wash sale rules are strict -- violations disallow the loss AND adjust cost basis. Always coordinate across all household accounts including retirement accounts.
-</Warning>
-
 - Substantially identical means the same security, not the same asset class -- ETFs tracking different indexes are generally fine
-- Consider the long-term cost basis step-down: harvesting resets cost basis, meaning more gains later. For clients in high-tax states with long time horizons, the math still works strongly in favor of harvesting.
+- Consider the long-term cost basis step-down: harvesting resets cost basis, meaning more gains later. For clients in high-tax states with long time horizons, the math still works strongly in favor of harvesting
 - Year-end is prime harvesting season, but opportunities exist throughout the year -- especially during market volatility
 - Mutual fund capital gains distributions in December can create additional harvesting urgency
 - Document everything for tax reporting and compliance
 - Not all losses are worth harvesting -- transaction costs and tracking error have real costs
+- Coordinate TLH with other tax strategies: Roth conversions, concentrated stock sales, charitable giving
+- Maintain a "loss bank" for each client -- accumulated losses provide flexibility for future tax planning
+- Pause DRIPs during wash sale windows to avoid accidental violations
+- Short-term losses are worth more than long-term losses (higher tax rate offset) -- prioritize accordingly

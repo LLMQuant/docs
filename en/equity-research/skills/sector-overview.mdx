@@ -30,32 +30,374 @@ Investment banks also use sector analysis extensively in M&A advisory. When pitc
 | **Market Share Dynamics** | Which companies are gaining or losing share, and why -- often the most actionable part of sector analysis |
 | **Trading Multiples** | The P/E, EV/EBITDA, and EV/Revenue at which the sector trades, both currently and historically |
 
-## How It Works
+## Worked Example: US Cybersecurity Sector Overview
 
-<Steps>
-  <Step title="Step 1: Define Scope">
-    Clarify the sector/subsector boundaries, purpose (client report, internal research, M&A pitch), depth (high-level 5-10 pages vs. deep dive 20-30 pages), angle (neutral landscape vs. thematic thesis), and whether to include private companies.
-  </Step>
-  <Step title="Step 2: Market Overview">
-    **Market Size and Growth**: TAM with source, historical and forecast CAGR, market segmentation by product/geography/customer type. **Industry Structure**: fragmented vs. consolidated, value chain map, business model types, barriers to entry. **Key Trends**: secular tailwinds, headwinds, technology disruption vectors, regulatory developments, M&A consolidation trends.
-  </Step>
-  <Step title="Step 3: Competitive Landscape">
-    Profile the top 5-10 players with revenue, growth, EBITDA margin, market share, and key differentiators. Analyze competitive dynamics: how companies compete (price, product, service, distribution), who is gaining/losing share and why, and disruption risk from new entrants or adjacent players.
-  </Step>
-  <Step title="Step 4: Valuation Context">
-    Map current and historical trading multiples for the sector, identify premium/discount drivers, compile recent M&A transaction multiples, and compare sector valuation to the broader market.
-  </Step>
-  <Step title="Step 5: Investment Implications">
-    Identify the best risk/reward opportunities, thematic bets that can be expressed through the sector, key bull vs. bear debates, and catalysts that could change the sector narrative.
-  </Step>
-  <Step title="Step 6: Deliver Output">
-    Word document or PowerPoint with market overview, competitive landscape map, company comparison table, valuation summary, and key charts. Excel appendix with detailed company data.
-  </Step>
-</Steps>
+To illustrate how a sector overview is constructed, walk through a complete example for the US cybersecurity industry.
 
-<Note>
-  Source all market size data -- cite the research firm or methodology. Distinguish between TAM hype and realistic addressable market. A $500B TAM claim without sourcing is marketing, not analysis.
-</Note>
+### Market Size and Growth
+
+```
+CYBERSECURITY MARKET SIZING
+
+Total Addressable Market (TAM):
+  Global cybersecurity spending: $215B (2024)
+  Source: Gartner, October 2024
+
+  Growth: 14.3% CAGR 2024-2028, reaching $370B by 2028
+  Source: IDC Worldwide Security Spending Guide, Q3 2024
+
+Serviceable Addressable Market (SAM):
+  Enterprise cybersecurity (excluding consumer antivirus): $185B
+  Software + cloud-delivered security: $130B
+  Source: Gartner, segmented from total spending
+
+Serviceable Obtainable Market (SOM):
+  Cloud-native security platforms (endpoint + network + identity
+  + SIEM, delivered as SaaS): $65B
+  This is the segment where the public company leaders compete
+  Source: Analyst estimate based on company disclosures and IDC data
+
+Key growth drivers:
+  1. AI-powered attacks increasing threat sophistication (+2-3% CAGR)
+  2. Regulatory compliance (SEC cyber rules, DORA in EU) (+1-2% CAGR)
+  3. Cloud migration driving cloud security spend (+3-4% CAGR)
+  4. Cyber insurance requirements mandating security tools (+1% CAGR)
+  5. Platform consolidation replacing point products (+2-3% CAGR)
+```
+
+### Industry Structure
+
+**Market concentration:**
+
+| Tier | Companies | Combined Share | Characteristics |
+|------|-----------|---------------|-----------------|
+| Tier 1 (Leaders) | Palo Alto Networks, CrowdStrike, Fortinet | ~18% | $5B+ revenue, platform strategy, positive operating margins |
+| Tier 2 (Challengers) | Zscaler, SentinelOne, CyberArk, Okta | ~8% | $500M-$2B revenue, growing 20-30%, niche leaders |
+| Tier 3 (Specialists) | Cloudflare, Qualys, Varonis, Rapid7, Tenable | ~6% | $300M-$700M revenue, specific use cases |
+| Private / Other | Check Point, Cisco Security, Microsoft Security, IBM Security | ~25% | Large diversified players with security divisions |
+| Long tail | 3,000+ vendors | ~43% | Fragmented, ripe for consolidation |
+
+**Key observation:** The market is still highly fragmented (top 3 have only 18% share). This creates significant consolidation opportunity -- which is why M&A activity in cybersecurity has been robust ($50B+ in deals since 2020).
+
+### Value Chain Analysis
+
+```
+WHERE VALUE ACCRUES IN CYBERSECURITY:
+
+                      Revenue     Operating    Growth
+                      Share       Margin       Rate
+  ┌─────────────────────────────────────────────────┐
+  │ Endpoint Security    20%        15-25%       18%  │
+  │ (CrowdStrike, SentinelOne)                        │
+  ├─────────────────────────────────────────────────┤
+  │ Network Security     25%        20-30%       12%  │
+  │ (Palo Alto, Fortinet, Zscaler)                    │
+  ├─────────────────────────────────────────────────┤
+  │ Identity & Access    15%        10-20%       22%  │
+  │ (CyberArk, Okta, Microsoft Entra)                 │
+  ├─────────────────────────────────────────────────┤
+  │ Cloud Security       12%        5-15%        30%  │
+  │ (Wiz, Orca, Palo Alto Prisma)                     │
+  ├─────────────────────────────────────────────────┤
+  │ SIEM / SecOps        15%        10-20%       15%  │
+  │ (Splunk/Cisco, CrowdStrike, Palo Alto)            │
+  ├─────────────────────────────────────────────────┤
+  │ Other (data sec,     13%        Varies       20%  │
+  │  email sec, GRC)                                   │
+  └─────────────────────────────────────────────────┘
+
+Highest-value segment: Cloud Security (30% growth, rapidly
+expanding as enterprises adopt multi-cloud architectures)
+
+Segment to watch: Identity (22% growth, recognized as
+"the new perimeter" after high-profile breaches)
+```
+
+### Competitive Landscape: Top 5 Public Companies
+
+| Company | Ticker | Revenue (LTM) | Growth | EBITDA Margin | Mkt Share | EV/Revenue | Key Differentiator |
+|---------|--------|---------------|--------|--------------|-----------|------------|-------------------|
+| Palo Alto Networks | PANW | $7.5B | 16% | 28% | 5.5% | 16x | Platform consolidation leader; largest product breadth |
+| CrowdStrike | CRWD | $3.8B | 33% | 22% | 3.0% | 22x | Endpoint market leader; AI-native architecture; Falcon platform |
+| Fortinet | FTNT | $5.8B | 10% | 30% | 4.2% | 12x | Hardware + software; highest margins; mid-market strength |
+| Zscaler | ZS | $2.3B | 30% | 15% | 1.7% | 18x | Zero Trust network leader; cloud-native proxy architecture |
+| CyberArk | CYBR | $1.0B | 28% | 12% | 0.8% | 20x | Privileged access management leader; identity security |
+
+### Competitive Dynamics
+
+**The Platform vs. Point Product Debate:**
+
+The defining strategic question in cybersecurity is whether enterprises will consolidate spending onto 2-3 platforms (Palo Alto's thesis: "platformization") or continue buying best-of-breed point products (CrowdStrike's thesis: "best product in each category wins").
+
+```
+PLATFORM THESIS (Bull case for PANW):
+- CISOs managing 30-50 vendors want simplification
+- Palo Alto offers 70+ products across all categories
+- Average customer uses 3.7 products (up from 2.3 in 2022)
+- Platform deals ($1M+ ACV) growing 40% YoY
+- Evidence: PANW growing despite lower product-level growth
+
+BEST-OF-BREED THESIS (Bull case for CRWD):
+- Endpoint security is mission-critical; compromise is unacceptable
+- CrowdStrike's detection rate is 99.7% vs. 95-97% for platform
+  endpoint products
+- Enterprises consolidate within categories, not across them
+- Evidence: CRWD growing 33% vs. PANW at 16%
+```
+
+### Valuation Context
+
+**Current vs. historical multiples:**
+
+| Metric | Current | 5Y Average | 5Y High | 5Y Low | Premium/Discount |
+|--------|---------|-----------|---------|--------|-----------------|
+| **EV/Revenue (NTM)** | 14.5x | 16.0x | 24.0x | 8.5x | -9% to avg |
+| **EV/FCF (NTM)** | 38x | 45x | 65x | 22x | -16% to avg |
+| **Revenue Growth** | 20% | 25% | 35% | 12% | Below avg |
+| **FCF Margin** | 25% | 20% | 28% | 10% | Above avg |
+
+**Observation:** The sector is trading below its 5-year average on valuation multiples but with better profitability. This creates a potential setup for re-rating if growth re-accelerates.
+
+**Recent M&A transaction multiples:**
+
+| Date | Target | Acquirer | EV ($B) | EV/Revenue | EV/ARR | Notes |
+|------|--------|----------|---------|------------|--------|-------|
+| Mar 2024 | Splunk | Cisco | $28B | 8.0x | 7.5x | Large, mature business |
+| Aug 2023 | Wiz (reported) | Google | $23B | N/A | ~45x | Private, ultra-high-growth |
+| Dec 2023 | Recorded Future | Mastercard | $2.6B | 10x | N/A | Threat intelligence niche |
+| Jan 2023 | Securonix | Wiz | $1.0B | ~8x | N/A | SIEM consolidation play |
+
+### Investment Implications
+
+**Best risk/reward opportunities:**
+
+1. **CrowdStrike (CRWD)**: Growth leader at 33%. Trading at 22x NTM revenue -- premium to the sector but justified by best-in-class growth and improving margins. Bull case: if endpoint + identity + cloud modules drive platform expansion, multiple re-rates to 25x+ ($420+). Bear case: growth decelerates to 20% as endpoint matures ($240).
+
+2. **CyberArk (CYBR)**: Identity security is the fastest-growing subsegment. CYBR is the clear leader with no close competitor. Trading at 20x revenue -- reasonable for 28% growth. Upcoming catalyst: FY2025 guidance at March analyst day.
+
+3. **Fortinet (FTNT)**: Value play within the sector. Highest margins (30% EBITDA), lowest multiple (12x revenue), and a product refresh cycle (FortiGate G series) that should re-accelerate hardware revenue. Risk: hardware is cyclical and product transitions can create revenue gaps.
+
+**Key bull vs. bear debate:**
+
+| Debate | Bull Argument | Bear Argument |
+|--------|-------------|---------------|
+| Growth sustainability | AI threats drive permanent elevated spending | Enterprises face budget fatigue; IT security competes with AI spending |
+| Margins | Scale + platform economics drive 30%+ FCF margins | R&D spending must increase to compete with AI-native startups |
+| Microsoft threat | Microsoft is "good enough" only for SMBs | Microsoft Security now $20B+, eating share from all vendors |
+| M&A | Consolidation supports premium valuations | Acquirers overpay, destroying value |
+
+## Full Skill Workflow (From SKILL.md)
+
+### Phase 1: Define Scope
+
+Clarify before beginning:
+- **Sector / subsector**: What industry and how narrowly defined?
+- **Purpose**: Client report, internal research, M&A pitch material, idea generation?
+- **Depth**: High-level overview (5-10 pages) or deep dive (20-30 pages)?
+- **Angle**: Neutral landscape vs. thematic thesis (e.g., "AI infrastructure buildout")?
+- **Universe**: Public companies only, or include private?
+- **Geography**: US only, global, or specific regions?
+
+### Phase 2: Market Overview
+
+**Market Size and Growth:**
+- Total addressable market (TAM) with source and methodology
+- Historical growth rate (5-year CAGR) with source
+- Forecast growth rate and key growth assumptions
+- Market segmentation by product, geography, end market, and customer type
+- TAM/SAM/SOM framework with clear definitions and sourcing
+
+**Industry Structure:**
+- Fragmented vs. consolidated -- top 5 and top 10 market share
+- Value chain map -- where does value (revenue and profit) accrue?
+- Business model types (subscription, transaction, licensing, services, hardware)
+- Barriers to entry (capital requirements, regulatory licenses, network effects, switching costs, brand, IP)
+
+**Key Trends and Drivers:**
+- Secular tailwinds (3-5 major structural trends driving long-term growth)
+- Headwinds and risks (regulatory, competitive, technological)
+- Technology disruption vectors (what could upend the industry in 5-10 years?)
+- Regulatory developments (new laws, compliance requirements, enforcement trends)
+- M&A activity and consolidation trends (deal volume, average size, strategic rationale)
+
+### Phase 3: Competitive Landscape
+
+**Company Profiles** for top 5-10 players:
+
+| Company | Revenue | Growth | EBITDA Margin | Market Share | Key Differentiator |
+|---------|---------|--------|--------------|-------------|-------------------|
+| | | | | | |
+
+For each company, provide:
+- Business description (2-3 sentences)
+- Strategic positioning and competitive moat
+- Recent developments (earnings, M&A, product launches)
+- Valuation snapshot (P/E, EV/EBITDA, EV/Revenue)
+
+**Competitive Dynamics Analysis:**
+- How do companies compete? (price, product, service, distribution, brand)
+- Who is gaining share and why? Who is losing?
+- Disruption risk from new entrants, adjacent players, or technology shifts
+- Key competitive barriers and switching costs
+
+### Phase 4: Valuation Context
+
+- Sector trading multiples: current vs. historical range (5-year or 10-year)
+- Premium/discount drivers: what justifies above-average or below-average multiples?
+- Recent M&A transaction multiples (last 3-5 years of relevant deals)
+- Sector valuation relative to the broader market (S&P 500 premium/discount)
+- Cross-sector comparison: how does this sector compare to adjacent sectors?
+
+### Phase 5: Investment Implications
+
+- Where are the best risk/reward opportunities in the sector?
+- What thematic bets can be expressed through specific stocks?
+- Key bull vs. bear debates in the sector (present both sides fairly)
+- Catalysts that could change the sector narrative (regulatory, technology, M&A)
+- What would make you want to overweight or underweight the sector?
+
+### Phase 6: Deliver Output
+
+- **Word document or PowerPoint** with:
+  - Market overview and sizing (with sources)
+  - Competitive landscape map
+  - Company comparison table
+  - Valuation summary (current + historical + M&A comps)
+  - Key charts: market growth, share trends, valuation history
+- **Excel appendix** with detailed company data, trading multiples, and M&A comps
+
+## Common Mistakes (and How to Avoid Them)
+
+<Accordion title="Mistake 1: Accepting TAM Figures at Face Value">
+  **What goes wrong:** A research firm claims the market is "$500 billion and growing 25% annually." You include this in your report without scrutiny. The actual addressable market is $50 billion -- the research firm inflated the TAM by including tangentially related markets, future potential markets, and global markets that are not realistically addressable.
+
+  **How to avoid it:** Always decompose TAM claims. Break them into segments and validate bottom-up. If the TAM implies every company in the industry would need to grow 40% for 10 years, it is fantasy. Distinguish between total spending (the real number) and "market opportunity" (often inflated).
+</Accordion>
+
+<Accordion title="Mistake 2: Listing Competitors Without Analyzing Competitive Dynamics">
+  **What goes wrong:** The report lists 10 companies with revenue and market share but does not explain how they compete, who is winning, or why. It is a directory, not an analysis.
+
+  **How to avoid it:** The competitive landscape section must answer: How do companies compete (price, product, service, distribution)? Who is gaining or losing share, and why? What are the switching costs? Where is disruption coming from? These dynamics are the most actionable part of the analysis.
+</Accordion>
+
+<Accordion title="Mistake 3: Not Sourcing Market Data">
+  **What goes wrong:** "The global cybersecurity market is $215 billion." Source? The reader cannot verify this, does not know when the data was collected, or whose methodology was used.
+
+  **How to avoid it:** Every market size number must include: the research firm (Gartner, IDC, Frost & Sullivan), the publication date, and whether it represents spending, revenue, or market opportunity. If you derived the number yourself, show the calculation.
+</Accordion>
+
+<Accordion title="Mistake 4: Sector Overview Without Investment Implications">
+  **What goes wrong:** The report provides a thorough industry analysis but never answers the key question: "So what?" The PM finishes reading and has no idea which stocks to buy, sell, or avoid.
+
+  **How to avoid it:** The investment implications section is the most important part for the reader. Be specific: "We recommend overweighting cybersecurity with CRWD (Buy, $350 PT) as the primary position because..." Tie every industry insight to a stock-level action.
+</Accordion>
+
+<Accordion title="Mistake 5: Ignoring Private Companies">
+  **What goes wrong:** The competitive landscape only includes public companies. But a private company (Wiz, Snyk, or similar) is the fastest-growing player and represents the biggest competitive threat to your coverage companies. Ignoring it creates a blind spot.
+
+  **How to avoid it:** Include significant private companies in the competitive landscape, especially those with reported valuations above $1B, those frequently mentioned as competitive threats by public company management teams, and those that might IPO in the next 12-18 months.
+</Accordion>
+
+<Accordion title="Mistake 6: Stale Data in the Report">
+  **What goes wrong:** The report is published in March 2025 but uses market size data from 2022 and company financials from 2023. The sector has changed significantly, and the analysis is out of date.
+
+  **How to avoid it:** Note the date prominently. Use the most current data available. If you must use older data (because no newer source exists), flag it: "Note: Market size data from Gartner (2023). Updated estimates expected in Q2 2025." If using company data, always use LTM (Last Twelve Months) financials.
+</Accordion>
+
+<Accordion title="Mistake 7: One-Sided Analysis">
+  **What goes wrong:** The report is written as a bull case for the sector with no mention of risks, headwinds, or bear arguments. The reader correctly suspects bias and discounts the analysis.
+
+  **How to avoid it:** Present the bull and bear cases with equal rigor. The best sector analysts articulate the bear case so well that bears feel understood -- and then explain why the bull case is stronger (or vice versa). Intellectual honesty builds credibility.
+</Accordion>
+
+<Accordion title="Mistake 8: Not Including Valuation Context">
+  **What goes wrong:** The report explains the industry beautifully but never addresses whether stocks in the sector are cheap or expensive. A PM reading the report cannot determine whether now is a good time to invest.
+
+  **How to avoid it:** Include a valuation section with: current multiples vs. historical range, current multiples vs. broader market, premium/discount drivers, and recent M&A transaction multiples. This context lets the reader assess whether the sector is attractively priced.
+</Accordion>
+
+<Accordion title="Mistake 9: Missing the Value Chain Analysis">
+  **What goes wrong:** The report discusses the industry in aggregate but does not show where in the value chain revenue and profit are concentrated. A PM cannot determine which part of the industry to invest in.
+
+  **How to avoid it:** Map the value chain explicitly. Show where revenue sits (e.g., "semiconductor equipment captures $90B of the $600B semiconductor TAM but generates 35% operating margins vs. 20% for chip companies"). This is often the most insightful part of a sector analysis.
+</Accordion>
+
+<Accordion title="Mistake 10: Not Tailoring the 'So What' to the Audience">
+  **What goes wrong:** The same sector overview is sent to an M&A client, a hedge fund PM, and an internal research team. The M&A client needs buyer identification and transaction multiples. The hedge fund PM needs stock ideas and catalysts. The internal team needs a knowledge base. One document cannot serve all three effectively.
+
+  **How to avoid it:** Tailor the investment implications section to the audience. If the report is for an M&A client, focus on who could buy/sell and at what multiples. If for a portfolio manager, focus on which stocks offer the best risk/reward. If for internal use, focus on building foundational knowledge.
+</Accordion>
+
+## Daily Workflow Scenarios
+
+### Scenario 1: Building a Sector Overview for New Coverage Initiation
+
+**Context:** You are picking up coverage of the cybersecurity sector (12 stocks). You need a comprehensive sector primer before writing any individual company initiation reports.
+
+**Action plan (2-3 weeks):**
+1. **Week 1, Days 1-2:** Market sizing. Pull TAM data from Gartner, IDC, and Forrester. Cross-reference and reconcile differences. Build the TAM/SAM/SOM framework.
+2. **Week 1, Days 3-5:** Industry structure and value chain. Map all segments. Identify where revenue and profit concentrate. Research barriers to entry and competitive dynamics.
+3. **Week 2, Days 1-3:** Competitive landscape. Build company profiles for all 12 coverage names plus 5-10 relevant private companies. Assemble the comparison table.
+4. **Week 2, Days 4-5:** Valuation context. Pull historical trading multiples, M&A transaction comps, and sector vs. market premiums.
+5. **Week 3, Days 1-2:** Investment implications. Identify top ideas, key debates, and catalysts. Draft recommendations.
+6. **Week 3, Days 3-5:** Write and format the report. Create charts: market size waterfall, competitive positioning matrix, valuation scatter plot, share trend charts.
+
+### Scenario 2: Thematic Sector Update for Client Request
+
+**Context:** A client asks: "What is the impact of AI on the cybersecurity sector? Can you write a 5-page update?"
+
+**Action plan (3-5 days):**
+1. **Day 1:** Research the specific theme (AI in cybersecurity). How is AI changing attack vectors? How is it changing defense capabilities? What products are being built?
+2. **Day 2:** Map which companies benefit most from AI (CrowdStrike's Charlotte AI, Palo Alto's Cortex XSIAM) and which are at risk (legacy signature-based vendors).
+3. **Day 3:** Write the update. Structure: AI threat landscape, AI defense capabilities, company-by-company impact assessment, investment implications.
+4. **Day 4:** Review and refine. Ensure every claim is sourced.
+5. **Day 5:** Distribute to the client.
+
+### Scenario 3: Quick Sector Update After a Major M&A Announcement
+
+**Context:** Cisco announces acquisition of a cybersecurity company for $15B. You need to update the sector view.
+
+**Action plan (same day):**
+1. **Within 1 hour:** Assess the deal: What was the price? What multiple was paid (EV/Revenue, EV/ARR)? How does this compare to recent deals?
+2. **Within 3 hours:** Write a 2-page sector update: deal terms, implications for the competitive landscape, read-through for other cybersecurity stocks (does this make other companies more or less likely M&A targets?), and valuation implications (does this deal set a new floor for cybersecurity multiples?).
+3. **Same day:** Distribute to sales team and clients.
+
+### Scenario 4: Sector Review for Annual Outlook Publication
+
+**Context:** At year-end, you publish a comprehensive sector outlook for the coming year.
+
+**Action plan (1 week):**
+1. **Days 1-2:** Review the past year: which predictions were right/wrong? What were the biggest surprises? How did the sector perform vs. the market?
+2. **Day 3:** Refresh all data: market size, growth estimates, company financials, valuation multiples.
+3. **Days 4-5:** Write the forward outlook: key themes for the coming year, top picks, key risks, catalyst calendar.
+4. **Day 6:** Create charts and format the report.
+5. **Day 7:** Review, refine, and publish.
+
+## Practice Exercise
+
+**Exercise: Build a Sector Overview for US Restaurant Technology**
+
+The restaurant technology sector includes companies that provide point-of-sale (POS) systems, online ordering platforms, delivery logistics, kitchen display systems, inventory management, and workforce management to restaurants.
+
+**Task 1: Market Sizing**
+Estimate the TAM for US restaurant technology. Break it down by:
+- POS hardware and software
+- Online ordering and delivery platforms
+- Back-of-house technology (kitchen, inventory, workforce)
+- Payments processing (restaurant-specific)
+Use publicly available data from Toast, Square (Block), Olo, PAR Technology, and industry reports. Show your methodology.
+
+**Task 2: Competitive Landscape**
+Profile the top 5 public companies in the space. For each, provide: revenue, growth rate, gross margin, market share estimate, and key differentiator.
+
+**Task 3: Value Chain Analysis**
+Map the restaurant technology value chain from POS to payment processing. Where does value concentrate? Which segment has the highest margins? Which is growing fastest?
+
+**Task 4: Investment Implications**
+Based on your analysis, which company represents the best risk/reward opportunity? Write a 3-bullet investment thesis with a specific price target methodology.
+
+**Task 5: Key Debate**
+Identify the most important bull vs. bear debate in the sector. Present both sides with equal rigor and state which side you lean toward and why.
 
 ## How to Add to Your Local Context
 
@@ -97,3 +439,16 @@ For PowerPoint output matching your firm's branding, use `/ppt-template` to teac
 - **Tailor the "so what"**: If the report is for an M&A client, focus on who could buy/sell and at what multiples. If for a portfolio manager, focus on which stocks offer the best risk/reward
 - **Map the value chain explicitly**: Show where revenue and profit pools sit across the value chain. This is often the most insightful part of a sector analysis
 - **Include both bulls and bears**: Present the key debate in the sector fairly. Analysts who only present one side lose credibility
+- **Source every number**: Market size figures without a source are marketing, not analysis
+- **Update at least semi-annually**: Sectors evolve. A report from 12 months ago may be materially out of date
+
+## Dependencies
+
+**Required:**
+- Industry research data (Gartner, IDC, Frost & Sullivan, or equivalent)
+- Company financial data (SEC filings, Bloomberg, FactSet)
+
+**Optional:**
+- PowerPoint for client-facing reports
+- Excel for detailed company comparisons and valuation analysis
+- Expert network for qualitative industry insights

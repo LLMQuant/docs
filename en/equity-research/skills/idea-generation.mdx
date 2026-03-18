@@ -13,7 +13,7 @@ The most important thing to understand about screening is that it surfaces **can
 
 ## Why It Matters
 
-- **Breadth**: There are ~4,000 publicly traded stocks in the US alone and ~40,000 globally. No analyst can follow them all. Screens let you cast a wide net efficiently
+- **Breadth**: There are approximately 4,000 publicly traded stocks in the US alone and approximately 40,000 globally. No analyst can follow them all. Screens let you cast a wide net efficiently
 - **Discipline**: A systematic process prevents the common pitfall of only looking at stocks that are already in the news or already popular
 - **Contrarian ideas**: The best investments are often in stocks that are out of favor, unloved, or overlooked. Screens can surface these before they show up on anyone's radar
 - **Track record**: Documenting your screening process and tracking hit rates over time lets you learn which approaches generate the best ideas
@@ -31,72 +31,414 @@ The most important thing to understand about screening is that it surfaces **can
 | **Short Interest** | Percentage of shares that are sold short. High short interest can indicate bearish sentiment or set up a squeeze |
 | **Insider Buying** | When company executives buy stock with their own money. Often a bullish signal |
 
-## How It Works
+## Worked Example: Running a Value Screen for Mid-Cap Industrials
 
-<Steps>
-  <Step title="Step 1: Define Search Criteria">
-    Specify direction (long/short/both), market cap range, sector focus, investment style (value/growth/quality/special situation), geography, and any thematic angle (AI, reshoring, aging demographics).
-  </Step>
-  <Step title="Step 2: Run Quantitative Screens">
-    Apply the selected screen type with specific metric filters. Each style has different criteria -- value screens focus on low multiples and cash flow; growth screens focus on revenue acceleration and margin expansion; quality screens combine profitability, consistency, and management alignment.
-  </Step>
-  <Step title="Step 3: Apply Thematic Overlay (if applicable)">
-    For thematic ideas: define the thesis, map the value chain, identify pure-play vs. diversified exposure, assess which names are already "priced in" vs. under-appreciated, and look for second-order beneficiaries the market has not connected to the theme.
-  </Step>
-  <Step title="Step 4: Present Each Idea">
-    For each idea that passes the screen, provide a one-page summary with company name, direction, one-line thesis, key financial metrics vs. peers, 3-5 bullet thesis, key risks, and suggested next steps (build model, deep-dive diligence, expert call).
-  </Step>
-  <Step title="Step 5: Deliver Shortlist">
-    Produce a shortlist of 5-10 ideas with one-page summaries, screening methodology documentation, a comparison table, and a prioritized list of which ideas to research first.
-  </Step>
-</Steps>
+To illustrate the full idea generation workflow, walk through a value screen from criteria definition through idea shortlisting.
+
+### Step 1: Define Search Criteria
+
+```
+Direction:    Long ideas only
+Market cap:   $2B-$20B (mid-cap)
+Sector:       Industrials (GICS Sector 20)
+Style:        Value with quality overlay
+Geography:    US-listed
+Theme:        None (pure bottom-up screening)
+```
+
+### Step 2: Apply the Value Screen
+
+**Screen Criteria:**
+
+| Metric | Threshold | Rationale |
+|--------|-----------|-----------|
+| P/E (NTM) | Below sector median (currently 18x) | Cheap relative to peers |
+| EV/EBITDA (NTM) | Below 10x | Below historical average of 12x |
+| FCF Yield | Above 6% | Strong cash generation relative to price |
+| Debt/EBITDA | Below 3.0x | Not over-leveraged |
+| Revenue Growth (LTM) | Above 3% | Not in secular decline |
+| ROIC | Above 10% | Acceptable capital efficiency |
+| Insider Activity | Net buying in last 90 days (preferred) | Management conviction |
+
+**Screen Output (hypothetical):**
+
+Running this screen against approximately 200 mid-cap industrials produces 14 names that pass all criteria. After removing companies in active restructuring or with pending litigation that could distort financials, 9 remain:
+
+| Company | Ticker | Mkt Cap | P/E | EV/EBITDA | FCF Yield | Debt/EBITDA | Rev Growth | ROIC | Insider |
+|---------|--------|---------|-----|-----------|-----------|-------------|------------|------|---------|
+| Roper Technologies | ROP | $58B | 28x | 22x | 3.2% | 2.1x | 14% | 12% | None |
+| **Carlisle Cos** | **CSL** | **$16B** | **14x** | **9.5x** | **7.2%** | **1.8x** | **8%** | **18%** | **$2.1M buy** |
+| **Mueller Water** | **MWA** | **$3.8B** | **16x** | **9.8x** | **6.5%** | **2.2x** | **12%** | **14%** | **$800K buy** |
+| Watts Water | WTS | $7.2B | 21x | 14x | 4.8% | 1.5x | 5% | 16% | None |
+| **Esab Corp** | **ESAB** | **$5.5B** | **15x** | **8.8x** | **8.1%** | **2.5x** | **6%** | **12%** | **$1.5M buy** |
+| ESCO Technologies | ESE | $3.2B | 19x | 12x | 5.5% | 1.0x | 7% | 11% | None |
+| **Helios Technologies** | **HLIO** | **$2.1B** | **12x** | **7.5x** | **9.3%** | **2.8x** | **4%** | **10%** | **$400K buy** |
+| Franklin Electric | FELE | $4.5B | 20x | 13x | 4.2% | 0.5x | 3% | 15% | None |
+| Chart Industries | GTLS | $8.5B | 13x | 8.2x | 7.8% | 3.5x | 22% | 8% | None |
+
+Note: Roper, Watts, ESCO, and Franklin fail the value thresholds (P/E too high, EV/EBITDA too high, or FCF yield too low) but are included for comparison. The four bolded names pass all criteria.
+
+However, Chart Industries (GTLS) passes most value criteria but has leverage above our 3.0x threshold. We flag it for further review -- the leverage may be temporary if recent acquisition integrations proceed as planned.
+
+### Step 3: Quick Qualitative Filter
+
+Before deep-diving, run a quick qualitative filter on the 4 passing names:
+
+| Company | Quick Assessment | Proceed? |
+|---------|-----------------|----------|
+| **CSL** (Carlisle) | Roofing materials leader. Benefiting from re-roofing cycle. CEO bought $2.1M in open market. Clean balance sheet. | **Yes -- Priority 1** |
+| **MWA** (Mueller Water) | Water infrastructure play. US infrastructure spending tailwind. Growing backlog. | **Yes -- Priority 2** |
+| **ESAB** (Esab) | Welding and cutting equipment. Spin-off from Colfax in 2022. Still undervalued as spin-off discount fades. | **Yes -- Priority 3** |
+| **HLIO** (Helios) | Hydraulics and electronics. Cheap but small and cyclical. Revenue growth is the slowest of the group. | **Maybe -- Priority 4** |
+
+### Step 4: One-Page Idea Summary (Priority 1: Carlisle Companies)
+
+```
+CARLISLE COMPANIES (CSL) -- LONG -- $330
+"Roofing cycle + pricing power + capital allocation =
+ undervalued industrial compounder"
+
+FINANCIAL SNAPSHOT:
+| Metric        | CSL      | Sector Median | vs. Peers |
+|---------------|----------|---------------|-----------|
+| Market Cap    | $16.0B   | $8.5B         | +88%      |
+| EV/EBITDA NTM | 9.5x     | 12.0x         | -21% disc |
+| P/E NTM       | 14.0x    | 18.0x         | -22% disc |
+| FCF Yield     | 7.2%     | 4.5%          | +270bps   |
+| Revenue Growth| 8%       | 5%            | +300bps   |
+| EBITDA Margin | 28%      | 15%           | +1300bps  |
+| ROIC          | 18%      | 12%           | +600bps   |
+| Debt/EBITDA   | 1.8x     | 2.5x          | Lower     |
+
+THESIS (5 BULLETS):
+1. RE-ROOFING CYCLE: ~75% of US commercial roofs installed
+   1990-2010 are entering replacement cycle. This is a 10-15
+   year tailwind that is not fully appreciated.
+2. PRICING POWER: CSL has raised prices 5-8% annually for 3
+   years with no volume loss. Installed base creates switching
+   costs (warranty tied to CSL system).
+3. MARGIN EXPANSION: EBITDA margins expanded from 20% to 28%
+   in 3 years via mix shift to higher-value systems. Further
+   expansion to 30%+ is achievable.
+4. CAPITAL ALLOCATION: Management buying back 4-5% of shares
+   annually + CEO buying $2.1M in open market. Aligned.
+5. VALUATION DISCONNECT: Trading at 9.5x EV/EBITDA vs. sector
+   at 12x and own historical average of 11x. No reason for
+   this discount -- should re-rate as earnings beat.
+
+KEY RISKS:
+- Housing slowdown reduces new construction roofing (30% of rev)
+- Raw material cost inflation (asphalt, steel) compresses margins
+- Interest rates stay high, slowing commercial construction
+
+CATALYST: Q1 earnings (late April). Expect another beat given
+backlog strength and pricing. Options-implied move: 5%.
+
+NEXT STEPS:
+- Build full financial model (2 days)
+- Expert call: Commercial roofing contractor (market dynamics)
+- Management meeting request
+
+SUGGESTED POSITION: 2.5% (Medium-High conviction)
+PRICE TARGET: $420 (27% upside) -- 12x NTM EBITDA of $2.8B
+STOP-LOSS: $280 (below 200-day MA and key support)
+```
+
+### Step 5: Thematic Overlay Example -- AI Infrastructure Beneficiaries
+
+When applying a thematic overlay, the process adds a thesis-driven lens to the screen:
+
+```
+THEME: AI Data Center Power Demand
+THESIS: AI training and inference require 5-10x more power per
+rack than traditional cloud workloads. US data center power
+consumption will grow from 25 GW in 2024 to 50+ GW by 2028.
+Companies that provide power generation, cooling, and electrical
+infrastructure for data centers will see revenue acceleration.
+
+VALUE CHAIN MAP:
+  Power Generation: [GE Vernova, Cummins, Caterpillar]
+  Power Distribution: [Eaton, nVent, Hubbell]
+  Cooling Systems: [Vertiv, Johnson Controls, Carrier]
+  Backup Power: [Generac, Bloom Energy]
+  Electrical Components: [Amphenol, TE Connectivity]
+
+SCREEN OVERLAY: Apply to value chain companies
+  - Revenue exposure to data center >15%
+  - Data center revenue growth >25%
+  - Backlog/RPO growth >20%
+  - Mentioned "AI" or "data center" on last 2 earnings calls
+
+SECOND-ORDER BENEFICIARIES (market hasn't connected yet):
+  - Utility companies near major data center clusters
+  - Specialty contractors installing electrical infrastructure
+  - Gas turbine maintenance companies (backup power)
+```
 
 ## Screen Types
 
 <Accordion title="Value Screen">
+  **Purpose:** Find cheap stocks relative to earnings, cash flow, and assets.
+
+  **Core Criteria:**
   - P/E below sector median
   - EV/EBITDA below historical average
   - Free cash flow yield >5%
   - Price/book below 1.5x
   - Insider buying in last 90 days
   - Dividend yield above market average
+
+  **Quality Overlay (to avoid value traps):**
+  - Revenue growth must be positive (>0%)
+  - ROIC above 8%
+  - Debt/EBITDA below 4.0x
+  - No auditor changes in last 2 years
+  - No material litigation pending
+
+  **Best for:** Mature, cash-generative businesses trading below intrinsic value. Works best in industrials, financials, and consumer staples.
+
+  **Caution:** Value screens surface "cheap" stocks, many of which are cheap for good reasons. Always ask: "Why is this stock cheap? Is the market right or wrong?"
 </Accordion>
 
 <Accordion title="Growth Screen">
+  **Purpose:** Find fast-growing companies with momentum.
+
+  **Core Criteria:**
   - Revenue growth >15% YoY
   - Earnings growth >20% YoY
-  - Revenue acceleration (growth rate increasing)
-  - Expanding margins
+  - Revenue acceleration (growth rate increasing QoQ)
+  - Expanding margins (gross or operating)
   - High return on invested capital (>15%)
   - Strong net retention (>110% for SaaS)
+
+  **Momentum Overlay:**
+  - Stock above 50-day and 200-day moving averages
+  - Positive estimate revisions in last 30 days
+  - At least 2 analyst upgrades in last 90 days
+
+  **Best for:** Technology, healthcare, and consumer discretionary. Works best in bull markets and risk-on environments.
+
+  **Caution:** Growth screens can surface overhyped stocks trading at extreme valuations. Always check: is the growth sustainable? Is the valuation already pricing in perfection?
 </Accordion>
 
 <Accordion title="Quality Screen">
-  - Consistent revenue growth (5+ years)
-  - Stable or expanding margins
+  **Purpose:** Find consistently excellent businesses.
+
+  **Core Criteria:**
+  - Consistent revenue growth (5+ consecutive years)
+  - Stable or expanding margins (no year with >200bps margin decline)
   - ROE >15%
-  - Low debt/equity
-  - High free cash flow conversion
+  - Low debt/equity (<1.0x)
+  - High free cash flow conversion (>80% of net income)
   - Insider ownership >5%
+
+  **Durability Overlay:**
+  - Operates in an industry with barriers to entry
+  - Top-3 market share position in primary market
+  - Recurring revenue >50% (where applicable)
+  - Customer retention >90%
+
+  **Best for:** Long-term compounders. Works across market cycles because quality businesses tend to lose less in downturns.
+
+  **Caution:** Quality stocks are rarely cheap. The screen may surface great companies at fair or premium valuations. Combine with a catalyst or entry-timing framework.
 </Accordion>
 
 <Accordion title="Short Screen">
-  - Declining revenue or decelerating growth
-  - Margin compression
-  - Rising receivables / inventory vs. sales
-  - Insider selling
-  - Valuation premium to peers without justification
-  - High short interest with deteriorating fundamentals
-  - Accounting red flags (auditor changes, restatements)
+  **Purpose:** Find candidates for short selling -- stocks likely to decline.
+
+  **Core Criteria:**
+  - Declining revenue or decelerating growth (2+ consecutive quarters)
+  - Margin compression (gross and/or operating margins declining YoY)
+  - Rising receivables / inventory vs. sales (>10% growth differential)
+  - Insider selling (>$5M in last 90 days by multiple insiders)
+  - Valuation premium to peers without fundamental justification
+  - High short interest with deteriorating fundamentals (>10% SI)
+  - Accounting red flags (auditor changes, restatements, unusual accruals)
+
+  **Financial Stress Overlay:**
+  - Altman Z-score below 1.8 (distress zone)
+  - Interest coverage below 2.0x
+  - Negative free cash flow for 2+ years
+  - Debt maturities within 18 months with limited refinancing options
+
+  **Best for:** Identifying overvalued or fundamentally deteriorating businesses. Works best when combined with a specific catalyst (earnings miss, competitive disruption, regulatory action).
+
+  **Caution:** Short selling has unlimited loss potential and timing is critical. Require higher conviction and a clearer catalyst than for longs. Always define a stop-loss.
 </Accordion>
 
 <Accordion title="Special Situation Screen">
-  - Recent IPOs / SPACs with lockup expirations
-  - Spin-offs in last 12 months
-  - Companies emerging from restructuring
-  - Activist involvement
-  - Management changes at underperforming companies
+  **Purpose:** Find event-driven opportunities.
+
+  **Core Criteria:**
+  - Recent IPOs / SPACs with lockup expirations approaching
+  - Spin-offs in last 12 months (forced selling creates mispricing)
+  - Companies emerging from restructuring or bankruptcy
+  - Activist involvement (13-D filing in last 90 days)
+  - Management changes at underperforming companies (new CEO from outside)
+  - M&A targets (strategic fit + below average valuation)
+  - Sum-of-parts discount >25% (conglomerate discount)
+
+  **Best for:** Finding mispriced stocks due to structural market inefficiencies (forced selling, index rebalancing, spin-off confusion). Often produces the highest-conviction ideas.
+
+  **Caution:** Special situations require understanding the specific event dynamics. A spin-off is only a good idea if the spun-off entity is better as an independent company.
 </Accordion>
+
+## Common Mistakes (and How to Avoid Them)
+
+<Accordion title="Mistake 1: Confusing Screen Output with Investment Conclusions">
+  **What goes wrong:** A stock passes your value screen, so you buy it without further research. The stock was cheap because the company is losing its largest customer (30% of revenue) next quarter. The screen cannot capture qualitative factors.
+
+  **How to avoid it:** Screens produce candidates, not conclusions. Every screen output requires fundamental research: Why is it cheap? What is the market missing? What are the risks? The screen saves time by narrowing the universe from 4,000 to 15 stocks -- the real work starts after the screen.
+</Accordion>
+
+<Accordion title="Mistake 2: Over-Optimizing Screen Criteria">
+  **What goes wrong:** You keep tweaking the screen criteria until it produces exactly the stocks you already like. This is curve-fitting -- the screen validates your biases rather than challenging them.
+
+  **How to avoid it:** Define screen criteria before running it. Do not adjust after seeing results. If the screen produces unexpected names, that is a feature, not a bug. The best ideas are often the ones you did not expect.
+</Accordion>
+
+<Accordion title="Mistake 3: Ignoring Why a Stock Is Cheap or Expensive">
+  **What goes wrong:** Your value screen surfaces a stock trading at 6x P/E. You assume the market is wrong. In reality, the company is in a declining industry, has negative revenue growth, and faces regulatory risk. The low multiple reflects genuine business deterioration.
+
+  **How to avoid it:** For every value screen output, document the "why it is cheap" thesis. If you cannot identify a plausible reason the market is wrong, the market is probably right.
+</Accordion>
+
+<Accordion title="Mistake 4: Not Tracking Screen Performance Over Time">
+  **What goes wrong:** You run screens every quarter but never look back at whether the ideas they produced actually worked. You have no idea which screens are effective and which are not.
+
+  **How to avoid it:** Maintain a screen performance log. For each idea that passes a screen, record: screen date, entry price, thesis, and 3/6/12-month return. After 2-3 years, analyze which screen types, sectors, and criteria produce the best hit rates.
+</Accordion>
+
+<Accordion title="Mistake 5: Running Only One Type of Screen">
+  **What goes wrong:** You only run growth screens because growth investing is your style. You miss a once-in-a-decade value opportunity when high-quality industrial companies sell off due to macro fears.
+
+  **How to avoid it:** Run at least 2-3 different screen types each quarter. Value, growth, and quality screens often surface completely different names. The intersection of multiple screens (e.g., a quality company at a value price) often produces the best ideas.
+</Accordion>
+
+<Accordion title="Mistake 6: Screening on Trailing Data Only">
+  **What goes wrong:** Your screen uses last year's revenue growth and trailing P/E. The stock screen output is based on backward-looking data that may not reflect the current trajectory. A company with 20% trailing growth that just guided down to 5% growth will look great on the screen but terrible on a forward basis.
+
+  **How to avoid it:** Use forward (NTM) estimates for valuation metrics and check recent guidance for growth metrics. A stock with a low trailing P/E but high forward P/E (due to a guidance cut) is a value trap, not a value opportunity.
+</Accordion>
+
+<Accordion title="Mistake 7: Not Considering Ownership and Positioning">
+  **What goes wrong:** Your growth screen surfaces a stock that every hedge fund already owns. The ownership is crowded, and any disappointment triggers a sell stampede. The stock drops 25% on a minor earnings miss because the shareholder base is fragile.
+
+  **How to avoid it:** Check institutional ownership data (13-F filings) for screen outputs. If the top 10 holders are all hedge funds, the stock is crowded. Also check analyst coverage count -- a stock covered by 25 analysts has fewer information inefficiencies than one covered by 3.
+</Accordion>
+
+<Accordion title="Mistake 8: Thematic Ideas Without a Catalyst">
+  **What goes wrong:** You identify a compelling theme (AI infrastructure spending) and buy stocks exposed to it. But the market already knows about the theme, the stocks are already priced for it, and there is no specific event that will cause a re-rating. You are early, which is the same as being wrong.
+
+  **How to avoid it:** Every thematic idea needs a catalyst that is specific and time-bound. "AI spending will increase" is a theme, not a trade. "NVDA's Q4 earnings on Feb 19 will show data center revenue of $34B+, confirming AI demand acceleration beyond consensus" is a trade.
+</Accordion>
+
+<Accordion title="Mistake 9: Ignoring Sector and Factor Exposure">
+  **What goes wrong:** You run a growth screen and get 8 ideas -- all in software. You now have a concentrated bet on software sector performance rather than a diversified set of stock-specific ideas.
+
+  **How to avoid it:** Review screen output for sector concentration. If all ideas cluster in one sector, the screen may be identifying a sector trend rather than stock-specific opportunities. Consider adding sector diversity constraints or running the screen within multiple sectors separately.
+</Accordion>
+
+<Accordion title="Mistake 10: Not Including Short Ideas in the Process">
+  **What goes wrong:** You only screen for longs. Your portfolio is 100% long, fully exposed to market direction. When the market drops 15%, every position declines.
+
+  **How to avoid it:** Dedicate at least 20% of screening time to short ideas. A well-constructed short screen can identify: overvalued stocks, deteriorating businesses, and crowded names where the consensus is too optimistic. Even if you do not short, the short screen helps identify stocks to avoid.
+</Accordion>
+
+## Daily Workflow Scenarios
+
+### Scenario 1: Quarterly Systematic Screen (2-3 Hours)
+
+**Context:** At the start of each quarter, run your standard screens to refresh the idea pipeline.
+
+**Action plan:**
+1. **30 minutes:** Pull updated data for your screen universes. Refresh consensus estimates.
+2. **30 minutes:** Run 3 screens: value, growth, and quality. Document criteria and filter results.
+3. **30 minutes:** Quick qualitative filter on the 15-20 names that pass. Eliminate obvious non-starters.
+4. **60 minutes:** Write one-page summaries for the top 5 ideas. Rank by conviction and urgency.
+5. **30 minutes:** Present the shortlist to the PM or team. Get input on which ideas to deep-dive first.
+
+### Scenario 2: Thematic Sweep After a Major Development
+
+**Context:** A new regulation is announced that will significantly impact a specific industry. You need to identify who benefits and who loses.
+
+**Action plan:**
+1. **Hour 1:** Map the value chain of the affected industry. Identify all publicly traded companies with exposure.
+2. **Hour 2:** For each company, assess: What percentage of revenue is affected? Is the regulation positive or negative for their business? How quickly will the impact materialize?
+3. **Hour 3:** Screen the beneficiaries for value (are any already cheap?) and screen the losers for overvaluation (are any priced for pre-regulation economics?).
+4. **Hour 4:** Write 2-3 one-page ideas (1-2 longs + 1 short) and present to the team.
+
+### Scenario 3: Spin-Off Opportunity Identification
+
+**Context:** A large conglomerate announces it will spin off a division. History shows that spin-offs outperform the market by 10-15% over the first 12 months due to forced selling by index funds.
+
+**Action plan:**
+1. **Day 1:** Research the spin-off: What is being separated? What is the standalone value? Who are the comp companies?
+2. **Day 2:** Model the spin-off entity. Project standalone revenue, EBITDA, and FCF. Apply peer multiples for valuation.
+3. **Day 3:** Estimate the forced selling: How much of the parent is owned by index funds? What percentage of AUM does the spin-off represent? (Spin-offs below the threshold for index inclusion are sold by index funds, creating temporary selling pressure.)
+4. **Day 4:** Set up the trade. Entry after the first week of trading (when forced selling is heaviest). Target: 12-month hold for re-rating to peer valuations.
+
+### Scenario 4: Idea Review and Portfolio Fit Check
+
+**Context:** You have generated 5 new ideas from this quarter's screen. Before adding any to the portfolio, check portfolio fit.
+
+**Action plan:**
+1. **For each idea, ask:**
+   - Does this idea overlap with any existing position? (Avoid doubling up on the same thesis)
+   - What factor exposure does it add? (Growth, value, momentum, quality)
+   - What sector concentration would it create?
+   - Is the liquidity sufficient? (Daily volume >$5M for institutional positions)
+   - What is the correlation with existing holdings?
+2. **Rank ideas by:**
+   - Standalone conviction (1-5)
+   - Portfolio fit (1-5)
+   - Urgency (is there a near-term catalyst?)
+   - Combined score determines priority for deep-dive research
+
+## Practice Exercise
+
+**Exercise: Run a Multi-Factor Screen and Generate Actionable Ideas**
+
+**Task 1: Build a Quality-at-a-Reasonable-Price (QARP) Screen**
+
+Combine quality and value criteria to find excellent businesses trading below their intrinsic value. Define your screen criteria:
+
+| Metric | Threshold | Why This Matters |
+|--------|-----------|------------------|
+| ROE | >?% | ? |
+| Revenue Growth (3yr CAGR) | >?% | ? |
+| EBITDA Margin | >?% | ? |
+| Debt/Equity | <? | ? |
+| P/E (NTM) | <? or below sector median | ? |
+| FCF Yield | >?% | ? |
+
+Fill in the thresholds and explain the rationale for each.
+
+**Task 2: Apply to a Specific Sector**
+
+Choose a sector (technology, healthcare, consumer, industrials, or financials). List 5 hypothetical companies that would pass your QARP screen. For each:
+- Company name and ticker
+- Key financial metrics
+- One-line thesis for why it is mispriced
+
+**Task 3: Thematic Overlay**
+
+Apply a thematic lens to your sector. Choose one of:
+- GLP-1 obesity drugs reshaping healthcare and consumer sectors
+- AI infrastructure spending
+- US manufacturing reshoring
+- Aging demographics
+- Energy transition / electrification
+
+For your chosen theme, identify 3 second-order beneficiaries (companies the market has not yet connected to the theme) and explain the value chain logic.
+
+**Task 4: Write a Complete One-Page Idea**
+
+Select the highest-conviction idea from your screen and write a complete one-page idea summary including: financial snapshot table, 5-bullet thesis, key risks, catalyst, next steps, suggested position size, price target, and stop-loss.
+
+**Task 5: Short Idea**
+
+Run a short screen on a sector of your choice. Identify one company with deteriorating fundamentals trading at a premium valuation. Write a 3-bullet short thesis with a specific catalyst and risk management plan.
 
 ## How to Add to Your Local Context
 
@@ -134,3 +476,16 @@ open ~/.claude/skills/equity-research/idea-generation.md
 - **Look for intersections**: The best ideas often sit at the crossroads of multiple screens (e.g., a quality company trading at value prices due to a temporary headwind)
 - **Track hit rates**: Which screens and approaches produce the best ideas? This meta-analysis improves your process over time
 - **Do not fall in love with screens**: A screen that worked in the past may not work in the future. Markets adapt and factors rotate
+- **Run screens at least quarterly**: Ideas have a shelf life. An idea generated in January may be stale by June if the price has moved or the fundamentals have changed
+- **Document everything**: Record screen criteria, output, and outcomes. This builds institutional knowledge and allows for process improvement
+
+## Dependencies
+
+**Required:**
+- Financial data provider (FactSet, Bloomberg, or publicly available data)
+- Screening tool or database
+
+**Optional:**
+- Excel or Python for custom screen construction
+- 13-F ownership data for crowding analysis
+- Expert network for qualitative validation of screen outputs

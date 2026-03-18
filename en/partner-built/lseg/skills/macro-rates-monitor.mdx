@@ -26,6 +26,7 @@ Macro-rates analysis is the context that every other financial analysis sits wit
 | **Breakeven Inflation** | The market's implied inflation expectation, derived from the difference between nominal and inflation-linked bond yields |
 | **PMI** | Purchasing Managers' Index; above 50 signals manufacturing expansion, below 50 signals contraction |
 | **Financial Conditions** | An aggregate assessment of how easy or tight it is to borrow and invest, reflecting rates, spreads, equity volatility, and credit availability |
+| **Term Premium** | The extra yield investors demand for holding longer-duration bonds -- compensation for duration risk and uncertainty |
 
 ## How It Works
 
@@ -38,13 +39,124 @@ Macro-rates analysis is the context that every other financial analysis sits wit
   <Step title="Synthesize">Combine into a dashboard with macro summary, curve analysis, real rate decomposition, swap spreads, and overall assessment.</Step>
 </Steps>
 
-## Macro Search Patterns
+## Worked Example: US Macro-Rates Dashboard
 
-When querying `qa_macroeconomic`, use wildcard patterns:
-- US: `"US*GDP*"`, `"US*CPI*"`, `"US*PCE*"`, `"US*UNEMP*"`
-- Eurozone: `"EZ*GDP*"`, `"EZ*HICP*"`
-- UK: `"UK*GDP*"`, `"UK*CPI*"`
-- Prefer seasonally adjusted series. Monthly for most indicators; GDP is quarterly.
+### Macro Summary
+
+| Indicator | Current | Prior | Direction | Signal |
+|-----------|---------|-------|-----------|--------|
+| Real GDP Growth (QoQ ann.) | 2.4% | 2.8% | Decelerating | Expansion (above trend) |
+| Core PCE (YoY) | 2.6% | 2.8% | Declining | Above target (2.0%) |
+| Unemployment Rate | 4.1% | 4.0% | Rising | Balanced (near NAIRU) |
+| Nonfarm Payrolls (MoM) | +180K | +210K | Slowing | Still positive, but decelerating |
+| ISM Manufacturing PMI | 49.8 | 50.2 | Declining | Borderline contraction |
+| Fed Funds Rate | 4.50-4.75% | 4.75-5.00% | Easing | 25bp cut in September |
+
+**Cycle Assessment:** The US economy is in **late-cycle expansion** -- growth is positive but decelerating, the labor market is cooling gradually, and inflation is declining toward target. The Fed has begun cutting rates, signaling that the tightening cycle is over. The key question is whether this is a "soft landing" (gradual deceleration, no recession) or the beginning of a more significant slowdown.
+
+### Yield Curve Snapshot
+
+| Tenor | Yield | 1M Change | 3M Change |
+|-------|-------|-----------|-----------|
+| 3M T-Bill | 4.55% | -20bp | -45bp |
+| 2Y UST | 4.10% | -15bp | -50bp |
+| 5Y UST | 3.95% | -8bp | -35bp |
+| 10Y UST | 4.05% | +2bp | -20bp |
+| 30Y UST | 4.30% | +8bp | -10bp |
+
+**Curve Slopes:**
+
+| Slope | Current | 3M Ago | 6M Ago | Signal |
+|-------|---------|--------|--------|--------|
+| 2s10s | -5bp | -45bp | -85bp | **Disinverting** -- moving toward positive |
+| 3M-10Y | -50bp | -95bp | -130bp | Still inverted but steepening rapidly |
+| 5s30s | +35bp | +28bp | +20bp | Steepening -- long end rising relative to belly |
+
+**Curve Shape:** The curve is **disinverting** from its deeply inverted state of 6 months ago. The 2s10s is near flat (-5bp) after being as inverted as -85bp. This disinversion is driven by the front end rallying (rate cuts priced in) while the long end stays anchored (concerns about fiscal deficits and inflation persistence). Historically, the transition from inverted to steepening is associated with recessions -- the curve typically steepens through a recession as the Fed cuts aggressively. However, a soft-landing scenario could see disinversion without recession.
+
+### Real Rate Decomposition
+
+| Tenor | Nominal Yield | Breakeven Inflation | Real Rate | Signal |
+|-------|--------------|-------------------|-----------|--------|
+| 2Y | 4.10% | 2.35% | 1.75% | Restrictive |
+| 5Y | 3.95% | 2.25% | 1.70% | Restrictive |
+| 10Y | 4.05% | 2.30% | 1.75% | Restrictive |
+
+**Assessment:** Real rates of 1.70-1.75% across the curve are **restrictive** -- well above the estimated neutral real rate of ~0.5-1.0%. This means monetary policy is still tight even after the first rate cut. The Fed has significant room to ease further before reaching neutral. Breakeven inflation at 2.25-2.35% is consistent with the Fed's 2% target (breakevens typically run 20-30bp above PCE due to measurement differences).
+
+### Swap Spreads
+
+| Tenor | Swap Rate | Govt Yield | Swap Spread (bp) | Signal |
+|-------|-----------|-----------|------------------|--------|
+| 2Y | 4.18% | 4.10% | +8bp | Normal (tight) |
+| 5Y | 4.02% | 3.95% | +7bp | Normal |
+| 10Y | 4.08% | 4.05% | +3bp | Normal (very tight) |
+
+**Assessment:** Swap spreads are tight across the curve, indicating **benign financial conditions**. No signs of systemic stress. The very tight 10Y swap spread (+3bp) reflects strong demand for Treasuries (from reserve managers, banks) relative to swaps. Historically, swap spreads widen during financial stress (>30bp signals concern; >50bp signals acute stress).
+
+### Overall Assessment
+
+The US macro-rates environment presents a **soft landing scenario with residual tightness**. Economic growth is positive but decelerating, inflation is trending toward target, and the Fed has begun easing. The yield curve is disinverting -- a constructive signal if it reflects orderly Fed easing rather than recession expectations.
+
+The key tension is between the front end (which is pricing further rate cuts) and the long end (which is anchored by fiscal deficit concerns and inflation persistence). Real rates remain restrictive at 1.70-1.75%, suggesting the Fed has room for 150-200bp of additional cuts before reaching neutral.
+
+**Investment Implications:**
+- **Duration:** Modestly long duration is attractive with real rates restrictive and the Fed easing. Front-end bonds offer the best risk/reward as rate cuts get priced in.
+- **Curve:** The disinversion trade (steepener) has largely played out from -85bp to -5bp. Further steepening requires either recession (aggressive rate cuts) or fiscal premium on the long end. Modest steepener position still makes sense.
+- **Credit:** Tight swap spreads and benign financial conditions support credit. But with spreads already tight, there is limited room for further tightening -- be selective in credit quality.
+
+## Daily Workflow for Macro-Rates Monitoring
+
+**Morning (7:30-8:00):** Check overnight data releases (Asian data, European PMIs). Pull yield curve levels and compute slope changes from prior close. Note any significant moves (>5bp in 10Y, >10bp in 2s10s).
+
+**Data Release Days:** On major data days (NFP, CPI, FOMC), monitor market reaction in real-time. Update the dashboard with the new data point and reassess the macro narrative.
+
+**Weekly:** Run the full dashboard update. Compute all curve slopes, real rates, and swap spreads. Compare to prior week and prior month. Publish to the team.
+
+**Monthly:** Produce a comprehensive macro-rates report with updated cycle assessment, curve analysis, and investment implications. Present to the investment committee.
+
+## Practice Exercise
+
+Build a macro-rates dashboard for the Eurozone using the following data:
+
+| Indicator | Value |
+|-----------|-------|
+| Eurozone GDP (QoQ) | +0.2% |
+| Eurozone Core HICP (YoY) | 2.8% |
+| Eurozone Unemployment | 6.4% |
+| ECB Deposit Rate | 3.50% |
+| German 2Y Bund Yield | 2.45% |
+| German 10Y Bund Yield | 2.30% |
+| German 30Y Bund Yield | 2.55% |
+| EUR 5Y Breakeven Inflation | 2.15% |
+| EUR 10Y Breakeven Inflation | 2.10% |
+| EUR 2Y Swap Rate | 2.65% |
+| EUR 10Y Swap Rate | 2.50% |
+
+**Tasks:**
+1. Compute the 2s10s Bund slope and classify the curve shape.
+2. Calculate real rates at 5Y and 10Y. Is ECB policy accommodative or restrictive?
+3. Compute swap spreads at 2Y and 10Y. Compare to the US swap spreads from the worked example.
+4. Write a 3-sentence overall assessment of the Eurozone macro-rates environment.
+5. Compare the Eurozone dashboard to the US dashboard. Which region has more restrictive monetary policy? Which curve is signaling more concern?
+
+## Common Mistakes
+
+1. **Looking at the yield curve level without the slope.** The level of yields (4% vs. 2%) matters for income. The slope of the curve matters for economic signals. An inverted curve at 4% is a very different environment from an inverted curve at 2%.
+
+2. **Treating the 2s10s as a timing tool.** Yield curve inversion has preceded every US recession since the 1960s -- but the lead time ranges from 6 months to 2 years. The curve is a reliable signal but a terrible timing tool.
+
+3. **Ignoring real rates.** Nominal rates alone are misleading. A 5% yield with 3% inflation is restrictive (2% real rate). A 5% yield with 6% inflation is accommodative (-1% real rate). Always compute and analyze real rates.
+
+4. **Confusing swap spreads with credit spreads.** Swap spreads measure the funding premium in the interbank market, not corporate credit risk. They are driven by Treasury supply/demand, bank balance sheet constraints, and repo market dynamics.
+
+5. **Not connecting macro data to rate market signals.** GDP growth of 2.4% with an inverted curve creates a tension -- the economy says "expansion" but the curve says "caution." Synthesize these signals rather than presenting them in isolation.
+
+6. **Over-reacting to single data points.** One strong jobs report does not end a rate-cutting cycle. One weak GDP print does not guarantee recession. Look at trends across multiple data releases, not individual prints.
+
+7. **Not specifying the investment implications.** A macro dashboard without actionable conclusions is an academic exercise. Always end with: "Given this environment, we recommend [duration/curve/credit positioning]."
+
+8. **Assuming central banks follow the curve.** The market may price 150bp of rate cuts, but the central bank may deliver only 75bp. Market pricing reflects expectations, not certainty. Separate what the market expects from what the central bank is likely to do.
 
 ## How to Add to Your Local Context
 
@@ -61,3 +173,6 @@ Customize by adding your firm's preferred macro indicators, historical context p
 - Real rates are the best measure of monetary policy stance -- nominal rates alone are misleading if inflation is high
 - Compare swap spreads to their historical range, not just absolute levels
 - Always provide a 2-3 sentence overall assessment that synthesizes all indicators into a coherent narrative
+- Connect the macro-rates assessment to specific investment recommendations -- what does this mean for duration, curve, and credit positioning?
+- Monitor the transition from inverted to steepening curves carefully -- historically, this is the highest-alert period for recession risk
+- Update the dashboard after every major data release or central bank meeting

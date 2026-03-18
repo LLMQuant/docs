@@ -14,7 +14,7 @@ At institutional research firms, model accuracy is how analysts are judged. Bloo
 ## Why It Matters
 
 - **Price target integrity**: Your investment recommendation (Buy/Hold/Sell) rests on your price target, which rests on your model. A stale model means a stale recommendation
-- **Client credibility**: When a PM calls asking "what's your updated EPS estimate?", having a current answer vs. "I haven't updated yet" makes or breaks the relationship
+- **Client credibility**: When a PM calls asking "what is your updated EPS estimate?", having a current answer vs. "I have not updated yet" makes or breaks the relationship
 - **Estimate revision signal**: Changes in analyst estimates are one of the strongest predictors of stock price movement. Upward revisions drive stocks higher; downward revisions drive them lower
 - **Learning**: Understanding why your estimates were wrong improves forecasting accuracy over time
 
@@ -31,35 +31,464 @@ At institutional research firms, model accuracy is how analysts are judged. Bloo
 | **Bridge Analysis** | Showing the walk from old estimates to new estimates, item by item |
 | **Non-Recurring Items** | One-time charges or gains that should not be projected forward |
 
-## How It Works
+## Worked Example: Updating the Starbucks (SBUX) Model After Q1 FY2025
 
-<Steps>
-  <Step title="Step 1: Identify What Changed">
-    Determine the update trigger: earnings release (new quarterly actuals), guidance change (company updated outlook), estimate revision (analyst changing assumptions from new data), macro update (interest rates, FX, commodity prices), or event-driven (M&A, restructuring, new product, management change).
-  </Step>
-  <Step title="Step 2: Plug New Data">
-    **After earnings:** Update every line item with reported actuals. Compare prior estimate vs. actual for revenue, gross margin, operating expenses, EBITDA, and EPS. Update segment detail, balance sheet changes (cash, debt, share count), and cash flow items (capex, working capital). Note any non-recurring items that should be excluded from forward projections.
-  </Step>
-  <Step title="Step 3: Revise Forward Estimates">
-    Based on new data, adjust forward estimates. Show old vs. new clearly in a bridge format:
+To illustrate the full model update process, walk through a detailed example using Starbucks.
 
-    | | Old FY Est | New FY Est | Change | Reason |
-    |--|-----------|-----------|--------|--------|
-    | Revenue | $X.XB | $X.XB | +X% | Stronger pricing |
-    | EBITDA | $X.XB | $X.XB | +X% | Margin beat flows through |
-    | EPS | $X.XX | $X.XX | +X% | Operating leverage |
-  </Step>
-  <Step title="Step 4: Recalculate Valuation">
-    Flow updated estimates through to valuation: recalculate DCF fair value with new cash flow projections, update P/E and EV/EBITDA price targets with new estimates, and derive the updated price target. Show old vs. new valuation and explain the change.
-  </Step>
-  <Step title="Step 5: Summarize and Recommend">
-    Write a concise summary: what changed, why, and what it means for the stock. Determine whether to maintain or change the rating, state the new price target with methodology, and calculate upside/downside to the current stock price.
-  </Step>
-</Steps>
+### Step 1: Identify What Changed
 
-<Tip>
-  Always reconcile your estimates to the company's reported figures before projecting forward. Non-recurring items should be separately identified and handled consistently across all periods.
-</Tip>
+**Trigger:** Starbucks reports Q1 FY2025 earnings (January 28, 2025). Fiscal Q1 = October-December 2024.
+
+**Prior estimates vs. actuals:**
+
+| Line Item | Prior Estimate | Actual | Delta | Notes |
+|-----------|---------------|--------|-------|-------|
+| Revenue | $9.30B | $9.40B | +$100M (+1.1%) | Better than feared |
+| US Comp Sales | -2.0% | -4.0% | -200bps | Worse on traffic |
+| International Comp | +3.0% | +5.0% | +200bps | China recovery |
+| US Revenue | $6.85B | $6.70B | -$150M | Comp miss |
+| Int'l Revenue | $1.90B | $2.10B | +$200M | China beat |
+| Channel Development | $0.55B | $0.60B | +$50M | CPG strength |
+| Gross Margin | 28.5% | 29.1% | +60bps | Input cost tailwind |
+| Operating Margin | 15.5% | 16.2% | +70bps | Efficiency savings |
+| EPS (Adjusted) | $0.87 | $0.93 | +$0.06 (+6.9%) | Margin + buyback |
+| Store Count (net new) | +400 | +385 | -15 | Slight miss |
+| Shares Outstanding | 1,140M | 1,130M | -10M | More buybacks |
+
+**Management Guidance Update:**
+
+| Metric | Prior FY2025 Guidance | Updated FY2025 Guidance | Change |
+|--------|----------------------|------------------------|--------|
+| Revenue Growth | 4-6% | 3-5% | Lowered |
+| US Comp Sales | Flat to +2% | -2% to flat | Lowered |
+| Int'l Comp Sales | +3-5% | +4-6% | Raised |
+| Operating Margin | 16-17% | 16.5-17.5% | Raised |
+| EPS Growth | 4-6% | 4-7% | Slightly raised |
+| New Stores | 1,600 | 1,500 | Lowered |
+
+### Step 2: Analyze Why Actuals Differed from Estimates
+
+Before changing forward estimates, understand the "why" behind each variance:
+
+**US Comp Sales Miss (-4% actual vs. -2% estimate):**
+```
+Traffic:  -6% (worse than -4% estimate)
+Ticket:   +2% (in line with estimate)
+Analysis: Traffic decline accelerated despite new product launches.
+          Management cited: (1) value perception gap vs. competitors,
+          (2) mobile order wait times deterring repeat visits,
+          (3) reduced afternoon daypart traffic.
+Question: Is this cyclical (temporary) or structural (permanent)?
+Assessment: Partially structural -- value perception requires pricing
+            action, which management committed to in Q2. Traffic likely
+            stabilizes but does not fully recover in FY2025.
+```
+
+**International Beat (+5% actual vs. +3% estimate):**
+```
+China comps:  +6% (vs. +2% estimate) -- recovery stronger than expected
+EMEA comps:   +4% (vs. +3% estimate) -- steady
+Japan comps:  +5% (vs. +4% estimate) -- tourism boost
+Analysis: China recovery is the key driver. Store count growth in China
+          accelerated. Management noted "acceleration in digital
+          engagement" and partnership momentum with local platforms.
+Question: Is China recovery sustainable?
+Assessment: Likely yes for 2-3 quarters as comps cycle easy comparisons.
+            Sustainable growth rate in China is probably +3-5% long-term.
+```
+
+**Margin Beat (16.2% operating margin vs. 15.5% estimate):**
+```
+Gross margin: +60bps vs. estimate
+  - Lower coffee prices: +30bps (commodity tailwind)
+  - Product mix shift (cold beverages higher margin): +20bps
+  - Supply chain efficiencies: +10bps
+
+Operating margin: +70bps vs. estimate
+  - Gross margin beat: +60bps (flows through)
+  - SG&A discipline: +10bps (lower marketing spend)
+
+Analysis: Commodity tailwind may be temporary (coffee futures are volatile).
+          Mix shift and supply chain efficiencies are sustainable.
+Assumption change: Raise FY2025 gross margin by 30bps (50% of beat
+          flows through, as commodity benefit may not persist all year).
+```
+
+### Step 3: Revise Forward Estimates (Bridge Analysis)
+
+**Full-Year FY2025 Estimate Changes:**
+
+| Metric | Old FY2025E | New FY2025E | Change | Reason |
+|--------|-----------|-----------|--------|--------|
+| Revenue | $37.5B | $37.2B | -0.8% | Lower US comps partly offset by stronger int'l |
+| US Comp Sales | +1.0% | -1.5% | -250bps | Q1 miss + lowered guidance; gradual improvement |
+| Int'l Comp Sales | +3.5% | +4.5% | +100bps | China recovery stronger than expected |
+| Gross Margin | 28.8% | 29.1% | +30bps | Commodity tailwind + mix shift |
+| Operating Margin | 16.0% | 16.5% | +50bps | Efficiency savings + margin beat flows through |
+| EPS (Adjusted) | $3.60 | $3.78 | +5.0% | Higher margins + buybacks more than offset lower rev |
+| Net New Stores | 1,600 | 1,500 | -100 | Lowered guidance |
+| Share Count (avg) | 1,140M | 1,130M | -10M | Accelerated buyback |
+| Free Cash Flow | $3.8B | $4.0B | +5.3% | Higher margins, lower capex (fewer stores) |
+
+**Quarterly Estimate Revisions:**
+
+| | Q2 FY25E (Old) | Q2 FY25E (New) | Q3 FY25E (Old) | Q3 FY25E (New) | Q4 FY25E (Old) | Q4 FY25E (New) |
+|--|---------|---------|---------|---------|---------|---------|
+| Revenue | $9.10B | $8.95B | $9.50B | $9.40B | $9.60B | $9.55B |
+| US Comp | +0.5% | -2.0% | +1.5% | 0.0% | +2.0% | +0.5% |
+| Int'l Comp | +3.5% | +5.0% | +3.5% | +4.5% | +3.5% | +4.0% |
+| EPS | $0.85 | $0.89 | $0.92 | $0.97 | $0.96 | $1.02 |
+
+**Key Assumption Change Documentation:**
+
+```
+ASSUMPTION LOG -- SBUX Model Update, January 29, 2025
+
+1. US Comp Sales: Lowered Q2-Q4 estimates by 200-250bps each.
+   Reason: Q1 traffic decline of -6% was worse than expected.
+   Management guidance lowered to "-2% to flat" for the year.
+   I assume gradual improvement from -4% in Q1 to +0.5% in Q4
+   as value menu launches and mobile order improvements take effect.
+
+2. International Comp Sales: Raised Q2-Q4 estimates by 100-150bps.
+   Reason: China recovery stronger than modeled. Q1 at +6% vs. +2%
+   estimate. Raising to reflect easier comparisons and digital
+   engagement improvements. Assume +5% in Q2, +4.5% in Q3, +4% in Q4.
+
+3. Gross Margin: Raised by 30bps for the full year.
+   Reason: Q1 beat of 60bps. Applying 50% flow-through because
+   coffee commodity tailwind may not persist. Mix shift toward cold
+   beverages is sustainable.
+
+4. Share Count: Lowered by 10M shares.
+   Reason: Company accelerated buyback pace in Q1. Assuming this
+   pace continues given strong FCF and management commitment.
+
+5. Store Count: Lowered net openings from 1,600 to 1,500.
+   Reason: Management lowered guidance, citing "optimization of
+   real estate strategy" and focus on profitability over growth.
+```
+
+### Step 4: Recalculate Valuation
+
+**Valuation Impact:**
+
+| Method | Prior Value | Updated Value | Change | Methodology |
+|--------|-----------|-------------|--------|-------------|
+| DCF (WACC 9.0%, TGR 2.5%) | $93 | $98 | +$5 | Higher FCF from margin expansion |
+| NTM P/E (26x * $3.60) | $94 | $98 | +$4 | 26x * $3.78 new EPS |
+| NTM EV/EBITDA (16x * $6.1B) | $90 | $95 | +$5 | 16x * $6.4B new EBITDA |
+| **Blended Price Target** | **$92** | **$97** | **+$5 (+5.4%)** | Equal weight |
+
+**Price target derivation:**
+```
+Blended price target:
+  DCF value:       $98  (weight: 33%)  = $32.34
+  NTM P/E value:   $98  (weight: 34%)  = $33.32
+  EV/EBITDA value:  $95  (weight: 33%)  = $31.35
+  Blended:         $97  (rounded)
+
+Current stock price: $88
+Upside to price target: $97 / $88 = 10.2%
+Prior upside: $92 / $88 = 4.5%
+
+Multiple check: $97 PT / $3.78 NTM EPS = 25.7x P/E
+Historical range: 22-30x. Current: within range. Reasonable.
+```
+
+### Step 5: Rating Decision and Summary
+
+```
+STARBUCKS (SBUX) -- MODEL UPDATE SUMMARY
+Date: January 29, 2025
+
+HEADLINE: Mixed quarter -- US traffic worse, margins better.
+EPS raised on margin beat; revenue lowered on US comp miss.
+Net: raising PT to $97 from $92. MAINTAIN HOLD.
+
+ESTIMATE CHANGES:
+| | Old | New | Change |
+|--|-----|-----|--------|
+| FY25 Revenue | $37.5B | $37.2B | -0.8% |
+| FY25 EPS | $3.60 | $3.78 | +5.0% |
+| FY26 EPS | $4.00 | $4.15 | +3.8% |
+| Price Target | $92 | $97 | +5.4% |
+| Rating | Hold | Hold | No change |
+
+WHY NOT UPGRADE TO BUY?
+Despite the EPS raise, we maintain Hold because:
+1. US traffic decline is accelerating (-6% in Q1), and the
+   turnaround timeline is uncertain
+2. The margin beat was partly commodity-driven (temporary)
+3. At $88, the stock offers 10% upside to PT -- below our
+   15% threshold for a Buy rating
+4. Management is executing well on margins but the revenue
+   growth story remains unproven under the new CEO
+
+WHAT WOULD MAKE US UPGRADE?
+- US comp sales turn positive for 2 consecutive quarters
+- Evidence that menu innovation is driving incremental traffic
+- Stock declines to $80 or below (15%+ upside to $97 PT)
+
+NEXT CATALYST: Q2 FY2025 earnings (late April). Key focus:
+US comp trajectory and impact of value menu launch in February.
+```
+
+## Full Skill Workflow (From SKILL.md)
+
+### Phase 1: Identify What Changed
+
+Determine the update trigger:
+
+| Trigger | Action Required | Urgency |
+|---------|----------------|---------|
+| **Earnings release** | Full model update: plug actuals, revise forward estimates | Same-day / next-day |
+| **Guidance change** | Update guidance-dependent assumptions, recalculate valuation | Same-day |
+| **Estimate revision** | Change specific assumptions based on new data | Within 1 week |
+| **Macro update** | Adjust rates, FX, commodity assumptions across all models | Within 1 week |
+| **Event-driven** | M&A, restructuring, new product, management change | Case-by-case |
+
+### Phase 2: Plug New Data
+
+**After earnings, update every line item with reported actuals:**
+
+| Line Item | Prior Estimate | Actual | Delta | Notes |
+|-----------|---------------|--------|-------|-------|
+| Revenue | | | | |
+| Gross Margin | | | | |
+| Operating Expenses | | | | |
+| EBITDA | | | | |
+| EPS | | | | |
+| Key metric 1 | | | | |
+| Key metric 2 | | | | |
+
+**Segment Detail** (if applicable):
+- Update each segment's revenue and margin
+- Note any segment mix shifts
+- Identify which segments drove the beat/miss
+
+**Balance Sheet / Cash Flow Updates:**
+- Cash and debt balances (for net debt and EV calculation)
+- Share count (buybacks, dilution from stock comp)
+- Capex actual vs. estimate
+- Working capital changes (inventory, receivables, payables)
+- Any new debt issuance or repayment
+
+**Non-Recurring Items Identification:**
+- Restructuring charges
+- Asset impairments
+- Legal settlements
+- Acquisition-related costs
+- One-time tax benefits or charges
+- For each: quantify, determine if it should flow through to forward estimates
+
+### Phase 3: Revise Forward Estimates
+
+Based on new data, adjust forward estimates using a bridge analysis:
+
+| | Old FY Est | New FY Est | Change | Old Next FY | New Next FY | Change | Reason |
+|--|-----------|-----------|--------|------------|------------|--------|--------|
+| Revenue | | | | | | | |
+| Gross Margin | | | | | | | |
+| EBITDA | | | | | | | |
+| EPS | | | | | | | |
+
+**Key assumption changes (document each):**
+```
+For each changed assumption, record:
+- What: Revenue growth rate changed from X% to Y%
+- Why: Q[X] beat/miss + management commentary
+- Duration: Temporary (1-2 quarters) or permanent
+- Confidence: High/Medium/Low
+```
+
+### Phase 4: Recalculate Valuation
+
+Flow updated estimates through to valuation:
+
+| Valuation Method | Prior | Updated | Change |
+|-----------------|-------|---------|--------|
+| DCF fair value | $XX | $XX | +/- $X |
+| P/E (NTM EPS x target multiple) | $XX | $XX | +/- $X |
+| EV/EBITDA (NTM EBITDA x target multiple) | $XX | $XX | +/- $X |
+| **Blended Price Target** | **$XX** | **$XX** | **+/- $X** |
+
+**Consistency check:**
+```
+Price Target / NTM EPS = Implied P/E multiple
+  - Is this within the historical range?
+  - Is this consistent with the company's growth and quality?
+
+Price Target / Current Price = Upside/Downside
+  - Does the upside/downside support the rating?
+  - Buy: typically requires 15%+ upside to PT
+  - Hold: typically -10% to +15%
+  - Sell: typically >10% downside to PT
+```
+
+### Phase 5: Summarize and Recommend
+
+Write a concise summary covering:
+1. **What changed**: 2-3 sentences on the key developments
+2. **Estimate changes**: Table showing old vs. new for key metrics
+3. **Thesis impact**: Is this a thesis-changing event or noise?
+4. **Rating/PT**: Maintain or change? State new price target with methodology
+5. **Upside/downside**: Calculate and state explicitly
+6. **Next catalyst**: What is the next event that will test the thesis?
+
+### Phase 6: Output
+
+- **Updated Excel model** (if the user provides the existing model file)
+- **Estimate change summary** (markdown or Word document)
+- **Updated price target derivation** (showing old vs. new)
+
+## Common Mistakes (and How to Avoid Them)
+
+<Accordion title="Mistake 1: Plugging Actuals Without Understanding the 'Why'">
+  **What goes wrong:** Revenue beat by $100M. You update Q1 actual revenue and mechanically raise Q2-Q4 by a proportional amount. But the beat was driven by a one-time government contract that will not repeat. Your forward estimates are now too high.
+
+  **How to avoid it:** Before changing forward estimates, understand the source of every variance. Was the beat driven by pricing (sustainable), volume (may or may not repeat), one-time items (do not project forward), or timing (pull-forward from future quarters)? The "why" determines how much of the beat flows into forward estimates.
+</Accordion>
+
+<Accordion title="Mistake 2: Not Updating the Balance Sheet">
+  **What goes wrong:** You update revenue, margins, and EPS but forget to update the balance sheet. The company raised $2B in debt during the quarter. Your EV (Enterprise Value) is now understated by $2B, which means your EV-based valuation multiples (EV/EBITDA, EV/Revenue) are wrong, which means your price target is wrong.
+
+  **How to avoid it:** Always update cash, debt, and share count after earnings. These three items directly affect EV and per-share metrics. A 5% change in share count due to buybacks can shift EPS by 5% even with no change to net income.
+</Accordion>
+
+<Accordion title="Mistake 3: Inconsistent GAAP vs. Adjusted Treatment">
+  **What goes wrong:** Your revenue estimate is GAAP but your EPS estimate excludes stock-based compensation (adjusted). You forget to include a restructuring charge in GAAP EPS but include it in adjusted EPS. The numbers are internally inconsistent and do not tie.
+
+  **How to avoid it:** Maintain both GAAP and adjusted columns in your model. For each non-recurring item, explicitly decide: Is this included in GAAP? Is this included in adjusted? Is this projected forward? Create a reconciliation table that walks from GAAP to adjusted EPS.
+</Accordion>
+
+<Accordion title="Mistake 4: Not Checking How Your Revised Estimates Compare to Consensus">
+  **What goes wrong:** After updating, your FY2025 EPS is $4.50 -- 20% above consensus of $3.75. You do not notice this gap. Either you are making a bold call (which you should explicitly defend) or you have an error in your model. Neither situation is addressed.
+
+  **How to avoid it:** After every model update, compare your revised estimates to consensus. If your estimates are more than 5% above or below consensus, explicitly document why. "Our FY2025 EPS of $4.50 is 20% above consensus because we assume margin expansion that the Street is not modeling" is a valid view. An unexplained gap is likely an error.
+</Accordion>
+
+<Accordion title="Mistake 5: Forgetting to Update the Price Target">
+  **What goes wrong:** You update the model, raise EPS by 10%, and publish the updated estimates -- but forget to recalculate the price target. Your estimates now imply a higher valuation, but your price target still reflects old estimates. The rating may no longer be consistent.
+
+  **How to avoid it:** The last step of every model update is recalculating the price target. Use at least two methods (DCF + multiples) and verify that the blended price target supports the rating. If the upside changes materially (e.g., from 20% to 5%), consider a rating change.
+</Accordion>
+
+<Accordion title="Mistake 6: Projecting Non-Recurring Items Forward">
+  **What goes wrong:** The company had a $200M legal settlement gain in Q3. Your model automatically flows this into Q3 of every future year, inflating EBITDA and EPS by $200M perpetually. The settlement was a one-time event.
+
+  **How to avoid it:** For every unusual item, ask: Will this recur next year? If no, zero it out in the projection periods. Common non-recurring items: restructuring charges, asset impairments, legal settlements, acquisition costs, gains/losses on asset sales, one-time tax benefits.
+</Accordion>
+
+<Accordion title="Mistake 7: Not Tracking Your Estimate Revision History">
+  **What goes wrong:** After two years of model updates, you cannot remember what your original estimates were, when you changed them, or why. You cannot learn from your mistakes because there is no record.
+
+  **How to avoid it:** Maintain an estimate revision log in your model (a separate tab). Each row: date, metric, old estimate, new estimate, change %, reason. Over time, this log reveals systematic biases (e.g., "I consistently overestimate revenue growth by 2%").
+</Accordion>
+
+<Accordion title="Mistake 8: Mechanical Run-Rating Without Judgment">
+  **What goes wrong:** Q1 EPS was $1.00. You annualize it: $4.00 for the full year. But Q1 is the company's seasonally weakest quarter (15% of annual revenue). The proper estimate is $5.50, not $4.00.
+
+  **How to avoid it:** Understand the company's seasonal patterns. Many businesses have uneven quarterly distributions: retailers are Q4-heavy, tax preparers are Q1-heavy, and enterprise software has a December year-end. Model each quarter individually rather than simply annualizing.
+</Accordion>
+
+<Accordion title="Mistake 9: Ignoring Share Count Changes">
+  **What goes wrong:** Net income is up 5% but EPS is up 8%. You model net income growth correctly but miss the EPS impact because you forgot to reduce the share count for buybacks. Or the opposite: the company issued shares for an acquisition, diluting EPS, and you missed it.
+
+  **How to avoid it:** Track diluted share count in every update. Sources of share count change: buybacks (decrease), stock-based compensation vesting (increase), convertible debt conversion (increase), secondary offerings (increase), employee stock purchase plans (increase). Update the share count in the model and verify the EPS calculation ties.
+</Accordion>
+
+<Accordion title="Mistake 10: Updating Only the Income Statement">
+  **What goes wrong:** Revenue and EPS are updated, but the cash flow statement and balance sheet are stale. Your DCF uses old free cash flow projections. Your net debt is wrong, making your EV wrong, making your EV-based multiples wrong.
+
+  **How to avoid it:** A model update must flow through all three financial statements. Revenue and margin changes affect the income statement, which affects the cash flow statement (through net income and working capital), which affects the balance sheet (through cash accumulation). Update all three, or the model is internally inconsistent.
+</Accordion>
+
+## Daily Workflow Scenarios
+
+### Scenario 1: Post-Earnings Model Update (Same Day)
+
+**4:15 PM:** Company reports Q3 earnings. Stock is moving 5% after hours.
+
+**Action plan:**
+1. **4:15-4:45 PM:** Download press release. Pull key actuals into the model. Compare to your estimates and consensus. Quantify beat/miss on each line.
+2. **4:45-5:30 PM:** Listen to the earnings call (or read the transcript as it is published). Note guidance changes and key assumption shifts.
+3. **5:30-7:00 PM:** Update the model:
+   - Plug Q3 actuals
+   - Revise Q4 and FY2025 estimates based on Q3 trends and updated guidance
+   - Update balance sheet (cash, debt, share count)
+   - Recalculate DCF and price target
+4. **7:00-8:00 PM:** Write the estimate change summary. Include: old vs. new table, key assumption changes, rating/PT action.
+5. **8:00-9:00 PM:** Draft the earnings update report (pages 1-3, most critical sections first).
+6. **Next morning 7:00 AM:** Publish the updated model and report.
+
+### Scenario 2: Model Update After Guidance Change (No Earnings)
+
+**Context:** A company issues a mid-quarter guidance update, raising revenue guidance by 3% but maintaining margin guidance.
+
+**Action plan:**
+1. **Same day (1 hour):** Read the guidance update. Why are they raising? Is it demand-driven, pricing-driven, or acquisition-related?
+2. **Same day (1 hour):** Update the model: raise revenue estimates for the current quarter and full year. Flow through to EBITDA and EPS at existing margin assumptions.
+3. **Same day (30 minutes):** Recalculate price target. If the upside changes materially, consider a rating change.
+4. **Same day (30 minutes):** Publish a brief note: "SBUX guides Q2 revenue above consensus. Raising FY2025 EPS to $X from $X. Maintain Buy, PT $XX from $XX."
+
+### Scenario 3: Multi-Model Update During Earnings Season
+
+**Context:** Five coverage companies report this week. You need to update all five models.
+
+**Action plan:**
+1. **Pre-plan:** Prioritize by market cap and client interest. The largest name gets the most thorough update.
+2. **For each company:**
+   - Day of earnings: Plug actuals, note initial beat/miss (30 minutes per company)
+   - Day after: Full model update with revised estimates and price target (2-3 hours for priority names, 1 hour for less important names)
+   - Day after: Publish note
+3. **End of week:** Review all updates for consistency. Are there sector-level themes (pricing power, demand weakness) that should be reflected across multiple models?
+
+### Scenario 4: Macro-Driven Multi-Model Update
+
+**Context:** The Fed cuts rates by 50bps unexpectedly. This affects all models through: lower discount rate in DCF, lower interest expense for leveraged companies, lower cost of capital for growth companies.
+
+**Action plan:**
+1. **Day 1 (2 hours):** Update the DCF WACC assumption across all models. Reduce by 25-50bps depending on how much of the rate cut you expect to persist.
+2. **Day 1 (1 hour):** For highly leveraged companies, update interest expense projections. Calculate the EPS impact of lower rates.
+3. **Day 2 (2 hours):** Recalculate all price targets. Publish a sector note: "Rate cut impact on [sector] coverage: Raising PTs across the board. Biggest beneficiaries: [names with most leverage or most DCF sensitivity]."
+
+## Practice Exercise
+
+**Exercise: Full Model Update for Meta Platforms (META)**
+
+Meta reports Q4 2024 earnings. Here are the results:
+
+| Metric | Your Prior Estimate | Consensus | Actual |
+|--------|-------------------|-----------|--------|
+| Revenue | $46.5B | $46.9B | $48.4B |
+| Daily Active People | 3.30B | 3.32B | 3.35B |
+| Ad Impressions Growth | +5% | +6% | +8% |
+| Avg Price per Ad Growth | +15% | +14% | +14% |
+| Reality Labs Revenue | $1.2B | $1.1B | $1.1B |
+| Reality Labs Loss | -$4.5B | -$4.8B | -$5.0B |
+| Total Operating Margin | 40% | 41% | 43% |
+| EPS (Adjusted) | $6.50 | $6.75 | $7.15 |
+| Capex | $10.5B | $11.0B | $14.8B |
+| Q1 2025 Revenue Guidance | N/A | $45.0B | $42.5-45.5B |
+| FY2025 Capex Guidance | N/A | $38B | $60-65B |
+
+**Task 1: Analyze the Quarter**
+For each line item, quantify the beat/miss and explain why actuals differed from your estimates. Which variances should flow into forward estimates and which are one-time?
+
+**Task 2: Update Forward Estimates**
+Build a bridge table showing your old vs. new FY2025 estimates for: Revenue, Operating Margin, EPS, and Free Cash Flow. Explain each change.
+
+Note: The massive capex guidance ($60-65B vs. $38B expected) is the key debate. How does this affect your model?
+
+**Task 3: Recalculate Valuation**
+Using: (a) 22x forward P/E on your new NTM EPS estimate, and (b) a DCF with 10% WACC and 3% terminal growth rate, calculate the updated price target. Show the math.
+
+**Task 4: Rating Decision**
+The stock is trading at $620. Based on your updated price target, is the upside sufficient for a Buy rating (typically >15%)? If not, what would need to change?
+
+**Task 5: Write the Estimate Change Summary**
+Write a 1-page summary including: headline take, estimate change table, key assumption changes, rating/PT action, and next catalyst.
 
 ## How to Add to Your Local Context
 
@@ -117,3 +546,15 @@ To compare your estimates against consensus in real-time, configure your data pr
 - **Share count matters**: Dilution from stock-based compensation, convertible debt, or buybacks can materially affect EPS even when net income is unchanged
 - **Model the balance sheet**: Cash generation, debt paydowns, and capital returns matter for equity value. Do not just model the income statement
 - **Flag key sensitivities**: After updating, note which assumptions your price target is most sensitive to. This helps PMs understand the risk/reward
+- **Speed matters during earnings season**: A model update published 3 days after earnings is worth less than one published same-day. Prioritize speed for important names
+
+## Dependencies
+
+**Required:**
+- Excel or equivalent spreadsheet tool for the financial model
+- Access to earnings press release and transcript
+
+**Optional:**
+- Bloomberg/FactSet for consensus comparison
+- SEC EDGAR for 10-Q filing details
+- Python for automated data extraction and model population

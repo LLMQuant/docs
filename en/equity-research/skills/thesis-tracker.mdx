@@ -32,42 +32,469 @@ Without a written thesis, investment decisions become emotional. You buy because
 | **Disconfirming Evidence** | Data that challenges the thesis -- critical to track rigorously |
 | **Catalyst** | An event that should prove or disprove a specific pillar |
 | **Position Sizing** | How much capital to allocate, which should correlate with conviction level |
+| **Kill Criteria** | The specific, measurable conditions under which you would exit the position entirely |
 
-## How It Works
+## Worked Example: Long Shopify (SHOP) Thesis
 
-<Steps>
-  <Step title="Step 1: Define or Load Thesis">
-    **For a new thesis**, capture all components: company name and ticker, position direction (long/short), 1-2 sentence core thesis statement, 3-5 supporting pillars, 3-5 risks that would invalidate the thesis, upcoming catalysts, target price and valuation methodology, and stop-loss trigger.
+To illustrate how thesis tracking works in practice, walk through a complete example from thesis creation through multiple updates.
 
-    **For an existing thesis**, identify the new data point or development that triggered the review.
-  </Step>
-  <Step title="Step 2: Log the Update">
-    For each new data point, record: the date, what changed (earnings beat, management departure, competitor move, regulatory change), which pillar it affects, whether it strengthens/weakens/neutralizes that pillar, the recommended action (no change, increase, trim, or exit), and updated conviction level.
-  </Step>
-  <Step title="Step 3: Update the Scorecard">
-    Maintain a running scorecard across all pillars, tracking original expectations vs. current status:
+### Initial Thesis (Created January 15, 2025)
 
-    | Pillar | Original Expectation | Current Status | Trend |
-    |--------|---------------------|----------------|-------|
-    | Revenue growth >20% | On track | Q3 was 22% | Stable |
-    | Margin expansion | Behind | Margins flat YoY | Concerning |
-    | New product launch | Pending | Delayed to Q2 | Watch |
-  </Step>
-  <Step title="Step 4: Update the Catalyst Calendar">
-    Track upcoming catalysts with expected dates, impact assessment, and notes on positioning.
-  </Step>
-  <Step title="Step 5: Produce Output">
-    A thesis summary suitable for morning meeting discussion, portfolio review, or risk committee presentation. Format: concise markdown or Word document with the scorecard, recent updates, and current conviction level.
-  </Step>
-</Steps>
+**Company:** Shopify (SHOP) | **Direction:** Long | **Entry Price:** $105
 
-<Tip>
-  A thesis should be **falsifiable** -- if nothing could disprove it, it is not a thesis. Define what would make you wrong *before* you enter the position.
-</Tip>
+**Core Thesis Statement:**
+"Long Shopify -- the company is transitioning from a pure e-commerce platform to a unified commerce operating system. Merchant Solutions (payments, fulfillment, lending) will grow faster than Subscription Solutions, driving a revenue mix shift that improves take rates and margins. The company has demonstrated operating discipline since the 2022 restructuring, and operating margins should expand from 15% to 22%+ by FY2027 as the platform scales. Price target $155, representing 48% upside over 18 months."
 
-<Note>
-  Track disconfirming evidence as rigorously as confirming evidence. It is easy to notice things that support your view and miss things that challenge it.
-</Note>
+**Supporting Pillars:**
+
+| # | Pillar | Expectation | Measurement | Timeline |
+|---|--------|-------------|-------------|----------|
+| 1 | GMV Growth > E-commerce Market | Shopify GMV grows 20%+ annually vs. 10% overall e-commerce growth, driven by enterprise migration and international expansion | Quarterly GMV vs. industry data | Q1-Q4 2025 |
+| 2 | Take Rate Expansion | Merchant Solutions take rate expands from 2.85% to 3.10%+ as Shop Pay, Capital, and Fulfillment penetrate the merchant base | Quarterly take rate = Merchant Solutions Revenue / GMV | Q2 2025-Q4 2026 |
+| 3 | Operating Margin Expansion | Non-GAAP operating margin expands from 15% to 18%+ in FY2025 and 22%+ by FY2027, driven by headcount discipline and revenue scaling | Quarterly non-GAAP operating margin | FY2025-FY2027 |
+| 4 | Enterprise Market Share Gains | Shopify Plus (enterprise tier) grows 25%+ annually as mid-market and enterprise merchants migrate from legacy platforms | Plus merchant count, Plus MRR, enterprise case studies | Quarterly |
+| 5 | International Revenue Acceleration | International revenue grows from 28% to 35%+ of total as EMEA and APAC deployments scale | Quarterly international revenue % and growth rate | FY2025-FY2026 |
+
+**Key Risks:**
+
+| # | Risk | Probability | Impact | Mitigation |
+|---|------|-------------|--------|------------|
+| 1 | E-commerce growth slowdown | Medium | High | Shopify gains share even in slower growth; merchant count diversification |
+| 2 | Take rate compression from competition | Low | High | Shop Pay and integrated stack create switching costs |
+| 3 | Enterprise platform churn to Commercetools/BigCommerce | Medium | Medium | Shopify Plus feature velocity exceeds competitors |
+| 4 | Macro-driven SMB merchant failure | Medium | Medium | Revenue diversification toward enterprise; recurring subscription base |
+| 5 | Margin expansion fails -- reinvestment exceeds expectations | Medium | High | Management has publicly committed to margin targets |
+
+**Stop-Loss Triggers (exit regardless of conviction):**
+1. GMV growth decelerates below 15% for two consecutive quarters (below e-commerce market growth + share gain)
+2. Operating margin contracts below 12% on a non-GAAP basis for two consecutive quarters
+3. Take rate declines below 2.70% (losing pricing power)
+4. CEO Tobi Lutke departs (key-man risk)
+
+**Catalysts:**
+| Date | Event | Expected Impact | Pillar Affected |
+|------|-------|-----------------|-----------------|
+| Feb 11, 2025 | Q4 2024 Earnings | GMV and take rate confirmation | 1, 2 |
+| May 2025 | Q1 2025 Earnings | Margin expansion confirmation | 3 |
+| Jun 2025 | Shopify Editions (product launch) | Enterprise feature updates | 4 |
+| Aug 2025 | Q2 2025 Earnings | International growth data | 5 |
+
+**Valuation:**
+| Method | Value | Weight |
+|--------|-------|--------|
+| DCF (15% WACC, 25x terminal FCF) | $148 | 40% |
+| NTM EV/Revenue 12x (vs. 10x current) | $158 | 30% |
+| NTM P/E 55x (growth-adjusted) | $160 | 30% |
+| **Weighted Price Target** | **$155** | |
+
+**Conviction Level:** HIGH
+
+**Position Size:** 4.0% of portfolio (high conviction = above-average position)
+
+---
+
+### Update 1: Q4 2024 Earnings (February 12, 2025)
+
+**Trigger:** Shopify reports Q4 2024 earnings on February 11, 2025.
+
+**Key Results:**
+
+| Metric | Expectation | Actual | Assessment |
+|--------|------------|--------|------------|
+| Revenue | $2.33B | $2.42B | Beat by $90M (+3.9%) |
+| GMV | $75.0B | $79.5B | Beat by $4.5B (+6.0%) |
+| Take Rate | 2.87% | 2.91% | Beat by 4bps |
+| Non-GAAP Op Margin | 16.0% | 18.2% | Beat by 220bps |
+| Shopify Plus MRR | $160M | $172M | Beat by $12M (+7.5%) |
+| International Revenue % | 29% | 30% | Slight beat |
+
+**Pillar Scorecard Update:**
+
+| Pillar | Prior Status | New Status | Evidence |
+|--------|-------------|------------|----------|
+| 1. GMV > E-commerce | On Track | **Ahead** | GMV +24% YoY vs. ~10% e-commerce growth. Market share gains accelerating |
+| 2. Take Rate Expansion | On Track | **Ahead** | Take rate 2.91%, up from 2.85% QoQ. Shop Pay adoption driving gains |
+| 3. Operating Margin | On Track | **Ahead** | 18.2% vs. 15% baseline -- faster than expected. Headcount discipline working |
+| 4. Enterprise Share | On Track | **Ahead** | Plus MRR $172M, +30% YoY. Several enterprise case studies mentioned on call |
+| 5. International | Pending | **On Track** | 30% of revenue, +35% YoY. EMEA growing fastest |
+
+**Thesis Impact:** All five pillars strengthened. Q4 beat confirms the thesis is playing out faster than expected.
+
+**Action:** Increase position from 4.0% to 5.0%. Raise price target to $165 (from $155) based on higher margin estimates.
+
+**Updated Conviction:** HIGH (increased confidence)
+
+**Updated Price Target Derivation:**
+```
+Old FY2025 EPS estimate: $2.85
+New FY2025 EPS estimate: $3.15 (+10.5%)
+Reason: Higher revenue baseline + faster margin expansion
+
+Old price target: $155 (55x $2.85 EPS, blended)
+New price target: $165 (52x $3.15 EPS, slight multiple compression due to higher base)
+Upside from current ($112): 47%
+```
+
+---
+
+### Update 2: Competitor Move (March 15, 2025)
+
+**Trigger:** BigCommerce announces partnership with Google Cloud to offer free migration tools for Shopify merchants.
+
+**Assessment:**
+
+| Question | Analysis |
+|----------|----------|
+| Which pillar does this affect? | Pillar 4 (Enterprise Share) and indirectly Pillar 1 (GMV Growth) |
+| How significant is this? | **Low impact.** BigCommerce has <3% market share. Free migration tools have existed before without meaningful churn. Shopify's integrated stack (payments + fulfillment + capital) creates high switching costs. |
+| Does it change the thesis? | No. Monitor for any change in Shopify Plus churn rate next quarter. |
+| Action? | **No change.** Maintain position at 5.0%. Note as a risk to revisit. |
+
+**Updated Risk Assessment:**
+- Risk #3 (Enterprise churn): Probability upgraded from Medium to Medium-High. No action yet, but monitoring threshold: if Plus merchant churn rate exceeds 3% (vs. current ~1.5%), downgrade this pillar.
+
+---
+
+### Update 3: Thesis Partially Broken (August 2025 -- Hypothetical)
+
+**Trigger:** Shopify reports Q2 2025 earnings. GMV growth decelerates to 16% and take rate declines to 2.82%.
+
+**Key Results:**
+
+| Metric | Expectation | Actual | Assessment |
+|--------|------------|--------|------------|
+| Revenue | $2.55B | $2.48B | Miss by $70M (-2.7%) |
+| GMV | $68.0B | $65.2B | Miss by $2.8B (-4.1%) |
+| Take Rate | 2.95% | 2.82% | Miss by 13bps |
+| Non-GAAP Op Margin | 19.5% | 18.8% | Miss by 70bps |
+| FY2025 Guidance | Maintained | Lowered | Revenue growth guided to 18% from 22% |
+
+**Pillar Scorecard Update:**
+
+| Pillar | Prior Status | New Status | Evidence |
+|--------|-------------|------------|----------|
+| 1. GMV > E-commerce | Ahead | **Behind** | GMV growth 16%, barely above market. Share gains slowing |
+| 2. Take Rate Expansion | Ahead | **BROKEN** | Take rate declined 9bps sequentially. Pricing competition from Square/Stripe |
+| 3. Operating Margin | Ahead | **On Track** | Slight miss but still 18.8%, above original 18% target |
+| 4. Enterprise Share | Ahead | On Track | Plus MRR still growing 25%, though new merchant adds slowing |
+| 5. International | On Track | On Track | Still on trajectory |
+
+**Critical Assessment:**
+- **Pillar 2 is broken.** Take rate declining is the opposite of our thesis. If this continues, the margin expansion story fails because Merchant Solutions revenue growth decelerates.
+- **Pillar 1 is at risk.** GMV growth of 16% is close to our stop-loss trigger of 15%. One more weak quarter triggers the exit condition.
+- **Score: 1 broken, 1 behind, 3 on track.** With 2 of 5 pillars compromised, the thesis is significantly weakened.
+
+**Action:** Trim position from 5.0% to 2.5%. Lower price target to $130 (from $165). Downgrade conviction from HIGH to MEDIUM.
+
+**Reasoning:**
+```
+The take rate thesis was a core pillar. If Shopify is losing pricing power
+in payments, the revenue mix shift story breaks down. I still believe in
+the operating margin discipline and enterprise opportunity, but the thesis
+is now a "show me" story rather than a high-conviction call.
+
+Position reduction: 50% trim (5.0% to 2.5%)
+New price target: $130 (from $165)
+Next review: Q3 2025 earnings (October)
+Exit trigger: GMV growth below 15% OR take rate below 2.75% in Q3
+```
+
+**Updated Conviction:** MEDIUM (downgraded)
+
+---
+
+## Full Skill Workflow (From SKILL.md)
+
+### Phase 1: Define or Load Thesis
+
+**For a new thesis**, capture all components:
+- **Company**: Name and ticker
+- **Position**: Long or Short
+- **Entry price**: Current market price at time of thesis creation
+- **Thesis statement**: 1-2 sentence core thesis (specific, measurable, falsifiable)
+- **Key pillars**: 3-5 supporting arguments, each with:
+  - Clear expectation (quantified where possible)
+  - Measurement metric
+  - Timeline for assessment
+- **Key risks**: 3-5 risks that would invalidate the thesis, each with:
+  - Probability assessment (High/Medium/Low)
+  - Impact assessment (High/Medium/Low)
+  - Mitigation strategy
+- **Catalysts**: Upcoming events that could prove/disprove the thesis
+  - Date, event, expected impact, which pillar it tests
+- **Target price / valuation**: Price target with methodology (DCF, multiples, sum-of-parts)
+- **Stop-loss trigger**: Specific, measurable conditions for exit
+- **Position size**: Based on conviction level
+
+**For an existing thesis**, identify:
+- The new data point or development that triggered the review
+- Which pillar(s) it affects
+- Whether it is confirming or disconfirming evidence
+
+### Phase 2: Log the Update
+
+For each new data point, record:
+
+| Field | Content |
+|-------|---------|
+| **Date** | When this development occurred |
+| **Data Point** | What changed (earnings beat, management departure, competitor move, regulatory change) |
+| **Pillar Affected** | Which pillar(s) this impacts |
+| **Direction** | Strengthens / Weakens / Neutralizes the pillar |
+| **Evidence Quality** | Strong (definitive data) / Moderate (suggestive) / Weak (anecdotal) |
+| **Action** | No change / Increase position / Trim / Exit |
+| **Updated Conviction** | High / Medium / Low |
+
+### Phase 3: Update the Scorecard
+
+Maintain a running scorecard across all pillars:
+
+| Pillar | Original Expectation | Current Status | Trend | Last Updated |
+|--------|---------------------|----------------|-------|-------------|
+| Revenue growth >20% | On track | Q3 was 22% | Stable | MM/DD/YYYY |
+| Margin expansion | Behind | Margins flat YoY | Concerning | MM/DD/YYYY |
+| New product launch | Pending | Delayed to Q2 | Watch | MM/DD/YYYY |
+
+**Status definitions:**
+- **Ahead**: Exceeding original expectations
+- **On Track**: Meeting original expectations
+- **Behind**: Below expectations but recoverable
+- **Broken**: Definitively failed, cannot recover
+- **Pending**: Not yet testable (catalyst has not occurred)
+
+**Scoring framework:**
+```
+5/5 pillars On Track or Ahead = HIGH conviction
+4/5 pillars On Track or Ahead = HIGH conviction (monitor the lagging pillar)
+3/5 pillars On Track or Ahead = MEDIUM conviction (consider trim)
+2/5 or fewer On Track = LOW conviction (consider exit)
+Any pillar BROKEN = Review entire thesis
+2+ pillars BROKEN = EXIT unless remaining pillars are overwhelming
+```
+
+### Phase 4: Update the Catalyst Calendar
+
+Track upcoming catalysts with expected dates and impact:
+
+| Date | Event | Expected Impact | Pillar Tested | Pre-Positioning |
+|------|-------|-----------------|---------------|-----------------|
+| Feb 15 | Q4 Earnings | Revenue and margin data | 1, 3 | Hold -- wait for data |
+| Mar 10 | Analyst Day | Long-term targets | 3 | Potential add before event |
+| Jun 1 | Product Launch | Enterprise feature | 4 | Watch for early reviews |
+
+### Phase 5: Produce Output
+
+A thesis summary suitable for:
+- **Morning meeting discussion** (1-2 minute verbal brief)
+- **Portfolio review** (written scorecard with update log)
+- **Risk committee presentation** (formal document with all risks and stop-loss triggers)
+
+Format: Concise markdown or Word document with the scorecard, recent updates, current conviction level, and next review triggers.
+
+## Portfolio-Level Thesis Review
+
+When managing multiple positions, periodically conduct a full portfolio thesis review:
+
+### Portfolio Thesis Dashboard
+
+```
+PORTFOLIO THESIS REVIEW -- [Date]
+
+POSITION SUMMARY:
+Total positions: 12 (8 long, 4 short)
+Average conviction: 3.2 / 5
+
+HIGH CONVICTION (5.0%+ position size):
+  SHOP  Long  5.0%  HIGH  4/5 pillars on track
+  NVDA  Long  6.0%  HIGH  5/5 pillars ahead
+
+MEDIUM CONVICTION (2.0-4.9% position size):
+  AMZN  Long  3.5%  MED   3/5 pillars on track
+  MSFT  Long  3.0%  MED   3/5 pillars on track
+
+LOW CONVICTION (review for exit):
+  XOM   Long  1.5%  LOW   2/5 pillars on track  <-- REVIEW
+  COIN  Short 2.0%  LOW   1/4 pillars working  <-- REVIEW
+
+BROKEN THESES (immediate action required):
+  None currently
+
+UPCOMING CATALYSTS (next 30 days):
+  Feb 11: SHOP Q4 earnings (tests pillars 1-5)
+  Feb 20: NVDA Q4 earnings (tests AI demand pillar)
+  Mar 5:  AMZN analyst day (tests margin expansion pillar)
+```
+
+### Portfolio Coherence Check
+
+Ask these questions during a portfolio review:
+1. **Concentration**: Am I too concentrated in any single thesis or factor? If 60% of the portfolio relies on "AI demand stays strong," that is a concentrated bet.
+2. **Thesis overlap**: Do any long and short theses contradict each other? (e.g., long MSFT on cloud growth and short CRM on cloud slowdown)
+3. **Stale theses**: Have any theses gone unreviewed for more than 90 days? Force a review.
+4. **Position sizing vs. conviction**: Is position size aligned with conviction? A 5% position at LOW conviction is a mistake.
+5. **Risk balance**: What is the total portfolio exposure to a single risk factor (recession, rate hikes, regulatory change)?
+
+## Common Mistakes (and How to Avoid Them)
+
+<Accordion title="Mistake 1: Writing a Thesis After Buying the Stock">
+  **What goes wrong:** You buy the stock because it looked interesting or someone recommended it, then you write the thesis to justify the position. This is post-hoc rationalization, not analysis. The thesis will be biased toward confirming the purchase rather than objectively assessing the opportunity.
+
+  **How to avoid it:** Always write the thesis before buying. If you already own a position without a written thesis, write one now -- but be honest about whether the evidence supports it. If you cannot articulate 3-5 specific, measurable pillars, you should not own the stock.
+</Accordion>
+
+<Accordion title="Mistake 2: Making Pillars Unfalsifiable">
+  **What goes wrong:** Your pillar is "the company has a great brand" or "management is smart." These cannot be proven wrong because they are not measurable. A year later, the stock is down 30% but your pillars are all still technically "on track" because they were never testable.
+
+  **How to avoid it:** Every pillar must have a specific, quantified expectation and a timeline. "Revenue growth >20% in FY2025" is falsifiable. "Good management" is not. If you cannot define what "broken" looks like for a pillar, it is not a real pillar.
+</Accordion>
+
+<Accordion title="Mistake 3: Ignoring Disconfirming Evidence">
+  **What goes wrong:** Three data points come in: two confirm your thesis and one contradicts it. You focus on the confirming evidence and dismiss the contradicting data as "noise." This is confirmation bias -- the single most dangerous cognitive bias in investing.
+
+  **How to avoid it:** Force yourself to log disconfirming evidence with the same rigor as confirming evidence. When updating the scorecard, explicitly address each piece of negative data. Ask: "If I did not own this stock, would this data point make me less interested in buying it?" If yes, it is real evidence, not noise.
+</Accordion>
+
+<Accordion title="Mistake 4: Never Defining Stop-Loss Triggers">
+  **What goes wrong:** The stock drops 40% over six months. Each individual decline feels like a buying opportunity -- "it is cheaper now, the thesis is still intact." But you never defined in advance what would make you exit. Without a stop-loss, you anchor to your original thesis and ride a declining stock into disaster.
+
+  **How to avoid it:** Define stop-loss triggers at thesis creation. These should be fundamental (not price-based): "Exit if GMV growth falls below 15% for two consecutive quarters" or "Exit if the CEO departs." Write them down. When a trigger is hit, execute. No exceptions.
+</Accordion>
+
+<Accordion title="Mistake 5: Treating the Thesis as Static">
+  **What goes wrong:** You write a thesis in January and never update it. By October, the company has reported three quarters of earnings, a competitor has launched a disruptive product, and the macro environment has shifted -- but your thesis document still reflects January's view.
+
+  **How to avoid it:** Review and update the thesis at every material data point: earnings, guidance changes, M&A, management changes, competitor actions, and regulatory developments. At minimum, review quarterly. The thesis is a living document, not a one-time exercise.
+</Accordion>
+
+<Accordion title="Mistake 6: Refusing to Downgrade Conviction">
+  **What goes wrong:** You started at HIGH conviction. Two pillars have deteriorated to "Behind" status. But you keep the conviction at HIGH because downgrading feels like admitting a mistake. You tell yourself "the next quarter will prove me right."
+
+  **How to avoid it:** Use the scoring framework mechanically. If 3 of 5 pillars are Behind or Broken, conviction goes to MEDIUM or LOW regardless of how you feel. The scoring framework exists specifically to override emotional attachment.
+</Accordion>
+
+<Accordion title="Mistake 7: Not Sizing Positions to Conviction">
+  **What goes wrong:** You have 10 positions, all at roughly equal size (3% each). Your highest-conviction idea and your "maybe it will work out" idea both get the same capital allocation. The high-conviction idea works perfectly, but the portfolio impact is diluted because you did not overweight it.
+
+  **How to avoid it:** Position size should scale with conviction. A typical framework: HIGH = 4-6% of portfolio, MEDIUM = 2-4%, LOW = 1-2% or watchlist only. When conviction changes, resize the position. This forces you to put more capital behind your best ideas and less behind your weakest.
+</Accordion>
+
+<Accordion title="Mistake 8: Writing Thesis Updates Without Actions">
+  **What goes wrong:** You diligently log every data point and update the scorecard, but never translate updates into portfolio actions. After six months of updates, you realize the thesis has been deteriorating for three quarters but you never trimmed the position.
+
+  **How to avoid it:** Every thesis update must end with an action recommendation: "No change," "Increase to X%," "Trim to X%," or "Exit." If the scorecard score has changed, the position size should change too. Tracking without acting is intellectual exercise, not investing.
+</Accordion>
+
+<Accordion title="Mistake 9: Anchoring to the Entry Price">
+  **What goes wrong:** You bought at $100 and the stock is now $80. You refuse to sell because you do not want to "lock in a loss." Your thesis pillars may be broken, but you keep holding because selling below your purchase price feels like failure.
+
+  **How to avoid it:** The entry price is irrelevant to the forward-looking thesis. The only question is: "Given what I know today, would I buy this stock at today's price?" If the answer is no, you should sell regardless of your entry price. Sunk costs are sunk.
+</Accordion>
+
+<Accordion title="Mistake 10: Not Reviewing Past Theses">
+  **What goes wrong:** You close a position (at a profit or loss) and immediately move on to the next idea. You never go back to understand why the thesis worked or failed. As a result, you repeat the same analytical mistakes across different positions.
+
+  **How to avoid it:** After closing every position, conduct a post-mortem: Which pillars played out? Which failed? Were the risks you identified the actual risks? Were the catalysts the actual catalysts? Was your conviction calibration accurate? This retrospective analysis is how you improve as an investor over time.
+</Accordion>
+
+## Daily Workflow Scenarios
+
+### Scenario 1: Earnings Day -- Updating the Thesis for a Portfolio Position
+
+**7:00 PM:** Your largest position just reported Q3 earnings. Revenue beat by 3%, EPS beat by $0.05, but guidance was lowered by 2% for the full year. Stock initially up 4% after hours, then faded to +1%.
+
+**Action plan:**
+1. **7:00-7:30 PM:** Read the press release. For each pillar, note whether the reported data confirms, weakens, or neutralizes it. Do not form an opinion yet -- just collect data.
+2. **7:30-8:30 PM:** Listen to/read the earnings call transcript. Pay special attention to management commentary on any pillars that are "Behind" status. Note any new information that was not in the press release.
+3. **8:30-9:30 PM:** Update the thesis scorecard. For each pillar, write a one-sentence assessment based on the new data. Update the status (On Track, Ahead, Behind, Broken).
+4. **9:30-10:00 PM:** Determine the action. Based on the updated scorecard, should you maintain, add, trim, or exit? Document your reasoning.
+5. **Next morning 7:00 AM:** Brief the PM at the morning meeting with: one-sentence thesis status, key pillar changes, and recommended action.
+
+### Scenario 2: Competitor Makes a Major Announcement
+
+**During market hours:** A direct competitor announces a new product that directly threatens one of your thesis pillars for a portfolio position. Your stock drops 3% on the news.
+
+**Action plan:**
+1. **Within 1 hour:** Read the announcement carefully. Assess: Does this actually threaten my pillar, or is the market overreacting? How significant is the competitive product? What is the timeline to impact (6 months? 18 months? 3 years?)?
+2. **Same day:** Update the relevant pillar status. If you assess the threat as real, downgrade the pillar from "On Track" to "Behind" or "At Risk." Document the evidence.
+3. **Within 48 hours:** Do deeper research. Talk to industry contacts, channel partners, or domain experts. Is the competitive product as significant as it seems?
+4. **Within one week:** Make a position decision. Either maintain (if the threat is overblown), trim (if it is real but manageable), or exit (if it breaks the thesis).
+
+### Scenario 3: Quarterly Portfolio Thesis Review
+
+**Every quarter, schedule a 2-3 hour session to review all active theses.**
+
+**Action plan:**
+1. **30 minutes:** Print the portfolio thesis dashboard. For each position, review the scorecard status and last update date.
+2. **15 minutes per position:** For each position, ask:
+   - Has anything changed since the last review?
+   - Is the thesis still valid, or has the market moved past it?
+   - Is the position size appropriate for the current conviction level?
+   - Are there any upcoming catalysts I should prepare for?
+3. **30 minutes:** Review the portfolio-level coherence check (concentration, overlaps, stale theses, sizing vs. conviction).
+4. **30 minutes:** Document decisions and schedule follow-up actions.
+
+### Scenario 4: Creating a New Thesis for a Watchlist Addition
+
+**Context:** Your idea generation process surfaced a potential long candidate. You want to build a thesis before deciding whether to buy.
+
+**Action plan:**
+1. **Day 1 (2-3 hours):** Research the company. Identify the 3-5 potential pillars. For each, determine whether it is measurable and falsifiable.
+2. **Day 2 (1-2 hours):** Build the risk assessment. What could go wrong? For each risk, assess probability and impact.
+3. **Day 3 (1 hour):** Set the catalysts and stop-loss triggers. What events will test the thesis? What would make you walk away?
+4. **Day 4 (1 hour):** Calculate the valuation and price target. Determine conviction level and appropriate position size.
+5. **Day 5:** Present the thesis to the PM or investment committee. If approved, enter the position and start the tracking process.
+
+## Practice Exercise
+
+**Exercise: Build and Update a Thesis for Netflix (NFLX)**
+
+**Part 1: Create the Initial Thesis**
+
+Netflix is trading at $925. You believe the ad-supported tier and password-sharing crackdown are structural growth catalysts. Build a complete thesis with:
+
+1. A 1-2 sentence core thesis statement
+2. 4-5 supporting pillars with specific, measurable expectations
+3. 3-5 risks with probability and impact assessments
+4. A stop-loss trigger
+5. A price target with methodology
+6. An initial conviction level and position size
+
+**Part 2: Process This Update**
+
+Two months after creating the thesis, Netflix reports Q1 2025 earnings:
+
+| Metric | Your Expectation | Actual |
+|--------|-----------------|--------|
+| Revenue | $10.5B | $10.8B |
+| Ad-tier Subscribers | 95M | 110M |
+| Ad Revenue per User | $3.50/month | $3.20/month |
+| Operating Margin | 28% | 30% |
+| Net Subscriber Adds | 8M | 6M |
+| Q2 Revenue Guidance | $10.8B | $11.0B |
+
+For each pillar:
+- Does the Q1 data confirm or weaken it?
+- Update the status (On Track, Ahead, Behind, Broken)
+- Recommend an action (no change, add, trim, exit)
+- Update the conviction level
+
+**Part 3: Process This Competing Development**
+
+Three months later, Disney+ announces a dramatic price cut and integrates Hulu content, significantly improving its competitive position. Netflix stock drops 5% on the news.
+
+- Which pillar(s) does this affect?
+- How do you assess the competitive threat (real vs. overblown)?
+- Should you update your scorecard?
+- What action do you take?
+
+**Part 4: Post-Mortem Analysis**
+
+Assume 12 months have passed since thesis creation. Netflix stock is at $1,050 (up 13.5% from $925 entry). Walk through a post-mortem:
+
+- Which pillars played out as expected?
+- Which were wrong?
+- Were the risks you identified the actual risks, or did something unexpected happen?
+- What would you do differently next time?
 
 ## How to Add to Your Local Context
 
@@ -111,3 +538,15 @@ Store thesis data in structured markdown files in your project directory so Clau
 - **Size positions to conviction**. High conviction should mean larger position size, Medium should mean standard, Low should mean small or watch-list only.
 - **If the thesis is working, ask why**. Sometimes stocks go up for reasons unrelated to your thesis. Understanding this prevents false confidence.
 - **Portfolio-level review**: If managing multiple positions, periodically do a full portfolio thesis review to ensure overall positioning is coherent.
+- **Write theses that your future self can understand**. In 6 months, you should be able to re-read the thesis and immediately know what you were thinking and why.
+- **Track disconfirming evidence as rigorously as confirming evidence**. This is the single most important habit for avoiding confirmation bias.
+
+## Dependencies
+
+**Required:**
+- None (this skill works with markdown/text storage)
+
+**Optional:**
+- Portfolio management system (PMS) for position tracking
+- Excel/Sheets for maintaining structured scorecards across many positions
+- CRM or internal wiki for sharing theses across the team

@@ -30,6 +30,7 @@ Unit economics also reveal the truth behind aggregate metrics. A company reporti
 | **Gross Retention** | The percentage of ARR retained excluding expansion -- measures pure customer stickiness (target: >90%) |
 | **Cohort Analysis** | Tracking each year's (or quarter's) customer group over time to see how revenue from that group evolves |
 | **Rule of 40** | Revenue growth rate + EBITDA margin should exceed 40% for healthy SaaS businesses |
+| **Magic Number** | Net new ARR / prior period S&M spend; measures sales efficiency (target: >0.75x) |
 
 ## How It Works
 
@@ -51,16 +52,174 @@ Unit economics also reveal the truth behind aggregate metrics. A company reporti
   </Step>
 </Steps>
 
-## Cohort Analysis Template
+## Worked Example: B2B SaaS Unit Economics
 
-| Cohort | Year 0 | Year 1 | Year 2 | Year 3 | Year 4 |
-|--------|--------|--------|--------|--------|--------|
-| 2020 | $1.0M | $1.1M (110%) | $1.2M (120%) | $1.1M (110%) | |
-| 2021 | $1.5M | $1.7M (113%) | $1.8M (120%) | | |
-| 2022 | $2.0M | $2.3M (115%) | | | |
-| 2023 | $3.0M | | | | |
+### Company Profile
 
-Show both absolute dollars and indexed (Year 0 = 100%) views.
+**DataPipeline Pro** is a B2B SaaS company providing data integration tools to mid-market enterprises. Total ARR: $20M. 240 customers. Growing 30% YoY. The company is being marketed at 8x ARR ($160M EV).
+
+### ARR Bridge Analysis
+
+| Component | Amount | % of Beg. ARR |
+|-----------|--------|---------------|
+| Beginning ARR (Jan 1) | $15,400,000 | 100% |
+| + New Logo ARR | $4,200,000 | 27% |
+| + Expansion ARR (existing customers) | $2,800,000 | 18% |
+| - Contraction ARR | ($600,000) | (4%) |
+| - Churned ARR | ($1,800,000) | (12%) |
+| **Ending ARR (Dec 31)** | **$20,000,000** | **130%** |
+
+**Key Observations:**
+- **Gross Retention:** ($15.4M - $1.8M - $0.6M) / $15.4M = **84.4%** -- concerning, below 90% threshold
+- **Net Dollar Retention:** ($15.4M + $2.8M - $0.6M - $1.8M) / $15.4M = **102.6%** -- barely above 100%, well below best-in-class
+- **Logo Churn:** The $1.8M churned ARR across ~29 churned customers (assuming $62K average churned ACV) implies **12% logo churn** -- elevated for a mid-market product
+
+The 30% ARR growth looks impressive at the top line, but it is heavily dependent on new customer acquisition ($4.2M new) rather than expansion of existing customers ($2.8M). The gross retention of 84.4% means the company is losing ~16% of its installed base annually -- a leaky bucket that requires significant S&M spend to keep filling.
+
+### Customer Economics
+
+**CAC Calculation:**
+
+| Input | Value |
+|-------|-------|
+| Total S&M Spend (annual) | $6,300,000 |
+| New Customers Acquired | 70 |
+| **CAC** | **$90,000 per customer** |
+
+**LTV Calculation:**
+
+| Input | Value |
+|-------|-------|
+| Average ACV (new customers) | $60,000 |
+| Gross Margin | 76% |
+| Annual Gross Profit per Customer | $45,600 |
+| Annual Churn Rate | 12% |
+| Average Customer Lifetime | 8.3 years (1/0.12) |
+| **LTV (Gross Profit basis)** | **$379,000** |
+
+**Key Ratios:**
+
+| Metric | Value | Benchmark | Rating |
+|--------|-------|-----------|--------|
+| LTV:CAC | 4.2x | >3x good, >5x excellent | **Good** |
+| CAC Payback | 15.8 months ($90K / ($60K x 76% / 12)) | <12 months excellent, <18 good | **Good** |
+| Magic Number | $4.6M net new ARR / $6.3M S&M = 0.73x | >0.75x good, >1.0x excellent | **Borderline** |
+| Rule of 40 | 30% growth + 15% EBITDA margin = 45 | >40 healthy | **Pass** |
+
+### Cohort Analysis
+
+| Cohort | Year 0 (Acquired ARR) | Year 1 | Year 2 | Year 3 | Year 4 |
+|--------|----------------------|--------|--------|--------|--------|
+| 2021 | $2,200K (100%) | $2,090K (95%) | $1,936K (88%) | $1,716K (78%) | $1,628K (74%) |
+| 2022 | $3,400K (100%) | $3,128K (92%) | $2,992K (88%) | $2,788K (82%) | -- |
+| 2023 | $4,600K (100%) | $4,278K (93%) | $4,140K (90%) | -- | -- |
+| 2024 | $4,200K (100%) | -- | -- | -- | -- |
+
+**Cohort Analysis Reveals:**
+- **Year 1 retention is improving** (95% for 2021 cohort to 93% for 2023) -- still below 90% target when measured over multiple years
+- **The 2021 cohort has declined to 74% by Year 4** -- meaning 26% of the original ARR has been lost through churn and contraction over 4 years
+- **No cohort shows expansion** (all indexed values decline) -- this means the 118% aggregate NDR is being driven by a small number of large expansion accounts, not broad-based expansion
+- **Cohort stability is concerning** -- each vintage follows a similar decay pattern, suggesting the churn is structural rather than isolated
+
+### Revenue Concentration
+
+| Customer Tier | Customers | ARR | % of Total |
+|---------------|-----------|-----|-----------|
+| Top 1 | 1 | $1,800K | 9.0% |
+| Top 5 | 5 | $5,400K | 27.0% |
+| Top 10 | 10 | $7,800K | 39.0% |
+| Top 20 | 20 | $10,600K | 53.0% |
+| All Others | 220 | $9,400K | 47.0% |
+| **Total** | **240** | **$20,000K** | **100%** |
+
+Top 5 customers represent 27% of ARR -- moderate concentration. The tail (220 customers, 47% of ARR) has an average ACV of $42.7K, suggesting a mix of smaller accounts that may be more prone to churn.
+
+### Revenue Quality Score
+
+| Factor | Score (1-5) | Notes |
+|--------|-------------|-------|
+| Recurring % | 5 | 95%+ of revenue is recurring (ARR-based) |
+| Net Retention | 2 | NDR of 102.6% is below target (>110%) |
+| Gross Retention | 2 | 84.4% is below 90% threshold; structural churn concern |
+| Customer Concentration | 3 | Top customer 9%, Top 5 at 27% -- acceptable but worth monitoring |
+| Cohort Stability | 2 | Cohorts show consistent decay; no expansion within cohorts |
+| Growth Durability | 3 | 30% growth but heavily acquisition-driven; slowing trajectory |
+| Margin Profile | 4 | 76% gross margin, 15% EBITDA margin -- healthy with room to expand |
+| **Overall** | **3.0 / 5** | Mid-quality revenue; growth masks retention weakness |
+
+### Investment Implications
+
+At 8x ARR ($160M), this deal is priced for a premium SaaS business. But the unit economics tell a more nuanced story:
+
+1. **Gross retention of 84.4% is a red flag.** Best-in-class SaaS businesses retain >95% of ARR annually. At 84.4%, the company must replace 16% of its ARR base just to stay flat. This creates a "treadmill" effect that is expensive to sustain.
+
+2. **The growth is acquisition-dependent, not retention-driven.** In a truly healthy SaaS business, existing customer expansion should contribute significantly to growth. Here, cohort analysis shows no expansion within cohorts -- the NDR barely exceeds 100%.
+
+3. **CAC of $90K with $60K ACV means payback takes 16 months.** This is acceptable but not impressive. If growth slows (requiring fewer new customers), S&M spend can be reduced, but that reduces the growth rate that justifies the premium valuation.
+
+4. **Valuation adjustment:** A company with 84% gross retention and 103% NDR is more fairly valued at 5-6x ARR ($100-120M), not 8x. The premium multiples (8-10x ARR) are reserved for businesses with >120% NDR and >95% gross retention.
+
+5. **Due diligence focus:** Deep dive on churn reasons (product gaps? competitive losses? customer segment mismatch?), expand S&M efficiency (can CAC be reduced?), and assess product roadmap to improve retention.
+
+## Daily Workflow for Unit Economics Analysis
+
+**Pre-Screening (15 min):** Ask for 4 numbers: ARR, ARR growth rate, net dollar retention, and gross margin. These four metrics alone tell you 80% of the revenue quality story. NDR >115% and growth >25% = take the meeting. NDR <100% = proceed with caution regardless of growth rate.
+
+**During Diligence (4-8 hours):** Request raw customer-level data. Build the full cohort matrix, ARR bridge, and customer economics analysis. This is the most time-intensive part but yields the most important insights.
+
+**IC Preparation (1 hour):** Synthesize the unit economics into a 1-page revenue quality assessment. The IC wants to know: is the growth sustainable? What is the true retention? How efficient is customer acquisition? How concentrated is the revenue?
+
+**Post-Close Monitoring (monthly):** Track NDR, gross retention, CAC, and cohort curves on a monthly basis. These are leading indicators of revenue health -- degradation in these metrics predicts future financial underperformance before it shows up in the income statement.
+
+## Practice Exercise
+
+You are evaluating a SaaS company with the following data:
+
+**Financial Summary:**
+- ARR: $12M, growing 40% YoY
+- Previous year ARR: $8.6M
+- Total S&M spend: $4.8M
+- New customers acquired: 55
+- Churned customers: 18 (out of 160 beginning-of-year customers)
+- Churned ARR: $1.1M
+- Expansion ARR: $3.2M
+- Contraction ARR: $0.4M
+- Gross Margin: 82%
+- EBITDA Margin: 5% (investing heavily in growth)
+
+**Tasks:**
+1. Build the complete ARR bridge from $8.6M to $12.0M. Identify the new logo ARR as a residual.
+2. Calculate: Gross retention, Net dollar retention, Logo churn rate.
+3. Calculate: Average new customer ACV, CAC, LTV, LTV:CAC ratio, and CAC payback period.
+4. Calculate the Magic Number and Rule of 40 score.
+5. The company is asking 10x ARR ($120M). Based on your unit economics analysis, is this valuation justified? What multiple would you pay, and why?
+6. If you could improve gross retention from its current level to 92% (by investing $500K/year in customer success), how would that change the LTV:CAC ratio and the implied fair valuation?
+
+## Common Mistakes
+
+<Warning>
+NDR above 100% can mask high gross churn if expansion is strong enough -- always show both metrics. Cohort analysis is the single most important view for revenue quality -- push for this data.
+</Warning>
+
+1. **Relying on aggregate NDR without seeing gross retention.** A company with 120% NDR but 80% gross retention is losing 20% of its customers and making it up through aggressive upselling to survivors. This is fragile -- if expansion slows, the growth story collapses.
+
+2. **Not requesting customer-level data.** Aggregate metrics can hide problems. Ask for customer-level revenue by year so you can build the cohort matrix yourself. Management-provided cohort charts sometimes exclude unfavorable cohorts or use non-standard definitions.
+
+3. **Confusing contracted ARR with recognized revenue.** A customer who signed a $100K annual contract in December does not generate $100K of revenue in that fiscal year. Ensure you are comparing like-for-like when bridging ARR to revenue.
+
+4. **Using total S&M for CAC when you should segment.** Enterprise and SMB customers have very different acquisition costs. Blended CAC obscures this. An enterprise customer with $200K ACV and $150K CAC is great. An SMB customer with $15K ACV and $30K CAC is terrible. Segment the analysis.
+
+5. **Ignoring professional services revenue in the unit economics.** If 20% of revenue is one-time implementation services at 20% margins, including it in "recurring revenue" overstates the quality. Separate recurring from non-recurring revenue and analyze each independently.
+
+6. **Not adjusting for usage-based pricing.** For companies with consumption-based models, traditional ARR metrics do not apply cleanly. Focus on consumption trends, net expansion within existing accounts, and dollar-weighted retention rather than logo counts.
+
+7. **Treating all churn equally.** Churn from a logo that was acquired 6 months ago (failed onboarding) is different from churn from a 4-year customer (competitive displacement). Segment churn by tenure and reason to understand what is driving attrition.
+
+8. **Assuming current growth rate is sustainable.** If a company is growing 40% YoY with 84% gross retention, it needs to replace 16% of its base AND add net growth every year. As the base grows, the absolute dollar amount of required new ARR increases. Growth rates naturally decelerate for this reason.
+
+9. **Not benchmarking against the right peer set.** A $10M ARR company selling to SMBs should be compared to other SMB SaaS metrics (higher churn, lower ACV, faster sales cycles), not enterprise SaaS metrics (lower churn, higher ACV, longer sales cycles). Peer selection matters.
+
+10. **Overlooking the margin waterfall.** Revenue quality is not just about retention -- it includes the cost to serve. A company with 95% gross retention but 55% gross margin may have structural cost issues that limit value creation potential. Map the full margin waterfall from revenue through gross profit through contribution margin through EBITDA.
 
 ## How to Add to Your Local Context
 
@@ -75,21 +234,27 @@ Customize the analysis:
 ### B2B SaaS
 - NDR: >120% best-in-class, >110% good, <100% concerning
 - LTV:CAC: >5x best-in-class, >3x good, <2x concerning
+- Gross Retention: >95% best-in-class, >90% good, <85% concerning
+- CAC Payback: <12mo best-in-class, <18mo good, >24mo concerning
 ### Recurring Services
 - Gross retention: >95% best-in-class, >90% good, <85% concerning
 - Revenue per customer growth: >5% annually
+### Transaction-Based
+- Repeat rate: >80% best-in-class, >60% good
+- Revenue per transaction growth: >3% annually
 ```
 
 Connect to your CRM (Salesforce, HubSpot) or data warehouse for automatic cohort data extraction.
 
 ## Best Practices
 
-<Warning>
-NDR above 100% can mask high gross churn if expansion is strong enough -- always show both metrics. Cohort analysis is the single most important view for revenue quality -- push for this data.
-</Warning>
-
 - Always ask for raw customer-level data if available -- aggregate metrics can hide problems
 - Differentiate between contracted ARR and actual recognized revenue
 - For usage-based models, focus on consumption trends and expansion patterns rather than traditional ARR metrics
 - Professional services revenue should be evaluated separately -- it is not recurring and margins are typically lower
 - Be skeptical of "adjusted" metrics -- understand every adjustment
+- Build cohort matrices from raw data rather than relying on management-provided summaries
+- Segment customer economics by customer type (enterprise, mid-market, SMB) -- blended metrics obscure important differences
+- Track the ratio of expansion revenue to new logo revenue -- the best businesses grow primarily through expansion
+- When NDR is >110%, always verify by checking gross retention separately -- expansion can mask a leaky bucket
+- The revenue quality score should directly inform valuation: a 5/5 business commands 10-12x ARR; a 3/5 business commands 5-7x ARR

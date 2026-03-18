@@ -32,48 +32,511 @@ Earnings events are the most concentrated sources of stock volatility. On averag
 | **Buy-side Survey** | Informal polls of institutional investors on their expectations |
 | **Beat Rate** | Historical percentage of quarters where the company has beaten consensus |
 | **Pre-announce** | When a company discloses results (positive or negative) ahead of the scheduled date |
+| **Straddle** | An options strategy that profits from large moves in either direction -- relevant for earnings plays |
 
-## How It Works
+## Worked Example: Microsoft Q2 FY2025 Earnings Preview
 
-<Steps>
-  <Step title="Step 1: Gather Context">
-    Identify the company, reporting quarter, and earnings date/time (pre-market vs. after-hours). Pull consensus estimates via web search for revenue, EPS, and key segment metrics. Review the prior quarter's earnings call for guidance or commentary that set current expectations.
-  </Step>
-  <Step title="Step 2: Build the Key Metrics Framework">
-    Identify the 3-5 metrics that will determine the stock's reaction, ranked by importance. These vary by sector: for SaaS companies, net retention and RPO matter most; for retailers, same-store sales and inventory levels; for banks, net interest margin and credit quality. Financial metrics (revenue, EPS, margins) always matter, but the **operational metrics** are often what drive the surprise.
-  </Step>
-  <Step title="Step 3: Build Scenario Analysis">
-    Construct bull/base/bear scenarios with specific revenue and EPS ranges, the key driver for each scenario, and the expected stock price reaction. Use historical context -- how has the stock moved on similar beats or misses in prior quarters?
-  </Step>
-  <Step title="Step 4: Create the Catalyst Checklist">
-    Identify the 3-5 specific things that will determine the stock's post-earnings direction. For example: "Guidance for next quarter above $X would signal demand acceleration" or "If gross margin falls below X%, it confirms pricing pressure." This is the most actionable part of the preview.
-  </Step>
-  <Step title="Step 5: Produce the One-Page Output">
-    Compile into a single-page preview: company/quarter/date, consensus estimates table, key metrics to watch (ranked), bull/base/bear scenario table, catalyst checklist, and trading setup (recent stock performance, implied move).
-  </Step>
-</Steps>
+To illustrate how a pre-earnings preview comes together, walk through an example using Microsoft's Q2 FY2025 results (reporting January 29, 2025, after market close).
 
-**Sector-Specific Operational Metrics:**
+### The Setup
 
-<Accordion title="Tech / SaaS">
-  ARR, net retention, RPO, customer count, net new ARR, gross margin
+Microsoft's stock is trading at $420. The options market is pricing in a 5.2% implied move (approximately $22). Consensus estimates from FactSet (as of January 24, 2025):
+
+| Metric | Consensus | Your Estimate | Prior Quarter Actual |
+|--------|-----------|---------------|---------------------|
+| Revenue | $68.8B | $69.5B | $65.6B |
+| Intelligent Cloud Revenue | $25.9B | $26.4B | $24.1B |
+| Azure Growth (cc) | 32% | 34% | 34% |
+| More Personal Computing | $16.1B | $16.3B | $15.5B |
+| EPS (Adjusted) | $3.12 | $3.18 | $3.30 |
+| Gross Margin | 69.5% | 69.8% | 69.4% |
+| Operating Margin | 44.5% | 44.8% | 47.2% |
+
+### Step 1: Identify the Key Metrics to Watch (Ranked by Importance)
+
+Not every metric matters equally. The market has already priced in a certain level of performance. What will determine whether the stock goes up or down on earnings day?
+
+**Rank 1: Azure Growth Rate (constant currency)**
+- Why it matters: Azure is the growth engine and the AI monetization vehicle. A deceleration below 30% would signal cloud spend slowdown. An acceleration above 34% would suggest AI workloads are driving incremental demand.
+- Consensus: 32%. Buy-side whisper: 33-34%. Last quarter: 34%.
+- Stock sensitivity: Each percentage point of Azure growth is worth approximately $5-8 in stock price.
+
+**Rank 2: AI Revenue Run-Rate and Commentary**
+- Why it matters: Microsoft disclosed $13B annualized AI revenue run-rate in Q1. The trajectory of this number -- and any commentary on AI capacity constraints, customer adoption curves, and enterprise pipeline -- will dominate the post-earnings narrative.
+- Watch for: Specific dollar amounts, customer count references, Azure AI contribution to Azure growth.
+- Stock sensitivity: A clear acceleration in AI revenue to $15B+ annualized would be very bullish.
+
+**Rank 3: Capital Expenditure Guidance**
+- Why it matters: Microsoft is investing heavily in AI infrastructure. Capex was $14.9B in Q1. If capex is significantly higher, investors will worry about returns on invested capital. If it slows, it may signal demand is not materializing.
+- Consensus: $15.5B for Q2. Watch for FY2025 total capex guidance.
+- Stock sensitivity: Capex $2B+ above expectations without corresponding revenue acceleration would pressure the stock.
+
+**Rank 4: Operating Margin Trajectory**
+- Why it matters: Heavy AI investment is pressuring margins. Investors are willing to accept temporary margin compression if it drives future growth, but the margin trajectory needs to be credible.
+- Consensus: 44.5% operating margin. Watch for signs that AI revenue is becoming margin-accretive.
+
+**Rank 5: Copilot Adoption Metrics**
+- Why it matters: Microsoft 365 Copilot is the key productivity AI offering. Seat count, enterprise adoption rates, and pricing commentary provide visibility into the recurring revenue opportunity.
+- Watch for: Specific customer counts, average revenue per user (ARPU) impact, renewal rates.
+
+### Step 2: Scenario Analysis
+
+| Scenario | Revenue | EPS | Azure Growth | Key Driver | Stock Reaction |
+|----------|---------|-----|-------------|------------|----------------|
+| **Bull** | >$70.0B | >$3.25 | >35% | AI revenue acceleration, margin expansion, Copilot traction | +8-12% ($455-470) |
+| **Base** | $68.5-70.0B | $3.10-3.20 | 32-34% | In-line results, steady AI progress, margins stable | -2% to +4% ($410-435) |
+| **Bear** | <$68.5B | <$3.05 | <30% | Azure deceleration, capex surge without revenue offset, margin miss | -8-12% ($370-385) |
+
+### Detailed Scenario Breakdown
+
+**Bull Case: Azure Acceleration + AI Monetization Inflection**
+
+```
+Revenue:    $70.2B  (+7.0% YoY, $1.4B above consensus)
+Azure:      +36% cc (+4pts above consensus)
+AI Revenue: $16B annualized run-rate (up from $13B)
+EPS:        $3.28   ($0.16 above consensus)
+Capex:      $15.0B  (below consensus -- capacity coming online)
+```
+
+What would drive this: Enterprise AI adoption accelerating faster than expected. Azure winning workloads from AWS. Microsoft 365 Copilot hitting critical mass in enterprise deployments. Cost efficiencies from custom silicon (Maia chips) improving AI margins.
+
+Historical precedent: In Q1 FY2024, Microsoft beat revenue by $2.3B and Azure grew 29% vs. 27% expected. Stock rose 6% the next day.
+
+**Bear Case: Cloud Spend Pause + Margin Compression**
+
+```
+Revenue:    $67.8B  (+3.3% YoY, $1.0B below consensus)
+Azure:      +28% cc (-4pts below consensus)
+AI Revenue: $14B annualized run-rate (modest sequential growth)
+EPS:        $2.95   ($0.17 below consensus)
+Capex:      $17.0B  (well above consensus, ROI questions)
+```
+
+What would drive this: Enterprise customers pausing cloud migration amid macro uncertainty. AI hype cycle cooling as enterprises struggle with ROI justification for Copilot. AWS and Google Cloud gaining share with aggressive pricing. Massive capex with limited near-term revenue offset.
+
+Historical precedent: In Q2 FY2023, Azure grew 31% vs. 34% expected. Stock fell 1% despite a small revenue beat, because Azure deceleration dominated the narrative.
+
+### Step 3: Catalyst Checklist
+
+These are the specific data points that will determine the stock's direction. Check each one as results are released:
+
+1. **Azure growth rate vs. 32% consensus**: Above 34% is bullish, below 30% is bearish. This is the single most important number.
+
+2. **AI revenue run-rate disclosure**: Any number above $15B annualized confirms acceleration. If Microsoft stops disclosing this metric, it may signal growth is slowing.
+
+3. **FY2025 capex guidance**: If total FY2025 capex is guided above $60B without a corresponding revenue guidance raise, expect margin pressure concerns.
+
+4. **March quarter (Q3) guidance**: Revenue guidance above $69.5B and margin guidance above 44% would be supportive. Guidance below $68B would be concerning.
+
+5. **Copilot seat count or ARPU impact**: Any disclosure of Copilot revenue contribution, seat count, or Microsoft 365 commercial ARPU impact. This is what investors will ask about on the earnings call.
+
+### Step 4: Trading Setup
+
+```
+Current price:        $420
+Options implied move: 5.2% ($22)
+52-week high:         $468
+52-week low:          $362
+Short interest:       0.8% (low -- not a short squeeze candidate)
+
+Historical earnings reactions (last 8 quarters):
+  Q1 FY2025: +1.2%  (beat revenue, in-line Azure)
+  Q4 FY2024: -3.5%  (beat revenue, Azure deceleration concern)
+  Q3 FY2024: +4.8%  (strong Azure acceleration)
+  Q2 FY2024: +1.0%  (in-line, limited surprise)
+  Q1 FY2024: +6.0%  (big Azure beat)
+  Q4 FY2023: -3.8%  (Azure miss despite revenue beat)
+  Q3 FY2023: +7.2%  (first signs of AI revenue)
+  Q2 FY2023: -1.0%  (Azure deceleration)
+
+Average absolute move: 3.6%
+Implied move:          5.2%
+Observation: Options may be slightly overpriced vs. historical.
+```
+
+### Step 5: One-Page Preview Output
+
+```
+MICROSOFT (MSFT) -- Q2 FY2025 EARNINGS PREVIEW
+Reporting: January 29, 2025 (After Close)
+Current Price: $420 | Implied Move: 5.2%
+
+CONSENSUS ESTIMATES:
+Revenue: $68.8B | EPS: $3.12 | Azure Growth: 32% cc
+Our Estimates: $69.5B | $3.18 | 34% cc
+
+KEY METRICS TO WATCH (ranked):
+1. Azure growth rate vs. 32% consensus (most important)
+2. AI revenue run-rate (was $13B, market expects $15B+)
+3. Capex level and FY2025 guidance (margin implications)
+4. Operating margin trajectory (44.5% consensus)
+5. Copilot adoption metrics (seats, ARPU impact)
+
+SCENARIOS:
+Bull ($70.2B rev, 36% Azure): +8-12% to $455-470
+Base ($68.5-70.0B, 32-34%):   -2% to +4% ($410-435)
+Bear ($67.8B, 28% Azure):     -8-12% to $370-385
+
+POSITIONING: Slight positive skew. Azure likely in-line to
+slightly above consensus. AI revenue disclosure is the wildcard.
+Risk is capex overshooting without guidance raise.
+```
+
+## Full Skill Workflow (From SKILL.md)
+
+The complete pre-earnings preview process follows five phases.
+
+### Phase 1: Gather Context
+
+- Identify the company and reporting quarter
+- Find the exact earnings date and time (pre-market vs. after-hours)
+- Pull consensus estimates via web search (revenue, EPS, key segment metrics)
+- Note the source and date of the consensus data -- estimates change daily during earnings week
+- Review the prior quarter's earnings call for guidance or commentary that set current expectations
+- Check for any pre-announcements or guidance revisions since last quarter
+
+**Critical data to gather:**
+
+| Data Point | Source | Why It Matters |
+|-----------|--------|----------------|
+| Consensus Revenue | Bloomberg/FactSet | Baseline expectation |
+| Consensus EPS | Bloomberg/FactSet | Determines beat/miss headline |
+| Segment-level estimates | Visible Alpha/FactSet | Where the variance will come from |
+| Options-implied move | Options chain (CBOE) | What the market expects |
+| Historical reactions | Bloomberg/web search | Calibrates scenario range |
+| Short interest | Bloomberg/FINRA | Squeeze potential |
+| Buy-side positioning | 13-F filings, surveys | Crowding risk |
+| Management guidance | Prior earnings call | What company already told us |
+
+### Phase 2: Key Metrics Framework
+
+Build a "what to watch" framework specific to the company:
+
+**Financial Metrics:**
+- Revenue vs. consensus (total and by segment)
+- EPS vs. consensus (GAAP and adjusted)
+- Margins (gross, operating, net) -- expanding or contracting?
+- Free cash flow and capital returns
+- Forward guidance vs. consensus for next quarter and full year
+
+**Operational Metrics** (sector-specific):
+
+| Sector | Key Operational Metrics |
+|--------|------------------------|
+| **Tech / SaaS** | ARR, net retention, RPO, customer count, net new ARR, gross margin |
+| **Retail** | Same-store sales, traffic, basket size, inventory levels, e-commerce penetration |
+| **Industrials** | Backlog, book-to-bill ratio, price vs. volume growth, capacity utilization |
+| **Financials** | Net interest margin, credit quality (NPLs, charge-offs), loan growth, fee income |
+| **Healthcare** | Scripts, patient volumes, pipeline updates, reimbursement rate changes |
+| **Media / Streaming** | Subscriber count, ARPU, churn, content spending, ad revenue |
+| **Semiconductors** | Revenue by end market, gross margin, inventory days, lead times, design wins |
+
+**Ranking framework:** Rank each metric by:
+1. **Stock sensitivity** -- How much does the stock move when this metric surprises? (Based on historical analysis)
+2. **Uncertainty** -- How wide is the range of possible outcomes?
+3. **Narrative importance** -- Does this metric answer the key investor debate?
+
+Metrics that score high on all three dimensions are the ones to highlight in the preview.
+
+### Phase 3: Scenario Analysis
+
+Build three scenarios with specific numbers and stock price implications:
+
+| Scenario | Revenue | EPS | Key Driver | Stock Reaction |
+|----------|---------|-----|------------|----------------|
+| Bull | [Above consensus range] | [Above consensus range] | [What would need to happen] | [Expected price move] |
+| Base | [Near consensus] | [Near consensus] | [Most likely outcome] | [Expected price move] |
+| Bear | [Below consensus range] | [Below consensus range] | [What would go wrong] | [Expected price move] |
+
+For each scenario, document:
+- **What would need to happen operationally** -- specific metric outcomes
+- **What management commentary would signal this** -- exact phrases to listen for
+- **Historical context** -- how has the stock moved on similar results in prior quarters?
+- **Probability assessment** -- your subjective probability for each scenario
+
+### Phase 4: Catalyst Checklist
+
+Identify the 3-5 specific data points that will determine the stock's post-earnings direction:
+
+```
+For each catalyst:
+1. [Metric] vs. [consensus/whisper number] -- why it matters
+   Bullish threshold: [X]
+   Bearish threshold: [Y]
+
+2. [Guidance item] -- what the buy-side expects to hear
+   Bullish signal: [specific management language]
+   Bearish signal: [specific management language]
+
+3. [Narrative shift] -- any strategic changes, M&A, restructuring
+   Watch for: [specific developments]
+```
+
+### Phase 5: Output
+
+One-page earnings preview with:
+- Company, quarter, earnings date and time
+- Consensus estimates table (with your estimates alongside)
+- Key metrics to watch (ranked by importance)
+- Bull/base/bear scenario table with specific numbers
+- Catalyst checklist (what to listen for on the call)
+- Trading setup: recent stock performance, implied move, historical reaction pattern
+
+## Sector-Specific Preview Templates
+
+### Technology / SaaS Preview Checklist
+
+```
+REVENUE METRICS:
+[ ] Total revenue vs. consensus
+[ ] Subscription / recurring revenue vs. consensus
+[ ] Professional services / other revenue
+[ ] Net new ARR
+[ ] RPO (Remaining Performance Obligations)
+
+UNIT METRICS:
+[ ] Customer count (total and enterprise)
+[ ] Net dollar retention rate
+[ ] Gross retention rate
+[ ] Average contract value (ACV)
+
+PROFITABILITY:
+[ ] Gross margin (subscription vs. services)
+[ ] Operating margin (GAAP and non-GAAP)
+[ ] FCF margin
+
+GUIDANCE:
+[ ] Next quarter revenue guidance vs. consensus
+[ ] Full year revenue guidance (raise/maintain/lower)
+[ ] Operating margin targets
+[ ] FCF guidance
+```
+
+### Retail Preview Checklist
+
+```
+SAME-STORE SALES:
+[ ] Total comp vs. consensus
+[ ] Traffic vs. ticket breakdown
+[ ] E-commerce growth
+[ ] By category or department
+
+MARGIN ANALYSIS:
+[ ] Gross margin (shrink, promotions, mix)
+[ ] SG&A leverage (labor, occupancy)
+[ ] Inventory levels vs. last year
+
+STORE ECONOMICS:
+[ ] New store openings
+[ ] Closures
+[ ] Comparable store productivity
+[ ] Square footage growth
+
+GUIDANCE:
+[ ] Next quarter comp guidance
+[ ] Full year EPS guidance
+[ ] Capex and store opening plans
+```
+
+### Financials Preview Checklist
+
+```
+NET INTEREST INCOME:
+[ ] NII vs. consensus
+[ ] Net interest margin (NIM)
+[ ] Loan growth by category
+[ ] Deposit trends (mix, cost, beta)
+
+CREDIT QUALITY:
+[ ] Net charge-offs vs. consensus
+[ ] Provision for credit losses
+[ ] Non-performing loans (NPLs)
+[ ] Reserve coverage ratio
+[ ] CRE (commercial real estate) exposure
+
+FEE INCOME:
+[ ] Wealth management / advisory
+[ ] Investment banking fees
+[ ] Trading revenue
+[ ] Service charges
+
+CAPITAL:
+[ ] CET1 ratio
+[ ] Buyback authorization
+[ ] Dividend changes
+[ ] CCAR/stress test results
+```
+
+## Common Mistakes (and How to Avoid Them)
+
+<Accordion title="Mistake 1: Using Stale Consensus Data">
+  **What goes wrong:** You pull consensus estimates on Monday but publish the preview on Thursday. By then, three other analysts have revised their estimates, and consensus has shifted. Your preview is based on outdated numbers.
+
+  **How to avoid it:** Always note the date and source of your consensus data. If publishing more than 2 days after pulling estimates, refresh them. During earnings week, consensus can shift daily.
 </Accordion>
 
-<Accordion title="Retail">
-  Same-store sales, traffic, basket size, inventory levels, e-commerce penetration
+<Accordion title="Mistake 2: Ignoring the Options-Implied Move">
+  **What goes wrong:** You produce a thorough preview but never mention what the options market is pricing in. A PM reads your bull scenario showing +8% upside but does not realize the options market already expects a 10% move -- meaning your bull case is actually below market expectations.
+
+  **How to avoid it:** Always include the options-implied move. Compare your scenario range to it. If your base case move is smaller than the implied move, note that options may be overpriced. If larger, note they may be underpriced.
 </Accordion>
 
-<Accordion title="Industrials">
-  Backlog, book-to-bill ratio, price vs. volume growth, capacity utilization
+<Accordion title="Mistake 3: Treating All Metrics as Equally Important">
+  **What goes wrong:** You list 15 metrics to watch without ranking them. The PM cannot tell which one you think matters most. After earnings, the stock moves 8% because of a metric you buried at position #12 on your list.
+
+  **How to avoid it:** Rank metrics explicitly by stock sensitivity. The #1 metric should be the one that, if it surprises, will drive the largest stock move. Limit your "key metrics to watch" to 3-5.
 </Accordion>
 
-<Accordion title="Financials">
-  Net interest margin, credit quality (NPLs, charge-offs), loan growth, fee income
+<Accordion title="Mistake 4: Scenarios Without Specific Numbers">
+  **What goes wrong:** Your bull case says "strong results across all segments" and your bear case says "weakness in key end markets." These are not scenarios -- they are vague sentiments that provide no actionable framework.
+
+  **How to avoid it:** Every scenario needs specific revenue, EPS, and key metric numbers. "Bull: Revenue $70.2B, Azure +36%, EPS $3.28" is actionable. "Strong quarter" is not.
 </Accordion>
 
-<Accordion title="Healthcare">
-  Scripts, patient volumes, pipeline updates, reimbursement rate changes
+<Accordion title="Mistake 5: Not Studying Historical Reactions">
+  **What goes wrong:** You predict the stock will move 10% on a 3% revenue beat, but the last 8 quarters show the stock has never moved more than 5% in either direction. Your scenario calibration is off.
+
+  **How to avoid it:** Study the last 4-8 quarters of earnings reactions. Note the magnitude and direction of the move, the key driver (revenue beat? guidance raise? narrative shift?), and whether the initial move held or reversed.
 </Accordion>
+
+<Accordion title="Mistake 6: Forgetting the Earnings Call">
+  **What goes wrong:** Your preview focuses entirely on the financial metrics but ignores what management might say on the call. After hours, the stock initially pops 4% on a beat, then reverses to -2% when the CEO makes cautious comments about next quarter.
+
+  **How to avoid it:** Include a "what to listen for on the call" section. Identify the 3-5 questions analysts will ask and what answers would be bullish or bearish. Management tone and forward commentary often matter more than the reported numbers.
+</Accordion>
+
+<Accordion title="Mistake 7: Not Having a Post-Earnings Reaction Plan">
+  **What goes wrong:** The company beats on everything, the stock gaps up 6% pre-market, but by 10 AM it reverses and closes down 2%. You did not have a framework for evaluating whether the initial reaction would hold.
+
+  **How to avoid it:** Include a brief note on positioning: "If bull case materializes, the stock is likely to test resistance at $455-460 before consolidating. If the beat is accompanied by guidance raise, the move likely holds. If the beat is driven by one-time items without guidance raise, the move may fade."
+</Accordion>
+
+<Accordion title="Mistake 8: Publishing Too Early or Too Late">
+  **What goes wrong:** You publish the preview 10 days before earnings when consensus data is stale and the setup may change, or you publish the morning of earnings when PMs have already made their positioning decisions.
+
+  **How to avoid it:** Publish 2-5 trading days before the earnings date. This gives PMs enough time to adjust positioning while keeping the data current. For major names, 3 days before is ideal.
+</Accordion>
+
+<Accordion title="Mistake 9: Ignoring Short Interest and Positioning Data">
+  **What goes wrong:** You produce a bearish preview but do not mention that short interest is at 15% of float. The company reports an in-line quarter, but a short squeeze sends the stock up 12%. Your bearish clients got crushed because you did not flag the positioning risk.
+
+  **How to avoid it:** Always check short interest (from Bloomberg, FINRA, or web search) and mention it in the preview. If short interest is elevated (>5% of float), flag the squeeze risk. Also check recent 13-F filings for institutional positioning changes.
+</Accordion>
+
+<Accordion title="Mistake 10: Not Distinguishing Your View from Consensus">
+  **What goes wrong:** Your preview reads like a restatement of consensus. There is no differentiated view, no edge, no reason for a PM to read your note instead of just looking at Bloomberg.
+
+  **How to avoid it:** Clearly state where you differ from consensus and why. "We are 3% above consensus on Azure growth because channel checks indicate enterprise adoption acceleration" is valuable. Restating "consensus expects 32% Azure growth" adds no value.
+</Accordion>
+
+## Daily Workflow Scenarios
+
+### Scenario 1: Preparing a Preview for a High-Profile Earnings Report (3-5 Days Before)
+
+**Monday morning:** Apple reports Thursday after the close. You need to publish a preview by Wednesday morning.
+
+**Action plan:**
+1. **Monday 8:00-10:00 AM:** Pull consensus estimates from FactSet/Bloomberg. Note exact date. Gather options-implied move from CBOE. Pull historical earnings reaction data for last 8 quarters.
+2. **Monday 10:00 AM-12:00 PM:** Build the key metrics framework. Rank the top 5 metrics by stock sensitivity. For Apple: iPhone units/revenue, Services revenue/growth, Greater China revenue, gross margin, capital return.
+3. **Monday 1:00-4:00 PM:** Build the scenario table with specific numbers. Research historical precedents for each scenario. Calculate stock price targets for each scenario.
+4. **Tuesday 8:00 AM-12:00 PM:** Write the catalyst checklist. Identify what to listen for on the earnings call. Draft the one-page preview.
+5. **Tuesday 1:00-3:00 PM:** Review with senior analyst or PM. Incorporate feedback.
+6. **Wednesday 7:00 AM:** Publish the preview. Distribute to sales team and clients.
+
+### Scenario 2: Quick Preview for a Less-Followed Name
+
+**Context:** A mid-cap coverage company reports tomorrow. You have 2-3 hours to produce a preview.
+
+**Action plan:**
+1. **Hour 1:** Pull consensus estimates, options-implied move, and last 4 quarters of reactions. Note any recent analyst revisions.
+2. **Hour 2:** Build a simple 3-metric watchlist (the 3 things that matter most), a 3-line scenario table (bull/base/bear with specific numbers), and a 2-3 item catalyst checklist.
+3. **Hour 3:** Format into a half-page preview. Distribute.
+
+### Scenario 3: Earnings Season Week with Multiple Reports
+
+**Context:** Five coverage companies report this week -- two on Tuesday, two on Wednesday, one on Thursday.
+
+**Action plan:**
+1. **Prior Friday:** Write previews for Tuesday reporters. Prioritize the larger, more actively traded name for the full preview; write a condensed preview for the smaller name.
+2. **Monday:** Distribute Tuesday previews. Begin Wednesday previews.
+3. **Tuesday pre-market:** Brief morning meeting on Tuesday reporters. Monitor results after hours.
+4. **Tuesday evening:** React to Tuesday results (flash note), then finalize Wednesday previews.
+5. **Wednesday:** Distribute Wednesday previews. Begin Thursday preview.
+6. **Repeat cycle.**
+
+Key principle: During peak earnings season, you cannot write full-length previews for every name. Prioritize by market cap, trading volume, and client interest.
+
+### Scenario 4: When a Company Pre-Announces
+
+**Context:** Three days before the scheduled earnings date, the company issues a press release revising guidance downward. The stock drops 12% after hours.
+
+**Action plan:**
+1. **Immediately:** Read the pre-announcement. Is this a revenue shortfall, a margin issue, or something else? How far below consensus is the revised guidance?
+2. **Within 1 hour:** Send a flash note to sales team: "XYZ pre-announced Q3 revenue of $X.XB, 8% below consensus of $X.XB. Stock down 12% AH. Maintain [rating] but revising price target to $XX from $XX. Full analysis to follow."
+3. **Next morning:** Revise your preview entirely. The narrative has fundamentally changed. New scenario analysis: can the stock recover? What would management need to say on the call to stabilize sentiment?
+4. **Update:** Revise forward estimates and price target. Publish a revised preview that incorporates the pre-announcement data.
+
+## Practice Exercise
+
+**Exercise: Build a Pre-Earnings Preview for Amazon Q4 2024**
+
+Amazon reports Q4 2024 earnings on February 6, 2025, after the market close. The stock is trading at $195. Options-implied move is 6.8%.
+
+**Given consensus data (from FactSet as of February 3, 2025):**
+
+| Metric | Consensus | Prior Quarter (Q3) |
+|--------|-----------|-------------------|
+| Revenue | $187.5B | $158.9B |
+| AWS Revenue | $29.0B | $27.5B |
+| AWS Growth | 19% | 19% |
+| North America Operating Income | $6.8B | $5.7B |
+| International Operating Income | $0.8B | $1.3B |
+| Operating Income | $18.5B | $17.4B |
+| EPS | $1.48 | $1.43 |
+
+**Task 1: Rank the top 5 metrics to watch, explaining why each matters and what threshold would be bullish vs. bearish.**
+
+For each metric:
+- Why it is the most important for stock price reaction
+- Bullish threshold (specific number)
+- Bearish threshold (specific number)
+- Historical sensitivity (how much has the stock moved on surprises in this metric)
+
+**Task 2: Build a scenario table with specific numbers.**
+
+| Scenario | Revenue | AWS Growth | Operating Income | EPS | Stock Reaction |
+|----------|---------|-----------|-----------------|-----|----------------|
+| Bull | ? | ? | ? | ? | ? |
+| Base | ? | ? | ? | ? | ? |
+| Bear | ? | ? | ? | ? | ? |
+
+For each scenario, explain what would operationally need to happen and identify a historical precedent.
+
+**Task 3: Create a 5-item catalyst checklist.**
+
+For each item, specify the exact data point, the bullish and bearish thresholds, and why it matters.
+
+**Task 4: Calculate whether the options-implied move is fairly priced.**
+
+Using the historical earnings reaction data below, determine if the 6.8% implied move is too high, too low, or about right:
+
+| Quarter | Surprise Direction | Stock Move |
+|---------|-------------------|------------|
+| Q3 2024 | Beat | +3.5% |
+| Q2 2024 | Miss | -8.8% |
+| Q1 2024 | Beat | +2.1% |
+| Q4 2023 | Beat | +7.9% |
+| Q3 2023 | Beat | -3.3% |
+| Q2 2023 | Beat | +8.3% |
+| Q1 2023 | Beat | +2.0% |
+| Q4 2022 | Beat | +5.2% |
+
+Calculate the average absolute move and compare to the implied move. What is the expected value of buying a straddle at the implied 6.8% level?
+
+**Task 5: Write the one-page preview in the template format provided above.**
+
+Include: company/quarter/date, consensus table, ranked key metrics, scenario table, catalyst checklist, and trading setup.
 
 ## How to Add to Your Local Context
 
@@ -100,6 +563,10 @@ To pull real-time consensus estimates and options-implied moves, configure your 
     "factset": {
       "command": "factset-mcp-server",
       "args": ["--credentials", "path/to/creds.json"]
+    },
+    "options-data": {
+      "command": "options-mcp-server",
+      "args": ["--provider", "cboe"]
     }
   }
 }
@@ -112,4 +579,17 @@ To pull real-time consensus estimates and options-implied moves, configure your 
 - **Study historical reactions**: Search for "[company] earnings reaction history" to calibrate expectations. Some companies consistently beat-and-raise; others beat on revenue but miss on margins.
 - **Distinguish consensus from buy-side expectations**: Published consensus and what large investors actually expect can diverge significantly. If available, include buy-side survey data.
 - **Flag pre-announce risk**: Some companies have a history of pre-announcing. Track this pattern.
-- **Time your publication**: If writing early (6am), note that pre-market moves may change by open.
+- **Time your publication**: Publish 2-5 trading days before earnings. Same-day previews are too late for PMs to act.
+- **Always have a differentiated view**: If your preview is just restating consensus, it adds no value. State where you differ and why.
+- **Track your accuracy over time**: After each earnings event, compare your scenarios to actual results. Which scenario played out? Were your key metrics actually the ones that moved the stock?
+
+## Dependencies
+
+**Required:**
+- Web search for consensus estimates and historical data
+- Access to options data for implied move calculation
+
+**Optional:**
+- Bloomberg or FactSet for real-time consensus data
+- Options analytics tools for detailed implied volatility analysis
+- CRM or distribution platform for client delivery

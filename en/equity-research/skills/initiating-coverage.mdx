@@ -31,16 +31,196 @@ Initiating coverage is a big deal for several reasons:
 | **Precedent Transactions** | Valuation by analyzing what acquirers have paid for similar companies in M&A deals |
 | **Football Field** | A horizontal bar chart showing the range of implied valuations from each valuation method |
 | **Sensitivity Analysis** | Testing how the valuation changes under different assumptions (growth rate, discount rate) |
+| **Company 101** | The detailed business overview section of the initiation report -- typically 6-10 pages |
+
+## Worked Example: Initiating Coverage on Datadog (DDOG)
+
+To illustrate the 5-task workflow, walk through how each task produces its deliverable using a real-world example.
+
+### Task 1 Output: Company Research Document (6,000-8,000 words)
+
+The research document covers every qualitative aspect of the business:
+
+```
+DATADOG (DDOG) -- COMPANY RESEARCH DOCUMENT
+
+1. COMPANY OVERVIEW AND HISTORY
+Datadog is a cloud-native monitoring and analytics platform founded
+in 2010 by Olivier Pomel and Alexis Le-Quoc. The company provides a
+unified platform for infrastructure monitoring, application
+performance monitoring (APM), log management, security, and user
+experience monitoring...
+[2,000 words covering founding story, milestones, business model]
+
+2. MANAGEMENT TEAM
+CEO: Olivier Pomel (co-founder, 14 years as CEO)
+  Background: Former CTO at Wireless Generation...
+  Assessment: One of the strongest founder-CEOs in SaaS...
+  [400 words]
+
+CFO: David Obstler (joined 2018)
+  Background: Former CFO at MicroStrategy...
+  [350 words]
+
+CTO: Alexis Le-Quoc (co-founder)
+  [350 words]
+
+3. PRODUCTS AND SERVICES
+Platform overview: 22+ products across 6 pillars...
+  Infrastructure Monitoring: $X revenue, X% of customers...
+  APM: $X revenue, growing X%...
+  Log Management: $X revenue, largest product by growth...
+  Security: Newest pillar, <$X revenue, growing X%...
+[1,500 words with product-by-product analysis]
+
+4. INDUSTRY OVERVIEW
+Observability market size: $50B TAM (source: IDC 2024)
+Growth: 15% CAGR through 2028...
+Key trends: shift from monitoring to observability, AI/ML ops...
+[800 words]
+
+5. COMPETITIVE ANALYSIS
+Splunk (acquired by Cisco): Legacy SIEM, moving to observability...
+Dynatrace: AI-powered, strong in enterprise...
+New Relic: Price-competitive, consumption model...
+Elastic: Open-source alternative...
+Grafana Labs: Open-source, developer community...
+[1,200 words analyzing 5-10 competitors]
+
+6. TAM SIZING
+Bottom-up methodology:
+  Infrastructure monitoring: $15B
+  APM: $12B
+  Log management: $10B
+  Security: $8B
+  Digital experience: $5B
+  Total TAM: $50B
+[500 words]
+
+7. RISK ASSESSMENT
+Financial: Revenue concentration with hyperscalers (15% of rev)
+Competitive: Splunk/Cisco integration threat
+Technology: AI disruption to monitoring workflows
+Regulatory: Data privacy (logs contain sensitive info)
+[800 words covering 8-12 risks]
+```
+
+### Task 2 Output: Financial Model (6-Tab Excel)
+
+```
+TAB 1: REVENUE MODEL
+                        FY23A    FY24A    FY25E    FY26E    FY27E
+Total Revenue ($M)      2,128    2,684    3,225    3,870    4,570
+  Infrastructure Mon.     745      885    1,030    1,195    1,370
+  APM                     425      537      645      775      920
+  Log Management          490      640      805    1,005    1,245
+  Security                180      270      400      580      820
+  Digital Experience      160      215      270      340      425
+  Other                   128      137      145      155      165
+
+YoY Growth               26%      26%      20%      20%      18%
+
+By Geography:
+  Americas              1,490    1,880    2,258    2,710    3,200
+  EMEA                    490      618      742      890    1,050
+  APAC                    148      186      225      270      320
+
+TAB 2: INCOME STATEMENT (40-50 lines)
+Revenue                 2,128    2,684    3,225    3,870    4,570
+COGS                     (530)    (644)    (758)    (890)  (1,028)
+Gross Profit            1,598    2,040    2,467    2,980    3,542
+  Gross Margin           75.1%    76.0%    76.5%    77.0%    77.5%
+...
+[Full P&L with 40-50 line items]
+
+TAB 3-6: Cash Flow, Balance Sheet, Scenarios, DCF Inputs
+```
+
+### Task 3 Output: Valuation Analysis
+
+```
+VALUATION SUMMARY
+
+1. DCF ANALYSIS
+WACC: 10.5%
+Terminal Growth Rate: 3.5%
+Implied Share Price: $148
+
+Sensitivity Matrix:
+           WACC
+TGR    9.0%   9.5%   10.0%  10.5%  11.0%
+2.5%   $155   $145   $136   $128   $121
+3.0%   $166   $155   $144   $136   $128
+3.5%   $180   $166   $155   $145   $136
+4.0%   $198   $181   $167   $155   $145
+
+2. COMPARABLE COMPANIES
+| Company    | EV/Rev(NTM) | EV/FCF(NTM) | Rev Growth | FCF Margin |
+|------------|------------|-------------|------------|------------|
+| CrowdStrike| 20x        | 55x         | 30%        | 32%        |
+| Zscaler    | 15x        | 45x         | 28%        | 25%        |
+| Cloudflare | 18x        | 65x         | 25%        | 15%        |
+| Dynatrace  | 8x         | 25x         | 18%        | 28%        |
+| MongoDB    | 12x        | 40x         | 22%        | 20%        |
+| Median     | 15x        | 45x         | 25%        | 25%        |
+
+DDOG at 14x NTM Revenue = $143 (slight discount to peers)
+DDOG at 16x NTM Revenue = $163 (slight premium to peers)
+
+3. PRICE TARGET: $150
+Rating: BUY
+Upside: 22% from current price of $123
+Methodology: 15x NTM Revenue of $3.2B = $48B EV,
+             less net cash $2.8B = $45.2B equity,
+             / 330M shares = $137 per share.
+             DCF supports $148. Blend to $150.
+```
+
+### Task 4 Output: 25-35 Charts
+
+The chart package covers every visual needed for the report:
+
+| Chart # | Description | Data Source |
+|---------|-------------|-------------|
+| 01 | Stock price performance (1Y, 3Y) | External market data |
+| 02 | Revenue by product (stacked area) | Task 2 Revenue Model |
+| 03 | Revenue by geography (stacked bar) | Task 2 Revenue Model |
+| 04 | Margin trends (gross, operating, FCF) | Task 2 Income Statement |
+| 05 | Customer growth and retention | Task 1 Company Research |
+| ... | | |
+| 28 | DCF sensitivity heatmap | Task 3 Valuation |
+| 32 | Valuation football field | Task 3 Valuation |
+
+### Task 5 Output: 30-50 Page Report
+
+The final report assembles everything into a client-ready DOCX:
+
+```
+PAGE STRUCTURE:
+Page 1:     Investment Summary (rating, PT, key takeaways)
+Pages 2-5:  Investment Thesis & Risks
+Pages 6-17: Company 101 (from Task 1, with charts from Task 4)
+Pages 18-30: Financial Analysis & Projections (from Task 2)
+Pages 31-40: Valuation Analysis (from Task 3)
+Pages 41-50: Appendices
+
+SPECIFICATIONS:
+- 10,000-15,000 words
+- 25-35 embedded charts
+- 12-20 tables
+- Professional formatting (Times New Roman)
+- Clickable hyperlinks for all sources
+```
 
 ## How It Works
 
 This skill operates in **single-task mode**. Each task produces a verified deliverable before the next begins. Tasks 1 and 2 can run in any order; Tasks 3-5 have strict prerequisites.
 
 ```
-Task 1 - Company Research      ──┐
-                                  ├──> Task 4 - Charts ──> Task 5 - Report
-Task 2 - Financial Modeling    ──┼──> Task 3 - Valuation ──┘
-                                  │
+Task 1 - Company Research      --+
+                                  +--> Task 4 - Charts --> Task 5 - Report
+Task 2 - Financial Modeling    --+--> Task 3 - Valuation --+
+                                  |
 Tasks 1 and 2 can run in parallel
 ```
 
@@ -55,6 +235,8 @@ Tasks 1 and 2 can run in parallel
     **Output:** 6,000-8,000 word research document covering company overview and history, management bios (300-400 words each for 3-4 executives), products and services analysis, industry overview, competitive analysis (5-10 competitors), TAM sizing, and risk assessment (8-12 risks across 4 categories).
 
     **Prerequisites:** None -- fully independent.
+
+    **Quality standard:** This must be comprehensive, not a summary. Each management bio should be 300-400 words with career history, tenure, and assessment. The competitive analysis should cover 5-10 competitors with specific revenue, growth, and market share data. The risk assessment should identify 8-12 risks across financial, competitive, technology, and regulatory categories.
   </Step>
   <Step title="Task 2: Financial Modeling">
     **Why this matters:** A financial model translates your qualitative understanding into quantitative projections. It is the backbone of your valuation and price target. Without a model, you have an opinion but not an actionable investment recommendation.
@@ -62,6 +244,8 @@ Tasks 1 and 2 can run in parallel
     **Output:** Excel model with 6 tabs: Revenue Model (product + geography breakdown), Income Statement (40-50 line items, 3-5 years historical + 5 years projected), Cash Flow Statement, Balance Sheet, Scenarios (Bull/Base/Bear), and DCF Inputs.
 
     **Prerequisites:** Access to company financial data (10-K from EDGAR, or pre-extracted financials).
+
+    **Quality standard:** The revenue model must have 20-30 product/geography rows. The income statement must have 40-50 line items (not an abbreviated 10-line version). All three scenarios must have different revenue growth, margin, and capex assumptions.
   </Step>
   <Step title="Task 3: Valuation Analysis">
     **Why this matters:** Valuation is how you arrive at a price target. Using multiple methods (DCF + comparable companies + precedent transactions) provides a range that increases credibility. The "football field" chart showing this range is one of the most-referenced visuals in equity research.
@@ -88,13 +272,216 @@ Tasks 1 and 2 can run in parallel
 
 ## Deliverables Summary
 
-| Task | Deliverable | File |
-|------|------------|------|
-| 1 | Research document (.md) -- nothing else | `[Company]_Research_Document_[Date].md` |
-| 2 | Financial model (.xlsx) -- nothing else | `[Company]_Financial_Model_[Date].xlsx` |
-| 3 | Valuation analysis (.md) + 4 Excel tabs -- nothing else | `[Company]_Valuation_Analysis_[Date].md` |
-| 4 | Charts zip file (.zip) -- nothing else | `[Company]_Charts_[Date].zip` |
-| 5 | Final report (.docx) -- nothing else | `[Company]_Initiation_Report_[Date].docx` |
+| Task | Deliverable | File | Prerequisites |
+|------|------------|------|---------------|
+| 1 | Research document (.md) | `[Company]_Research_Document_[Date].md` | None |
+| 2 | Financial model (.xlsx) | `[Company]_Financial_Model_[Date].xlsx` | Financial data access |
+| 3 | Valuation analysis (.md) + 4 Excel tabs | `[Company]_Valuation_Analysis_[Date].md` | Task 2 |
+| 4 | Charts zip file (.zip) | `[Company]_Charts_[Date].zip` | Tasks 1, 2, 3 |
+| 5 | Final report (.docx) | `[Company]_Initiation_Report_[Date].docx` | All tasks |
+
+## Full Workflow Detail (From SKILL.md)
+
+### Task 1: Company Research
+
+**Purpose:** Research the company's business, management, competitive position, industry, and risks.
+
+**Required sections and minimum depth:**
+
+| Section | Minimum Length | Key Content |
+|---------|--------------|-------------|
+| Company Overview & History | 1,500-2,000 words | Founding story, milestones, business model evolution |
+| Management Team | 1,200-1,600 words (300-400 per exec x 3-4) | Career history, tenure, track record, compensation alignment |
+| Products & Services | 1,000-1,500 words | Product-by-product analysis with revenue contribution |
+| Industry Overview | 600-800 words | Market size, growth, key trends, barriers to entry |
+| Competitive Analysis | 1,200-1,500 words | 5-10 competitors with specific data points |
+| TAM Sizing | 400-600 words | Bottom-up methodology with segment breakdown |
+| Risk Assessment | 800-1,000 words | 8-12 risks across 4 categories (financial, competitive, technology, regulatory) |
+
+### Task 2: Financial Modeling
+
+**Purpose:** Build a comprehensive Excel model with historical data and 5-year projections.
+
+**6 Required Tabs:**
+
+1. **Revenue Model**: 20-30 rows breaking down revenue by product/segment AND by geography. Include historical (3-5 years) and projected (5 years) with growth rates.
+
+2. **Income Statement**: Full P&L with 40-50 line items. Include: Revenue, COGS (by component), Gross Profit, R&D, S&M, G&A (each separately), Total Opex, EBITDA, D&A, Operating Income, Interest, Pre-Tax Income, Tax, Net Income, SBC, Adjusted Net Income, Diluted Shares, EPS (GAAP and Adjusted).
+
+3. **Cash Flow Statement**: Operating/Investing/Financing cash flows. Reconciliation from net income.
+
+4. **Balance Sheet**: Full balance sheet with working capital calculation.
+
+5. **Scenarios**: Bull/Base/Bear cases with different assumptions for revenue growth, margins, and capex.
+
+6. **DCF Inputs**: Unlevered FCF projections ready for Task 3 valuation.
+
+### Task 3: Valuation Analysis
+
+**Purpose:** Determine the price target using multiple valuation methodologies.
+
+**Required components:**
+- **DCF Analysis**: WACC calculation (with CAPM inputs), 5-year projection period, terminal value (perpetuity growth or exit multiple), sensitivity table varying WACC and terminal growth rate
+- **Comparable Companies**: 5-10 peers with EV/Revenue, EV/EBITDA, P/E multiples. Include statistical summary (max/75th/median/25th/min)
+- **Precedent Transactions**: Recent M&A deals in the sector with transaction multiples
+- **Football Field**: Visual summary of implied price ranges from each method
+- **Price Target**: Blended from multiple methods with weights
+- **Rating**: Buy/Hold/Sell with clear justification
+- **Key Catalysts**: 3-5 upcoming events that could prove the thesis
+
+### Task 4: Chart Generation
+
+**Purpose:** Create professional charts for the final report.
+
+**4 Mandatory Charts:**
+1. Revenue by product (stacked area chart)
+2. Revenue by geography (stacked bar chart)
+3. DCF sensitivity (2-way heatmap)
+4. Valuation football field (horizontal bar chart)
+
+**25 Required Charts (minimum)** covering: stock performance, financial trends, margins, segments, competitive positioning, market size, management structure, customer analysis, scenario comparison, and valuation.
+
+### Task 5: Report Assembly
+
+**Purpose:** Write and assemble the comprehensive final DOCX report.
+
+**Structure (30-50 pages):**
+
+| Section | Pages | Content |
+|---------|-------|---------|
+| Investment Summary | 1 | Rating, PT, 5 key takeaways |
+| Investment Thesis & Risks | 3-4 | Bull case, risk factors, stop-loss |
+| Company 101 | 10-12 | From Task 1 (full text, not summary) |
+| Financial Analysis | 10-12 | From Task 2 with detailed commentary |
+| Valuation Analysis | 8-10 | From Task 3 with full methodology |
+| Appendices | 3-5 | Detailed financials, comps, sources |
+
+**Quality requirements:**
+- 10,000-15,000 words minimum
+- 25-35 charts embedded throughout (1 chart per 200-300 words)
+- 12-20 tables
+- Professional formatting (Times New Roman)
+- Clickable hyperlinks for all sources
+- Numbers must cross-check perfectly between report, model, and valuation
+
+## Common Mistakes (and How to Avoid Them)
+
+<Accordion title="Mistake 1: Skipping Tasks or Doing Them Out of Order">
+  **What goes wrong:** An analyst tries to write the final report (Task 5) without completing the financial model (Task 2). The report contains vague statements like "strong revenue growth expected" instead of specific projections. The price target has no model backing it.
+
+  **How to avoid it:** Follow the task dependency chain strictly. Task 3 requires Task 2. Task 4 requires Tasks 1-3. Task 5 requires all. Each task's output is a verified input for the next.
+</Accordion>
+
+<Accordion title="Mistake 2: Writing Summaries Instead of Comprehensive Analysis">
+  **What goes wrong:** Task 1 produces a 2,000-word document instead of 6,000-8,000 words. Management bios are 50 words instead of 300-400. Competitive analysis names 3 competitors with one sentence each instead of 5-10 with detailed analysis. The result is a superficial report that does not meet institutional standards.
+
+  **How to avoid it:** Follow the minimum length requirements strictly. An institutional initiation report is comprehensive by definition. If a section feels too long, it is probably about right.
+</Accordion>
+
+<Accordion title="Mistake 3: Numbers That Do Not Cross-Check">
+  **What goes wrong:** The report states FY2025 revenue of $3.2B, but the financial model shows $3.15B, and the valuation analysis uses $3.3B. Three different numbers for the same metric. This destroys credibility instantly.
+
+  **How to avoid it:** All numbers in the final report must match the financial model exactly. After completing Task 5, do a number audit: check that every revenue, EPS, and price target figure in the report matches the model and valuation analysis.
+</Accordion>
+
+<Accordion title="Mistake 4: Unsourced Market Data">
+  **What goes wrong:** "The observability market is $50 billion and growing 15% annually." No source, no methodology, no date. An institutional PM reads this and immediately questions the analysis.
+
+  **How to avoid it:** Every market size number must include the source (Gartner, IDC, company filings), the date, and whether it represents spending, revenue, or opportunity. If you derived the number yourself, show the bottom-up calculation.
+</Accordion>
+
+<Accordion title="Mistake 5: Valuation Based on Only One Method">
+  **What goes wrong:** The price target is derived solely from a DCF model. A PM asks "what do comps suggest?" and the analyst has no answer. The single-method approach looks lazy and reduces credibility.
+
+  **How to avoid it:** Use at least two valuation methods (DCF + comparable companies). Three is better (add precedent transactions). The football field chart showing the range from multiple methods is expected in institutional research.
+</Accordion>
+
+<Accordion title="Mistake 6: Generic Risk Section">
+  **What goes wrong:** Risk factors include "macroeconomic uncertainty," "competition," and "regulatory changes." These apply to every company and provide no insight.
+
+  **How to avoid it:** Risks should be company-specific and quantified where possible. "Customer concentration: Top 3 customers represent 25% of revenue. Loss of any one could reduce revenue by $200M+" is actionable. "Competition exists" is not.
+</Accordion>
+
+<Accordion title="Mistake 7: Creating Extra Deliverables">
+  **What goes wrong:** After each task, the analyst creates "completion summaries," "executive summaries," "next steps documents," and "quick reference guides." These waste time and are not part of the professional workflow.
+
+  **How to avoid it:** Each task has exactly one specified deliverable. Task 1 produces a research document. Task 2 produces an Excel model. Nothing else. Extra documents add no value and consume context that should be used for the actual analysis.
+</Accordion>
+
+<Accordion title="Mistake 8: Rushing Task 5 After Thorough Tasks 1-4">
+  **What goes wrong:** Tasks 1-4 are excellent, but the analyst is tired by Task 5 and produces a 20-page report with abbreviated sections, missing charts, and incomplete valuation discussion. The final deliverable -- the one clients actually read -- is the weakest part.
+
+  **How to avoid it:** Task 5 is the culmination of all previous work. It should receive maximum effort. The minimum is 30 pages, 10,000 words, 25 charts, and 12 tables. Every chart from Task 4 should be embedded. Every section should be written completely, not summarized.
+</Accordion>
+
+<Accordion title="Mistake 9: Not Verifying Prerequisites Before Starting a Task">
+  **What goes wrong:** The analyst starts Task 3 (Valuation) without checking that the Task 2 financial model is complete. Midway through the valuation, they discover the model is missing the cash flow statement. They either produce an incomplete valuation or waste time going back.
+
+  **How to avoid it:** Each task has a verification checklist. Before starting Task 3, verify the model has all 6 tabs, 5 years of projections, and complete scenarios. Before Task 5, verify all 4 previous task outputs exist and are accessible.
+</Accordion>
+
+<Accordion title="Mistake 10: Inconsistent Rating and Price Target">
+  **What goes wrong:** The report recommends Buy with a $150 price target. The stock is at $148. That is 1.4% upside -- nowhere near sufficient to justify a Buy rating (typically requires 15%+ upside). The analyst either has the wrong price target or the wrong rating.
+
+  **How to avoid it:** After calculating the price target, verify: PT / Current Price = Upside %. If upside is <15%, the rating should be Hold. If downside is >10%, the rating should be Sell. The rating must be mechanically consistent with the price target and current stock price.
+</Accordion>
+
+## Daily Workflow Scenarios
+
+### Scenario 1: Starting a New Initiation (Week 1 of 3-6 Week Process)
+
+**Day 1-2:** Task 1 kickoff. Begin company research. Read the most recent 10-K, 10-Q, and proxy statement. Listen to the last 2-3 earnings calls. Review the company's investor presentations. Start drafting the Company Overview section.
+
+**Day 3-4:** Continue Task 1. Research management team (bios, compensation, insider ownership). Map the competitive landscape. Size the TAM.
+
+**Day 5:** Complete Task 1 draft. Review for completeness (6,000-8,000 words, all sections covered). Begin Task 2 in parallel if possible.
+
+### Scenario 2: Building the Financial Model (Week 2)
+
+**Day 1-2:** Extract historical financials from 10-K filings (3-5 years). Build the income statement with all 40-50 line items.
+
+**Day 3:** Build the revenue model (product and geography breakdown). Develop growth assumptions for each segment.
+
+**Day 4:** Complete cash flow statement and balance sheet. Verify the balance sheet balances. Build the scenarios tab (Bull/Base/Bear).
+
+**Day 5:** Quality check the model. Verify all formulas. Test that scenarios produce different outputs. Prepare DCF inputs for Task 3.
+
+### Scenario 3: Valuation and Report Assembly (Week 3-4)
+
+**Day 1-2:** Task 3 -- Valuation analysis. Build the DCF. Compile comparable companies data. Calculate implied price ranges. Determine price target and rating.
+
+**Day 3-4:** Task 4 -- Generate all 25-35 charts. Create the chart index. Package in zip file.
+
+**Day 5-10:** Task 5 -- Assemble the final report. Write all sections. Embed charts. Format professionally. Cross-check all numbers. Quality review.
+
+### Scenario 4: Responding to Client Feedback After Publication
+
+**Context:** You published the initiation report. A major client (large mutual fund) calls with questions about your revenue assumptions and competitive analysis.
+
+**Action plan:**
+1. **Listen carefully.** Note specific questions and concerns.
+2. **If they challenge assumptions:** Defend with data or acknowledge the alternative view. "You are right that international growth could be lower. In our Bear case, we model 10% vs. 20% in Base, which gives a $120 price target vs. our $150 base case."
+3. **If they raise a risk you missed:** Acknowledge it. Update the risk section in the next quarterly update.
+4. **Follow up in writing:** Send a brief note addressing their questions with specific data points.
+
+## Practice Exercise
+
+**Exercise: Plan an Initiation Report for Palantir Technologies (PLTR)**
+
+**Task 1: Research Outline**
+Create an outline for the company research document. For each of the 7 required sections, list the 3-5 most important topics to cover and identify the primary data sources.
+
+**Task 2: Model Structure**
+Design the revenue model tab structure. Palantir has two primary segments (Government and Commercial). Break each segment into sub-categories and identify the key growth drivers for each. What are your Base case, Bull case, and Bear case revenue growth assumptions for each segment?
+
+**Task 3: Valuation Framework**
+Identify 5 comparable companies for Palantir. For each, list: name, ticker, EV/Revenue, EV/FCF, revenue growth, and FCF margin. Calculate the median multiples. At what multiple would you value Palantir, and why might it trade at a premium or discount to the peer median?
+
+**Task 4: Key Debates**
+Identify the 3 most important investor debates about Palantir. For each, present the bull and bear arguments with specific data points. How would your initiation report address each debate?
+
+**Task 5: Timeline**
+Create a realistic timeline for completing all 5 tasks. How many hours/days would you allocate to each task? What are the critical dependencies?
 
 ## How to Add to Your Local Context
 
@@ -134,14 +521,6 @@ Add your firm-specific requirements: cover page layout, disclaimer text, font ch
 
 To match your firm's chart styling (colors, fonts, axis formatting), use `/ppt-template` to teach Claude your layout, then reference it in Task 4.
 
-## Best Practices
-
-- **Complete tasks sequentially**: Do not skip ahead. Each task builds on prior outputs, and rushing to the final report without solid underlying work produces a weak product.
-- **Verify prerequisites rigorously**: Before starting Task 3, confirm the financial model is complete and accurate. Numbers in the final report must match the model exactly.
-- **Write comprehensively, not summarily**: Task 1 requires 6,000-8,000 words. Do not produce summaries or bullet-point outlines. Institutional clients expect thorough, detailed analysis.
-- **Cross-check all numbers**: The price target in the report must match the valuation analysis, which must match the financial model. Any inconsistency undermines credibility.
-- **Cite everything**: Every data point should trace to a specific source with a clickable hyperlink. This is a non-negotiable institutional standard.
-
 ## Quality Standards
 
 All outputs meet institutional standards:
@@ -152,3 +531,22 @@ All outputs meet institutional standards:
 - **Cited**: Proper sources with clickable hyperlinks
 - **Professional**: Institutional-quality formatting
 - **Accurate**: All numbers verified and cross-checked between deliverables
+
+## Best Practices
+
+- **Complete tasks sequentially**: Do not skip ahead. Each task builds on prior outputs, and rushing to the final report without solid underlying work produces a weak product
+- **Verify prerequisites rigorously**: Before starting Task 3, confirm the financial model is complete and accurate. Numbers in the final report must match the model exactly
+- **Write comprehensively, not summarily**: Task 1 requires 6,000-8,000 words. Do not produce summaries or bullet-point outlines. Institutional clients expect thorough, detailed analysis
+- **Cross-check all numbers**: The price target in the report must match the valuation analysis, which must match the financial model. Any inconsistency undermines credibility
+- **Cite everything**: Every data point should trace to a specific source with a clickable hyperlink. This is a non-negotiable institutional standard
+
+## Dependencies
+
+**Required:**
+- Python (matplotlib, pandas, seaborn) for chart generation (Task 4)
+- DOCX skill for report creation (Task 5)
+- XLSX skill for financial modeling (Task 2)
+
+**Optional:**
+- SEC EDGAR access for 10-K filings
+- Bloomberg or FactSet for market data and consensus estimates

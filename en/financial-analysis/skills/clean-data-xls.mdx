@@ -15,7 +15,183 @@ Financial data gets messy for many reasons:
 - **Manual entry** -- Analysts typing data into spreadsheets introduce typos, inconsistent casing ("Apple Inc." vs "APPLE INC" vs "Apple Inc"), and formatting variations.
 - **Copy-paste artifacts** -- Copying data from PDFs, web pages, or other spreadsheets brings invisible characters, weird spacing, and numbers stored as text.
 - **Date format chaos** -- "3/8/26" might mean March 8, 2026 in the US or August 3, 2026 in Europe. Mixed date formats in the same column make time-series analysis impossible.
-- **Encoding issues** -- Characters like accented letters (e.g., in "Societe Generale") can get corrupted into mojibake (Ã© instead of e).
+- **Encoding issues** -- Characters like accented letters (e.g., in "Societe Generale") can get corrupted into mojibake (garbled characters instead of the intended letter).
+
+**Worked example:** You are building a comps table and pull revenue data for 20 companies from three different sources. Here is what the raw data looks like:
+
+| Company | Revenue (Source A) | Revenue (Source B) | Revenue (Source C) |
+|---------|-------------------|-------------------|-------------------|
+| Apple Inc. | $394,328M | 394328 | $394.3B |
+| apple inc | $394,328M | | $394.3 billion |
+| APPLE INC. | | 394328000 | |
+| Microsoft Corp | $227,583M | 227583 | $227.6B |
+| Microsoft Corp. | $227,583M | | |
+| Alphabet Inc | $307,394M | 307394 | $307.4B |
+
+Problems in this data:
+- Apple appears 3 times with different name formats (3 near-duplicates)
+- Microsoft appears twice ("Corp" vs "Corp.")
+- Revenue is in different units ($M, raw thousands, $B)
+- Some cells are empty (missing data)
+- Numbers may be stored as text (the "$" prefix prevents numeric operations)
+
+Before building a comps table, all of this needs to be cleaned: names standardized, duplicates merged, units normalized, text converted to numbers, and missing data filled or flagged.
+
+## Detailed Worked Example
+
+Let us clean a messy dataset of 50 company records for a healthcare sector comps analysis.
+
+<Steps>
+  <Step title="Profile the Data">
+    First, examine each column to understand its dominant type and identify issues:
+
+    ```
+    Column A: "Company Name" (Text)
+      - 50 entries
+      - 47 unique values (3 near-duplicates suspected)
+      - Casing: Mixed (some ALL CAPS, some Title Case, some lowercase)
+      - Whitespace: 12 entries have trailing spaces
+
+    Column B: "Ticker" (Text)
+      - 50 entries, 48 non-blank
+      - 2 blank entries (private companies?)
+      - All uppercase (consistent)
+
+    Column C: "Revenue ($M)" (Should be Number)
+      - 50 entries
+      - 43 numeric, 7 stored as text (contain "$" or "," characters)
+      - Range: 150 to 45,000 (plausible for healthcare companies)
+      - 3 entries contain "N/A" text
+
+    Column D: "Growth (%)" (Should be Number)
+      - 50 entries
+      - 38 numeric (stored as decimals: 0.15 = 15%)
+      - 8 stored as text with "%" suffix: "15%", "22.3%"
+      - 4 entries contain "-" (likely meaning not available)
+
+    Column E: "Report Date" (Should be Date)
+      - 50 entries
+      - 30 in MM/DD/YYYY format
+      - 12 in YYYY-MM-DD format
+      - 5 as text ("March 15, 2024")
+      - 3 as serial numbers (45367, which Excel interprets as a date)
+    ```
+  </Step>
+  <Step title="Detect and Catalog Issues">
+    | Column | Issue | Count | Examples |
+    |--------|-------|-------|---------|
+    | Company Name | Trailing whitespace | 12 | "UnitedHealth " (extra space) |
+    | Company Name | Inconsistent casing | 8 | "PFIZER INC" vs "Pfizer Inc." |
+    | Company Name | Near-duplicates | 3 pairs | "Johnson & Johnson" vs "Johnson and Johnson" |
+    | Revenue | Numbers stored as text | 7 | "$12,345" instead of 12345 |
+    | Revenue | "N/A" text in numeric column | 3 | "N/A" |
+    | Growth | Mixed format (decimal vs %) | 8 | "15%" instead of 0.15 |
+    | Growth | Dash for missing | 4 | "-" |
+    | Report Date | Mixed date formats | 3 formats | "3/15/2024" vs "2024-03-15" vs "March 15, 2024" |
+    | Ticker | Missing values | 2 | (blank cells) |
+  </Step>
+  <Step title="Propose Fixes">
+    Present the fix plan to the user before changing anything:
+
+    | # | Column | Issue | Count | Proposed Fix | Approach |
+    |---|--------|-------|-------|-------------|----------|
+    | 1 | Company Name | Whitespace | 12 | `=TRIM(A2)` in helper column | Formula |
+    | 2 | Company Name | Casing | 8 | `=PROPER(TRIM(A2))` in helper column | Formula |
+    | 3 | Company Name | Near-duplicates | 3 pairs | Show pairs, ask user to confirm merge | Manual review |
+    | 4 | Revenue | Text-to-number | 7 | `=VALUE(SUBSTITUTE(SUBSTITUTE(C2,"$",""),",",""))` | Formula |
+    | 5 | Revenue | N/A entries | 3 | Leave as-is or replace with blank | Ask user |
+    | 6 | Growth | % to decimal | 8 | `=VALUE(SUBSTITUTE(D2,"%",""))/100` | Formula |
+    | 7 | Growth | Dash entries | 4 | Replace with blank | Formula: `=IF(D2="-","",D2)` |
+    | 8 | Report Date | Mixed formats | 50 | `=DATEVALUE(E2)` with format validation | Formula |
+    | 9 | Ticker | Missing | 2 | Flag for user input (private companies?) | Manual |
+  </Step>
+  <Step title="Apply Fixes (Whitespace and Casing First)">
+    Create helper columns with cleaning formulas:
+
+    ```
+    Column F (header: "Company_Clean"):
+    F2: =PROPER(TRIM(A2))
+    F3: =PROPER(TRIM(A3))
+    ...
+
+    Before/After Sample:
+    | Original (Col A)         | Cleaned (Col F)        |
+    |--------------------------|------------------------|
+    | "UnitedHealth "          | "Unitedhealth"         |
+    | "PFIZER INC"             | "Pfizer Inc"           |
+    | "  Abbott Labs  "        | "Abbott Labs"           |
+    | "Johnson & Johnson"      | "Johnson & Johnson"    |
+    | "Johnson and Johnson"    | "Johnson And Johnson"  |
+    ```
+
+    **Issue found:** PROPER() converts "UnitedHealth" to "Unitedhealth" (loses the internal capital). Also, "Johnson & Johnson" and "Johnson and Johnson" are near-duplicates that PROPER() does not merge.
+
+    **Revised approach for company names:** Use a lookup table for known canonical names instead of PROPER():
+
+    ```
+    Canonical Name Mapping:
+    | Input Pattern            | Canonical Name           |
+    |--------------------------|--------------------------|
+    | "PFIZER*"                | "Pfizer Inc."            |
+    | "UNITEDHEALTH*"          | "UnitedHealth Group Inc."|
+    | "JOHNSON*JOHNSON"        | "Johnson & Johnson"      |
+    | "J&J"                    | "Johnson & Johnson"      |
+    ```
+  </Step>
+  <Step title="Apply Fixes (Numeric Conversions)">
+    ```
+    Column G (header: "Revenue_Clean"):
+    G2: =IF(ISNUMBER(C2), C2, IF(C2="N/A", "", VALUE(SUBSTITUTE(SUBSTITUTE(C2,"$",""),",",""))))
+
+    Before/After Sample:
+    | Original (Col C) | Cleaned (Col G) | Status |
+    |-------------------|-----------------|--------|
+    | "$12,345"         | 12345           | Fixed  |
+    | 45000             | 45000           | No change |
+    | "$8,920"          | 8920            | Fixed  |
+    | "N/A"             | (blank)         | Flagged |
+    | 22100             | 22100           | No change |
+
+    Verification: SUM of original numeric values = 1,245,000
+                  SUM of cleaned column = 1,245,000 (matches)
+                  7 text values converted, 3 N/A values left blank
+    ```
+  </Step>
+  <Step title="Apply Fixes (Dates)">
+    ```
+    Column I (header: "Date_Clean"):
+    For mixed formats, use a custom parsing approach:
+
+    | Original (Col E)   | Format Detected | Cleaned (Col I) | Display |
+    |--------------------|-----------------|-----------------|---------|
+    | "3/15/2024"        | MM/DD/YYYY      | 45366           | 2024-03-15 |
+    | "2024-03-15"       | YYYY-MM-DD      | 45366           | 2024-03-15 |
+    | "March 15, 2024"   | Written out     | 45366           | 2024-03-15 |
+    | 45367              | Serial number   | 45367           | 2024-03-16 |
+
+    All dates standardized to YYYY-MM-DD format.
+    ```
+  </Step>
+  <Step title="Final Verification">
+    ```
+    DATA CLEANING SUMMARY:
+    Original: 50 rows x 5 columns = 250 cells
+    Issues found: 47
+    Issues fixed: 44
+    Issues flagged for user: 3 (near-duplicate company names)
+
+    Verification Checks:
+    - Revenue SUM matches: original 1,245,000 = cleaned 1,245,000 (PASS)
+    - Growth values: 46 of 50 entries now numeric (4 blank = missing data)
+    - Dates: all 50 entries now valid Excel dates (PASS)
+    - No #VALUE! or #REF! errors in helper columns (PASS)
+
+    Helper columns created: F (Company_Clean), G (Revenue_Clean),
+    H (Growth_Clean), I (Date_Clean)
+    Original data preserved in columns A-E.
+    ```
+  </Step>
+</Steps>
 
 ## Why It Matters
 
@@ -36,8 +212,9 @@ In institutional finance, data quality issues are not just annoyances -- they ca
 | **Whitespace** | Leading spaces, trailing spaces, or double spaces in cell values. | Causes lookup failures. "Apple Inc." will not match " Apple Inc." in VLOOKUP. |
 | **Mixed Types** | A column that is mostly numbers but contains a few text entries. | Breaks formulas that expect consistent types. The text entries are usually data entry errors. |
 | **Near-Duplicates** | Rows that represent the same entity but with slight differences ("Apple Inc." vs "Apple Inc" vs "APPLE INC"). | Inflates counts and distorts analysis if not merged. |
-| **Mojibake** | Garbled characters from encoding errors (Ã© instead of e). | Makes data unreadable and breaks text matching. |
+| **Mojibake** | Garbled characters from encoding errors (garbled text instead of accented characters). | Makes data unreadable and breaks text matching. |
 | **Helper Column** | A new column with a formula that cleans the adjacent data (e.g., =TRIM(A2)). | Preserves the original data while creating a clean version -- auditable and reversible. |
+| **Data Profiling** | The initial scan of each column to understand its dominant type and identify outliers. | Must happen before cleaning. You need to know what is wrong before you can fix it. |
 
 ## How It Works
 
@@ -58,6 +235,7 @@ In institutional finance, data quality issues are not just annoyances -- they ca
 | Remove commas | `=VALUE(SUBSTITUTE(E2,",",""))` |
 | Parse dates | `=DATEVALUE(F2)` |
 | Remove % sign | `=VALUE(SUBSTITUTE(G2,"%",""))/100` |
+| Combined strip ($ and ,) | `=VALUE(SUBSTITUTE(SUBSTITUTE(H2,"$",""),",",""))` |
 
 ### Workflow
 
@@ -115,6 +293,145 @@ Flag non-conforming cells, show the user which rows have text in a numeric colum
   Never remove duplicates or overwrite source data without explicit user approval. A "dedup" that removes the wrong rows can destroy data that cannot be recovered.
 </Warning>
 
+## Common Mistakes
+
+<Accordion title="1. Overwriting original data instead of using helper columns">
+  **The mistake:** Directly modifying the source data cells, making the cleaning irreversible and unauditable.
+
+  **Why it happens:** It feels faster to edit in place, and helper columns add width to the spreadsheet.
+
+  **The fix:** Always create helper columns with formulas. The original data stays intact in columns A-E while cleaned data appears in columns F-J. If something goes wrong, you can always go back. Once the cleaning is verified and approved, you can paste-values the helper columns over the originals if desired.
+</Accordion>
+
+<Accordion title="2. Not verifying totals after cleaning">
+  **The mistake:** Converting 23 text values to numbers without checking whether the column SUM changed.
+
+  **Why it happens:** The conversion seems mechanical and error-free.
+
+  **The fix:** Compare SUM of the original numeric values to SUM of the cleaned column. If the cleaned column's SUM is higher, the text-to-number conversion added values that were previously skipped by SUM. This is expected and correct. If the SUM decreased, some values were incorrectly converted (e.g., a text "N/A" was converted to 0 instead of being left blank).
+</Accordion>
+
+<Accordion title="3. Auto-merging near-duplicates without confirmation">
+  **The mistake:** Automatically deciding that "Johnson & Johnson" and "Johnson and Johnson" are the same company and merging them.
+
+  **Why it happens:** They clearly look like the same company. But "Johnson Controls" is a completely different entity.
+
+  **The fix:** Show all near-duplicate pairs to the user and ask for confirmation. Present them as: "These pairs appear to be the same entity. Please confirm: (1) J&J / Johnson and Johnson -- merge? (2) Johnson Controls / Johnson & Johnson -- keep separate?"
+</Accordion>
+
+<Accordion title="4. Using PROPER() for company names">
+  **The mistake:** Applying =PROPER() to company names, which converts "UnitedHealth" to "Unitedhealth" and "IBM" to "Ibm."
+
+  **Why it happens:** PROPER() is the obvious function for standardizing casing.
+
+  **The fix:** PROPER() does not handle internal capitals or acronyms correctly. For company names, use a canonical name lookup table (VLOOKUP or INDEX/MATCH against a list of official names). For quick cleaning, UPPER() is safer than PROPER() because it does not break acronyms.
+</Accordion>
+
+<Accordion title="5. Cleaning dates without confirming the format convention">
+  **The mistake:** Parsing "3/8/26" as March 8, 2026 when the data source uses DD/MM/YY format (meaning August 3, 2026).
+
+  **Why it happens:** The US convention (MM/DD/YY) and European convention (DD/MM/YY) are ambiguous for dates where both month and day are <= 12.
+
+  **The fix:** Before parsing any dates, confirm the format convention with the user. Check for unambiguous dates in the column (any date with day > 12 confirms the format). If the column has "15/3/2024", you know it is DD/MM/YYYY because there is no 15th month.
+</Accordion>
+
+<Accordion title="6. Silently dropping blank rows">
+  **The mistake:** Removing rows with blank cells, assuming they are errors, when they actually represent companies with unavailable data.
+
+  **Why it happens:** Blank cells look like incomplete data that should be removed.
+
+  **The fix:** Flag blank cells for the user. A blank revenue cell might mean "private company, revenue not disclosed" -- removing the row loses information. The user should decide: fill with "N/A", fill with an estimate, or exclude from the analysis.
+</Accordion>
+
+<Accordion title="7. Not cleaning in the right order">
+  **The mistake:** Converting numbers from text to numeric before removing whitespace. The trailing space causes VALUE() to fail.
+
+  **Why it happens:** The analyst jumps to the most obvious issue (text-to-number) without handling the prerequisite (whitespace).
+
+  **The fix:** Clean in this order: (1) Whitespace first (affects everything else), (2) Casing, (3) Type conversions (text to number, text to date), (4) Deduplication. Each step depends on the previous steps being complete.
+</Accordion>
+
+<Accordion title="8. Not documenting the cleaning process">
+  **The mistake:** Cleaning 500 cells across 10 columns with no record of what was changed, why, or how.
+
+  **Why it happens:** Documentation feels tedious when you are trying to move fast.
+
+  **The fix:** Add a "Data Cleaning Notes" tab or section documenting: (1) which columns were cleaned, (2) what formula was applied, (3) how many cells were affected, (4) any manual decisions made (e.g., which near-duplicates were merged). This audit trail is essential for reproducibility and for anyone who reviews the analysis later.
+</Accordion>
+
+## Daily Workflow
+
+<Accordion title="Scenario 1: Preparing Data for a Comps Table">
+  You downloaded financial data for 15 companies from three different sources (FactSet, Bloomberg, SEC filings). The data needs to be merged into a single clean dataset before building the comps table.
+
+  **Workflow:**
+  1. Profile each source: what columns are available, what formats are used, what periods are covered
+  2. Standardize company names across sources (create a canonical name mapping)
+  3. Standardize units: Source A uses $M, Source B uses actual dollars, Source C uses $B
+  4. Merge data on company name (using the canonical mapping), preferring FactSet data where available
+  5. Flag any discrepancies between sources (if FactSet says $485M and Bloomberg says $492M, note the difference)
+  6. Convert all text-as-numbers to actual numbers
+  7. Verify: SUM of revenue across all companies should match your expectation based on the source data
+  8. Output a clean, single-source-of-truth dataset ready for the comps table
+</Accordion>
+
+<Accordion title="Scenario 2: Cleaning a Client-Provided Data Room Export">
+  A sell-side client provided an Excel file with 5 years of monthly revenue data. The file was exported from their ERP system and has numerous formatting issues.
+
+  **Workflow:**
+  1. Profile the data: 60 rows (5 years x 12 months) x 8 columns (product lines)
+  2. Issues found: dates as text in mixed formats, revenue with embedded currency symbols, some cells contain "TBD" or "est." annotations, two duplicate months
+  3. Fix dates first: standardize all to YYYY-MM-DD, verify chronological order
+  4. Fix revenue: strip currency symbols and commas, convert to numbers
+  5. Handle annotations: extract "TBD" and "est." into a separate "Notes" column, replace with numeric values or blanks
+  6. Remove duplicate months (confirm with user which is correct)
+  7. Verify: total revenue for each year should match the client's reported annual revenue
+  8. Add a "Cleaning Notes" tab documenting every change
+</Accordion>
+
+<Accordion title="Scenario 3: Deduplicating a CRM Export for Deal Pipeline Analysis">
+  The business development team exported 2,000 rows from the CRM. Many entries are duplicates or near-duplicates from different coverage officers entering the same company.
+
+  **Workflow:**
+  1. Profile: 2,000 rows with company name, industry, revenue, contact info, deal stage
+  2. Exact duplicates: 150 rows are exact duplicates (same company name, same data) -- safe to remove
+  3. Near-duplicates: 200 pairs with slight variations ("Goldman Sachs" vs "The Goldman Sachs Group" vs "Goldman Sachs & Co.")
+  4. Present near-duplicate pairs to the user grouped by similarity score
+  5. For confirmed duplicates: keep the most recently updated entry, merge any unique contact information
+  6. For ambiguous cases: flag for manual review
+  7. Verify: de-duplicated dataset should have ~1,650 unique companies (2,000 - 150 exact - 200 merged near-dupes)
+  8. Document the dedup rules so the process can be repeated next quarter
+</Accordion>
+
+## Practice Exercise
+
+**Scenario:** You receive a spreadsheet with quarterly revenue data for 25 healthcare companies that will be used for a sector comps analysis.
+
+**Sample of the data (first 8 rows):**
+
+| Company | Q1 Rev | Q2 Rev | Q3 Rev | Q4 Rev | FY Rev |
+|---------|--------|--------|--------|--------|--------|
+| Pfizer Inc. | $14,582 | $13,122 | $12,923 | $14,256 | $54,883 |
+| PFIZER | $14,582 | $13,122 | | | |
+| Johnson & Johnson | $21,383 | $22,108 | | | |
+| Johnson and Johnson | | | $21,900 | $22,500 | $87,891 |
+| UnitedHealth Group | 91,231 | 92,900 | 94,200 | | |
+| Unitedhealth Grp | | | | 95,300 | $373,631 |
+| Abbott Labs | "$8,345" | $8,520 | $8,210 | $8,680 | |
+| Merck & Co | 15234 | 15890 | 16100 | 16450 | 63674 |
+
+**Your tasks:**
+1. Identify all data quality issues in this sample (there are at least 8 distinct issues)
+2. Propose a cleaning plan with specific formulas for each issue
+3. Identify the near-duplicate pairs and propose canonical names
+4. For the FY Revenue column, determine whether values should be calculated (sum of quarters) or left as-is (from a separate source)
+5. Calculate what the clean, merged dataset should look like for Pfizer and Johnson & Johnson (combining the duplicate rows)
+6. Explain the correct cleaning order for this dataset
+
+<Tip>
+  Note that UnitedHealth's Q1 revenue is 91,231 (no dollar sign, no comma) while Pfizer's is $14,582. These are likely in different units -- UnitedHealth's looks like it is in millions ($91.2B annual revenue is correct for UnitedHealth), while Pfizer's looks like it is also in millions. But verify: $14,582M x 4 quarters is approximately $58B, which is plausible for Pfizer. Abbott's Q1 has quotes around the dollar sign: "$8,345" -- this will be stored as text. Merck has no dollar signs or commas at all (15234) but is otherwise numeric. The FY column has a mix of computed totals and reported totals -- Pfizer's $54,883 is indeed $14,582 + $13,122 + $12,923 + $14,256, but Johnson & Johnson's $87,891 does not equal Q1+Q2 ($43,491) because Q3+Q4 come from a different row.
+</Tip>
+
 ## How to Add to Your Local Context
 
 <Steps>
@@ -147,8 +464,13 @@ Flag non-conforming cells, show the user which rows have text in a numeric colum
 
 ## Best Practices
 
-- **Profile the data before cleaning.** Understanding the dominant type and common issues in each column prevents applying the wrong fix.
-- **Always preserve the original data.** Use helper columns rather than overwriting. If something goes wrong, you can always go back.
-- **Clean in order.** Fix whitespace first (it affects everything else), then casing, then type conversions, then deduplication.
-- **Verify totals after cleaning.** Compare SUM of the original column to SUM of the cleaned column. If they differ, some values were converted that should not have been (or vice versa).
-- **Document what you did.** Add a "Data Cleaning Notes" tab or section documenting which columns were cleaned, how, and why.
+<Warning>
+  These habits prevent the most common data cleaning errors:
+
+  - **Profile the data before cleaning.** Understanding the dominant type and common issues in each column prevents applying the wrong fix.
+  - **Always preserve the original data.** Use helper columns rather than overwriting. If something goes wrong, you can always go back.
+  - **Clean in order.** Fix whitespace first (it affects everything else), then casing, then type conversions, then deduplication.
+  - **Verify totals after cleaning.** Compare SUM of the original column to SUM of the cleaned column. If they differ, some values were converted that should not have been (or vice versa).
+  - **Document what you did.** Add a "Data Cleaning Notes" tab or section documenting which columns were cleaned, how, and why.
+  - **Never auto-merge near-duplicates.** Always show the pairs to the user and get explicit confirmation.
+</Warning>

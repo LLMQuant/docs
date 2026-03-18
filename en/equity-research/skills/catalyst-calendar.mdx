@@ -29,30 +29,373 @@ Event-driven hedge funds like Paulson & Co, Greenlight Capital, and Elliott Mana
 | **Pre-Announce** | When a company discloses results (positive or negative) ahead of the scheduled date |
 | **Conference Attendance** | Which companies present at industry conferences can signal strategic intentions |
 | **FOMC Meeting** | Federal Reserve interest rate decisions that affect all equities, especially financials and growth stocks |
+| **Ex-Dividend Date** | Date after which buying the stock no longer entitles the buyer to the next dividend |
 
-## How It Works
+## Worked Example: Q1 2025 Catalyst Calendar for Semiconductor Coverage
 
-<Steps>
-  <Step title="Step 1: Define Coverage Universe">
-    Specify the list of companies to track, sector/industry focus, whether to include macro events, and the time horizon (next 2 weeks, month, or quarter).
-  </Step>
-  <Step title="Step 2: Gather Catalysts Across Four Categories">
-    **Earnings & Financial**: quarterly dates, investor days, capital markets days, debt maturities. **Corporate**: product launches, FDA approvals, contract renewals, M&A milestones, management transitions, lockup expirations. **Industry**: conferences, trade shows, regulatory rulings, industry data releases. **Macro**: FOMC meetings, jobs/CPI/GDP releases, central bank decisions globally.
-  </Step>
-  <Step title="Step 3: Build the Calendar View">
-    Organize events in a structured table with date, event description, company/sector, event type, impact rating (High/Medium/Low), current positioning, and notes.
-  </Step>
-  <Step title="Step 4: Generate Weekly Preview">
-    Each week, produce a forward-looking summary: this week's key events with consensus expectations and your view, next week's preview, and position implications including any pre-positioning recommendations or risk management ahead of binary events.
-  </Step>
-  <Step title="Step 5: Deliver Output">
-    Excel workbook with calendar view and sortable columns, weekly preview note (markdown), and optional Google Calendar integration.
-  </Step>
-</Steps>
+To illustrate how a catalyst calendar works in practice, walk through a complete example for a semiconductor analyst covering 12 stocks.
 
-<Warning>
-  Earnings dates shift frequently. Always verify against company IR pages and Bloomberg/FactSet closer to the date. A calendar with wrong dates is worse than no calendar.
-</Warning>
+### The Coverage Universe
+
+| Ticker | Company | Market Cap | Current Rating |
+|--------|---------|-----------|----------------|
+| NVDA | NVIDIA | $3.2T | Buy, PT $160 |
+| AMD | AMD | $260B | Buy, PT $185 |
+| AVGO | Broadcom | $850B | Buy, PT $220 |
+| QCOM | Qualcomm | $180B | Hold, PT $170 |
+| INTC | Intel | $105B | Sell, PT $18 |
+| TXN | Texas Instruments | $175B | Hold, PT $185 |
+| MRVL | Marvell Technology | $85B | Buy, PT $115 |
+| ON | ON Semiconductor | $28B | Buy, PT $75 |
+| NXPI | NXP Semiconductors | $55B | Hold, PT $240 |
+| MU | Micron Technology | $115B | Buy, PT $120 |
+| LRCX | Lam Research | $95B | Hold, PT $80 |
+| KLAC | KLA Corporation | $90B | Hold, PT $680 |
+
+### The Calendar (January-March 2025)
+
+| Date | Event | Company/Sector | Type | Impact | Positioning | Notes |
+|------|-------|---------------|------|--------|-------------|-------|
+| Jan 7 | CES 2025 Opens | ALL (NVDA keynote Jan 6) | Conference | HIGH | Long NVDA | NVIDIA GTC-level announcements expected. New GPU architecture reveal? |
+| Jan 10 | CPI Report | SECTOR-WIDE | Macro | MEDIUM | Neutral | Consensus +2.8% YoY. Below 2.5% bullish for growth/semis |
+| Jan 14 | TSMC Monthly Revenue | SECTOR READ-THROUGH | Industry Data | HIGH | Long NVDA, AMD | Dec revenue = AI demand proxy. >$8B = strong signal |
+| Jan 22 | INTC Q4 Earnings | Intel | Earnings | HIGH | Short INTC | Consensus: Rev $13.8B, EPS $0.12. Watch foundry losses |
+| Jan 23 | TXN Q4 Earnings | Texas Instruments | Earnings | MEDIUM | Neutral | Bellwether for analog/auto. Consensus: Rev $4.05B |
+| Jan 28 | FOMC Decision | SECTOR-WIDE | Macro | HIGH | Risk event | Expected hold. Watch dot plot for 2025 cut signals |
+| Jan 29 | QCOM Q1 FY25 Earnings | Qualcomm | Earnings | MEDIUM | Neutral | Handset demand + Snapdragon X read-through |
+| Feb 5 | ON Q4 Earnings | ON Semiconductor | Earnings | MEDIUM | Long ON | Auto/industrial inventory correction ending? |
+| Feb 10 | TSMC Feb Revenue | SECTOR READ-THROUGH | Industry Data | HIGH | Long NVDA, AMD | Jan revenue data point |
+| Feb 19 | NVDA Q4 FY25 Earnings | NVIDIA | Earnings | **CRITICAL** | Long NVDA | The most important earnings of the quarter. Consensus: Rev $38.0B, Data Center $32.5B |
+| Feb 25 | MU Analyst Day | Micron | Investor Day | HIGH | Long MU | HBM roadmap and pricing update expected |
+| Feb 26 | AMD Investor Day | AMD | Investor Day | HIGH | Long AMD | AI GPU roadmap. MI400 architecture? |
+| Mar 4 | Mobile World Congress | QCOM, NXPI | Conference | MEDIUM | Neutral | 5G Advanced and auto connectivity |
+| Mar 10 | TSMC March Revenue | SECTOR READ-THROUGH | Industry Data | HIGH | Long NVDA, AMD | Feb revenue data point |
+| Mar 12 | CPI Report | SECTOR-WIDE | Macro | MEDIUM | Risk event | Inflation trajectory important for Fed path |
+| Mar 18 | AVGO Q1 FY25 Earnings | Broadcom | Earnings | HIGH | Long AVGO | AI networking (Jericho3-AI) + VMware integration |
+| Mar 19 | FOMC Decision | SECTOR-WIDE | Macro | HIGH | Risk event | Will Fed signal first cut timing? |
+| Mar 24 | LRCX Investor Day | Lam Research | Investor Day | MEDIUM | Neutral | WFE outlook and advanced packaging opportunity |
+
+### Weekly Preview Note (Week of February 17-21, 2025)
+
+```
+SEMICONDUCTOR CATALYST PREVIEW -- Week of February 17-21, 2025
+
+HEADLINE EVENT: NVIDIA Q4 FY25 Earnings (Wednesday Feb 19, After Close)
+
+This is the most important earnings report of Q1 earnings season.
+Three things to watch:
+
+1. DATA CENTER REVENUE vs. $32.5B consensus
+   - Bullish: >$34B (implies Q1 FY26 acceleration)
+   - Bearish: <$31B (demand plateau concerns)
+   - Our estimate: $33.8B (above consensus on Blackwell ramp)
+
+2. BLACKWELL RAMP COMMENTARY
+   - How many Blackwell GPUs shipped in Q4?
+   - Supply chain constraints: are they easing or tightening?
+   - Customer order book visibility (any new hyperscaler commitments?)
+
+3. GROSS MARGIN TRAJECTORY
+   - Consensus: 73.5%. Blackwell may initially dilute margins
+   - Any signal below 72% would concern investors
+   - Watch for mix commentary (Blackwell vs. Hopper)
+
+SCENARIO TABLE:
+| Scenario | DC Revenue | EPS | Stock Reaction |
+|----------|-----------|-----|----------------|
+| Bull     | >$34.0B   | >$0.87 | +8-12% ($160+) |
+| Base     | $32-34B   | $0.82-0.87 | -2% to +5% |
+| Bear     | <$31.0B   | <$0.80 | -10-15% |
+
+POSITIONING:
+- Maintain Long NVDA (4.5% position weight)
+- Reduce AMD by 0.5% ahead of NVDA earnings (correlation risk)
+- No hedge; accept the binary event risk given bull-skewed setup
+
+OTHER EVENTS THIS WEEK:
+- Monday Feb 17: Markets closed (Presidents' Day)
+- Tuesday Feb 18: No earnings. Use the day to finalize
+  NVDA earnings preview and distribute to clients.
+- Thursday Feb 20: NVDA earnings call at 5 PM ET. Key quotes
+  to isolate: Blackwell shipments, customer pipeline, margins.
+- Friday Feb 21: Post-NVDA positioning review. Read-through
+  assessment for AMD, AVGO, MRVL.
+
+READ-THROUGH MAP:
+If NVDA beats on AI demand → Positive for: AMD, MRVL, AVGO, MU
+If NVDA misses on margins → Negative for: MRVL, AVGO (supplier concern)
+If NVDA guides down → Negative for: entire sector (-5-8% selloff likely)
+```
+
+### Detailed Numerical Walkthrough: Sizing the NVDA Earnings Risk
+
+**Current position:** Long NVDA at 4.5% of portfolio. Stock at $142.
+
+**Options-implied move:** 7.5% ($10.65 per share)
+
+**Historical earnings reactions (last 8 quarters):**
+
+| Quarter | Revenue Surprise | Stock Move |
+|---------|-----------------|------------|
+| Q3 FY25 | +$1.5B (+4.3%) | +0.5% |
+| Q2 FY25 | +$1.3B (+4.5%) | -6.4% |
+| Q1 FY25 | +$2.0B (+8.1%) | +9.3% |
+| Q4 FY24 | +$2.0B (+8.4%) | +16.4% |
+| Q3 FY24 | +$1.6B (+9.3%) | -2.5% |
+| Q2 FY24 | +$2.6B (+19.5%) | +6.6% |
+| Q1 FY24 | +$0.5B (+10.3%) | +24.4% |
+| Q4 FY23 | -$0.2B (-2.5%) | +2.4% |
+
+**Analysis:**
+```
+Average absolute move: 8.6%
+Implied move: 7.5%
+Observation: Options are slightly underpriced vs. history.
+However, the magnitude of beats has been decreasing (from +19%
+to +4%), suggesting the market is getting better at forecasting
+NVDA. Expect the move to compress toward 5-7%.
+
+Position risk at 4.5% weight:
+  Bull case (+10%):  Portfolio impact: +0.45%
+  Bear case (-12%):  Portfolio impact: -0.54%
+  Base case (+3%):   Portfolio impact: +0.14%
+
+Decision: Maintain full position. Asymmetry favors the long side
+given Blackwell ramp data points.
+```
+
+## Full Skill Workflow (From SKILL.md)
+
+### Phase 1: Define Coverage Universe
+
+Specify:
+- Complete list of companies to track (tickers and names)
+- Sector and industry focus
+- Whether to include macro events (FOMC, CPI, jobs, central bank decisions)
+- Time horizon: next 2 weeks (tactical), next month (medium-term), next quarter (strategic)
+- Whether to include events for non-coverage names with read-through implications (e.g., TSMC for a semiconductor analyst)
+
+### Phase 2: Gather Catalysts Across Four Categories
+
+**Earnings & Financial Events:**
+- Quarterly earnings dates and times (pre-market vs. after-hours)
+- Annual shareholder meetings
+- Investor days and analyst days
+- Capital markets days
+- Debt maturity and refinancing dates
+- Dividend ex-dates and payment dates
+
+**Corporate Events:**
+- Product launches or major announcements
+- FDA approvals or regulatory decisions
+- Contract renewals or expirations
+- M&A milestones (announcement, shareholder vote, regulatory approval, close date)
+- Management transitions (CEO, CFO departures/arrivals)
+- Insider trading windows (lockup expirations for recent IPOs)
+- Board changes and activist involvement
+
+**Industry Events:**
+- Major conferences and who is presenting (CES, MWC, GTC, JPM Healthcare, etc.)
+- Trade shows and expos
+- Regulatory comment periods or rulings
+- Industry data releases (monthly auto sales, semiconductor billings, retail same-store sales)
+- Competitor earnings with read-through implications
+
+**Macro Events:**
+- FOMC meetings (8 per year, dates known in advance)
+- Key economic data: CPI, PPI, Non-Farm Payrolls, GDP, PCE
+- Central bank decisions globally (ECB, BOJ, BOE, PBOC)
+- Geopolitical events with market impact (elections, trade negotiations, sanctions)
+
+### Phase 3: Build the Calendar View
+
+Organize events in a structured table:
+
+| Date | Event | Company/Sector | Type | Impact (H/M/L) | Positioning | Notes |
+|------|-------|---------------|------|-----------------|-------------|-------|
+| | | | Earnings/Corp/Industry/Macro | | Long/Short/Neutral | |
+
+**Color-coding convention:**
+- **Red** = High impact (could move stock 5%+): earnings, FDA decisions, M&A votes
+- **Yellow** = Moderate impact (1-3% potential): conferences, analyst days, industry data
+- **Green** = Routine/informational: ex-dividend dates, annual meetings
+
+### Phase 4: Generate Weekly Preview
+
+Each week (typically Friday afternoon or Monday morning), produce a forward-looking summary:
+
+**This Week's Key Events:**
+1. [Day]: [Company] Q[X] earnings -- consensus [$X EPS], our estimate [$X], key focus: [metric]
+2. [Day]: [Event] -- why it matters for [stocks]
+3. [Day]: [Macro release] -- expectations and positioning
+
+**Next Week Preview:**
+- Early heads-up on important events to prepare for
+
+**Position Implications:**
+- Events that could move specific positions
+- Any pre-positioning recommended ahead of binary events
+- Risk management: hedging recommendations ahead of high-impact events
+
+### Phase 5: Deliver Output
+
+- **Excel workbook** with calendar view, sortable by date/company/type/impact
+- **Weekly preview note** in markdown or Word format
+- **Optional:** Google Calendar or Outlook Calendar integration (ICS file)
+- **Optional:** Automated alerts for high-impact events approaching
+
+## Catalyst Outcome Tracking
+
+After each catalyst event occurs, record the outcome to build pattern recognition:
+
+| Date | Event | Expected Impact | Actual Outcome | Stock Move | Lesson |
+|------|-------|-----------------|----------------|------------|--------|
+| Jan 22 | INTC Q4 Earnings | Revenue miss, foundry update | Revenue in-line, foundry losses wider | -8.5% | Foundry losses are the key driver, not revenue |
+| Feb 19 | NVDA Q4 Earnings | Revenue beat, Blackwell ramp | Beat by $1.2B, Blackwell supply tight | +5.2% | Beat magnitude decreasing; supply narrative matters now |
+| Feb 25 | MU Analyst Day | HBM roadmap bullish | HBM4 ahead of schedule, pricing power | +7.0% | Analyst days can be powerful catalysts when mgmt delivers |
+
+**Quarterly pattern review questions:**
+1. Which event types produced the largest stock moves?
+2. Were your impact ratings (H/M/L) calibrated correctly?
+3. Did you miss any catalysts that turned out to be material?
+4. Did you over-rate any events that turned out to be non-events?
+5. What would you track differently next quarter?
+
+## Common Mistakes (and How to Avoid Them)
+
+<Accordion title="Mistake 1: Including Too Many Low-Impact Events">
+  **What goes wrong:** The calendar has 150 entries for the quarter, including every minor conference, routine regulatory filing, and insignificant data release. PMs cannot distinguish what matters from what does not.
+
+  **How to avoid it:** Limit the calendar to events that could realistically move a stock by 2%+ or that require pre-positioning. A rule of thumb: if the event outcome is already known or will not change anyone's investment thesis, it should not be on the calendar.
+</Accordion>
+
+<Accordion title="Mistake 2: Not Verifying Earnings Dates">
+  **What goes wrong:** You pull earnings dates from a database in December, but by February, three companies have shifted their reporting dates. Your calendar shows wrong dates, and the PM is unprepared when earnings are released a week earlier than expected.
+
+  **How to avoid it:** Verify earnings dates against company IR pages 2 weeks before the expected date. Major data providers (Bloomberg, FactSet) update regularly, but company IR pages are the definitive source. Flag any dates marked as "tentative" or "estimated."
+</Accordion>
+
+<Accordion title="Mistake 3: Ignoring Read-Through Events">
+  **What goes wrong:** You track your 12 coverage companies meticulously but ignore TSMC's monthly revenue, which is the best real-time demand signal for the entire semiconductor sector. A key data point is missed because it is not a "coverage company."
+
+  **How to avoid it:** Identify 5-10 non-coverage events with significant read-through to your stocks. For semis: TSMC monthly revenue, SEMI equipment billings, AMD/NVDA if not in coverage. For retail: consumer confidence, credit card spending data. Add these to the calendar with a "read-through" tag.
+</Accordion>
+
+<Accordion title="Mistake 4: Not Quantifying Impact">
+  **What goes wrong:** Every event on the calendar is marked "High" impact. When everything is high priority, nothing is. The PM cannot determine what actually requires preparation.
+
+  **How to avoid it:** Be rigorous about impact ratings. HIGH should be reserved for events that could move a stock 5%+ (quarterly earnings for major positions, binary FDA decisions, activist announcements). MEDIUM for 2-5% potential. LOW for informational events. If more than 20% of your calendar is HIGH, you are overrating.
+</Accordion>
+
+<Accordion title="Mistake 5: Calendar Without Positioning Implications">
+  **What goes wrong:** The calendar lists events but does not say what to do about them. It is purely informational -- a PM reads "NVDA earnings Feb 19" but gets no guidance on whether to add, hold, hedge, or trim ahead of the event.
+
+  **How to avoid it:** Every HIGH-impact event should have a positioning recommendation: "Maintain Long NVDA, accept binary risk" or "Consider buying puts on AMD to hedge sector risk around NVDA earnings" or "Trim INTC by 50% ahead of Q4 -- expect another miss."
+</Accordion>
+
+<Accordion title="Mistake 6: Not Tracking Outcome History">
+  **What goes wrong:** You build a new calendar each quarter from scratch without looking at how previous catalysts actually played out. You do not learn which events actually moved stocks and which were irrelevant.
+
+  **How to avoid it:** Maintain a historical outcomes sheet. After each event, record: expected impact, actual stock move, and what you learned. Over 4-8 quarters, this becomes a powerful calibration tool.
+</Accordion>
+
+<Accordion title="Mistake 7: Missing Lockup Expirations for Recent IPOs">
+  **What goes wrong:** A recently IPO'd coverage company has a lockup expiration approaching. Insiders dump 15M shares, the stock drops 8%, and the PM is blindsided because the lockup date was not on the calendar.
+
+  **How to avoid it:** For any company that went public in the last 12-18 months, identify the lockup expiration date from the prospectus (typically 90-180 days post-IPO). Mark it as HIGH impact. Note the number of shares that become eligible for sale.
+</Accordion>
+
+<Accordion title="Mistake 8: Ignoring Fund Vintage for PE-Sponsored Names">
+  **What goes wrong:** A coverage company is 30% owned by a PE sponsor whose fund is in year 8 (nearing end of typical investment period). The PE firm sells its entire stake via a secondary offering, and the stock drops 6% on dilution. The sell was predictable given the fund timeline.
+
+  **How to avoid it:** For companies with significant PE ownership (>10%), note the fund vintage and typical hold period. A fund in year 6-8 is in "harvest mode" and likely to sell. Add potential secondary offering dates to the calendar.
+</Accordion>
+
+<Accordion title="Mistake 9: Not Updating the Calendar Weekly">
+  **What goes wrong:** The calendar was accurate when created in December but has not been updated since. It is now February, several events have been rescheduled, new events have been announced, and the calendar is unreliable.
+
+  **How to avoid it:** Set a recurring Friday afternoon session (30 minutes) to refresh the calendar: update any changed dates, add newly announced events, remove completed events, and adjust impact ratings based on new information.
+</Accordion>
+
+<Accordion title="Mistake 10: Treating Conference Attendance as Low Priority">
+  **What goes wrong:** You list industry conferences as routine events without noting which companies are presenting and what topics they plan to cover. A company makes a major strategy announcement at a conference that your calendar classified as "Low" impact.
+
+  **How to avoid it:** For major industry conferences, research the agenda and presenter list. Note which of your coverage companies are presenting and whether any executive who does not normally present at conferences is scheduled to speak (often signals a major announcement). Also note which companies are conspicuously absent -- declining to present can signal they are in a quiet period ahead of a deal.
+</Accordion>
+
+## Daily Workflow Scenarios
+
+### Scenario 1: Building the Initial Calendar for a New Quarter
+
+**Context:** It is December 28, 2024. You need to build the Q1 2025 catalyst calendar for your 12-stock semiconductor coverage universe.
+
+**Action plan:**
+1. **Step 1 (1 hour):** Pull all confirmed Q4 earnings dates from Bloomberg/FactSet for your 12 coverage companies. Cross-reference with company IR pages. Note which dates are confirmed vs. estimated.
+2. **Step 2 (1 hour):** Add non-earnings events: CES (Jan 7-10), MWC (Feb 24-27), GTC (March, date TBD). Check which coverage companies are presenting at each.
+3. **Step 3 (30 minutes):** Add macro events: 8 FOMC meetings in 2025, monthly CPI/PPI/Jobs dates. Add any trade policy events.
+4. **Step 4 (30 minutes):** Add industry data: TSMC monthly revenue (10th of each month), SEMI equipment billings (monthly), SIA monthly billings.
+5. **Step 5 (30 minutes):** Add corporate events: lockup expirations, analyst days, debt maturities. Check 8-K filings for recent announcements.
+6. **Step 6 (30 minutes):** Assign impact ratings and positioning implications. Flag the top 5 events for the quarter.
+7. **Step 7 (30 minutes):** Format the calendar in Excel with sortable columns. Create the first weekly preview note.
+
+### Scenario 2: Weekly Calendar Update During Earnings Season
+
+**Context:** It is Friday afternoon during Q4 earnings season. Three companies reported this week; next week has four more.
+
+**Action plan:**
+1. **Update completed events (15 minutes):** Mark this week's earnings as complete. Record outcomes (beat/miss, stock move, lessons learned).
+2. **Verify next week's dates (15 minutes):** Confirm all four earnings dates. Check for any schedule changes. Note pre-market vs. after-hours timing.
+3. **Write the weekly preview (30 minutes):** For each of next week's earnings, include consensus estimates, your estimate, key metric to watch, and positioning recommendation.
+4. **Check for new events (15 minutes):** Any new analyst days, conference presentations, or corporate events announced this week? Add them.
+5. **Distribute (10 minutes):** Send the updated calendar and weekly preview to the team.
+
+### Scenario 3: Reacting to an Unscheduled Catalyst
+
+**Context:** An activist investor files a 13-D disclosing a 9.5% stake in one of your coverage companies. This was not on the calendar.
+
+**Action plan:**
+1. **Immediately (30 minutes):** Add the event to the calendar. Classify as HIGH impact. Note the activist's track record and likely demands.
+2. **Within 2 hours:** Research the activist's history. What do they typically push for (board seats, strategic review, dividend increase, breakup)?
+3. **Same day:** Update the positioning recommendation for this stock. Write a flash note for PMs.
+4. **Calendar update:** Add expected follow-on events: proxy fight timeline (if applicable), board response deadline, next 13-D amendment due dates, shareholder meeting date.
+
+### Scenario 4: Pre-Positioning Ahead of a Binary Event
+
+**Context:** An FDA approval decision for a coverage company is scheduled for March 15. The stock could move 25%+ in either direction.
+
+**Action plan:**
+1. **4 weeks before (1 hour):** Add the event to the calendar with CRITICAL impact rating. Research approval probability (analyst consensus, AdCom vote if applicable, precedent).
+2. **2 weeks before:** Publish a preview note with scenario analysis: approval (+25-30% expected) vs. rejection (-30-40% expected) vs. CRL (complete response letter, -15-20%).
+3. **1 week before:** Review position sizing. A 4% position with a potential 30% downside means a 1.2% portfolio hit in the bear case. Is this acceptable? If not, trim or hedge.
+4. **Day of:** Monitor FDA website and news feeds. Prepare templates for both outcomes so you can publish a flash note within 30 minutes of the decision.
+5. **Next day:** Update the calendar to reflect the outcome and add any follow-on events (PDUFA date for resubmission if CRL, commercial launch timeline if approved).
+
+## Practice Exercise
+
+**Exercise: Build a Q2 2025 Catalyst Calendar for Retail Coverage**
+
+You cover 10 retail stocks: Walmart (WMT), Target (TGT), Costco (COST), Home Depot (HD), Lowe's (LOW), TJX (TJX), Ross Stores (ROST), Dollar General (DG), Dollar Tree (DLTR), and Nike (NKE).
+
+**Task 1:** Identify and list all confirmed Q1 earnings dates (April-May 2025) for your 10 stocks. Note pre-market vs. after-hours. (Use web search or estimate based on historical patterns.)
+
+**Task 2:** Add key industry events for Q2 2025:
+- Monthly retail sales reports (Census Bureau)
+- Consumer confidence data (Conference Board)
+- Major retail conferences (Shoptalk, NRF)
+- Back-to-school season kickoff dates
+
+**Task 3:** Add macro events that specifically impact retail:
+- FOMC meetings in Q2
+- CPI/PCE reports (consumer spending component)
+- Jobs reports (wage growth implications)
+- Consumer credit data
+
+**Task 4:** For the 5 highest-impact events on your calendar, provide:
+- Expected outcome (consensus where available)
+- Your positioning recommendation
+- Specific metric or data point that would change your view
+
+**Task 5:** Write the weekly preview note for the week containing the most catalysts.
 
 ## How to Add to Your Local Context
 
@@ -94,3 +437,15 @@ Some catalysts are recurring (monthly industry data like auto sales, retail same
 - **Archive past catalysts with outcomes**: Did the stock actually move as expected? Over time, this builds pattern recognition about which events matter and which do not
 - **Check fund vintage for PE sponsors**: A financial sponsor nearing end of investment period may be more motivated to act, making their portfolio companies more likely to pursue M&A or IPO events
 - **Update weekly at minimum**: A stale calendar is worse than no calendar. Set a recurring time each Friday to refresh for the upcoming week
+- **Maintain a "surprise calendar"**: Track events that were NOT on your calendar but moved stocks significantly. These are gaps in your coverage to address
+
+## Dependencies
+
+**Required:**
+- Web search or data provider for earnings dates and event schedules
+- Excel or spreadsheet tool for calendar workbook
+
+**Optional:**
+- Bloomberg/FactSet for verified earnings dates
+- Calendar integration (Google Calendar, Outlook) for automated reminders
+- News alerts for unscheduled events

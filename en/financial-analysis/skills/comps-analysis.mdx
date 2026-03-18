@@ -11,9 +11,95 @@ Comparable company analysis -- universally called "comps" in finance -- is a val
 
 This is the financial equivalent of pricing a house by looking at what similar houses in the neighborhood sold for. You would not price a 3-bedroom house in San Francisco by looking at 1-bedroom apartments in Detroit -- you would find comparable properties with similar features, location, and condition. The same logic applies to companies.
 
+**Worked example:** Suppose you want to value CloudCo, an enterprise SaaS company with $200M of revenue and $50M of EBITDA. You identify five comparable public SaaS companies:
+
+| Company | EV | EBITDA | EV/EBITDA |
+|---------|-----|--------|-----------|
+| PeerA | $3,000M | $200M | 15.0x |
+| PeerB | $1,800M | $150M | 12.0x |
+| PeerC | $2,500M | $160M | 15.6x |
+| PeerD | $900M | $75M | 12.0x |
+| PeerE | $4,200M | $250M | 16.8x |
+| **Median** | | | **15.0x** |
+
+Applying the peer median of 15.0x to CloudCo's $50M EBITDA implies an enterprise value of **$750M**. If CloudCo has $30M of net cash, the implied equity value is $780M.
+
 Comps are arguably the most widely used valuation method in finance because they are intuitive, market-based, and fast to produce. Every investment banking analyst learns to build comps in their first weeks on the job. But the simplicity is deceptive -- the quality of a comps analysis depends entirely on two things: selecting truly comparable peers and choosing the right metrics.
 
 Why compare companies at all? Because no company exists in a vacuum. Investors allocate capital across alternatives. If Company A trades at 20x EBITDA and Company B (with similar fundamentals) trades at 12x, there is either a reason for the premium (faster growth, stronger moat, better management) or Company A is overvalued and Company B is undervalued. Comps help you identify these discrepancies.
+
+## Detailed Worked Example
+
+Let us build a complete comps analysis for a fictional mid-cap SaaS company, **DataFlow Inc.** (ticker: DFLW), with LTM revenue of $320M, LTM EBITDA of $64M, and a market cap of $1,500M.
+
+<Steps>
+  <Step title="Select Peers">
+    We identify 5 comparable SaaS companies based on similar business model (B2B SaaS), scale ($200M-$800M revenue), and geography (US-based):
+
+    | Company | Ticker | Revenue | Description |
+    |---------|--------|---------|-------------|
+    | CloudSync | CSYN | $280M | Enterprise data integration |
+    | PlatformX | PLTX | $450M | B2B workflow automation |
+    | MetricHub | MHUB | $310M | Analytics platform |
+    | FlowStack | FSTK | $190M | API management |
+    | DataBridge | DBRG | $520M | Enterprise middleware |
+  </Step>
+  <Step title="Gather Operating Data">
+    | Company | Revenue | Rev Growth | Gross Margin | EBITDA | EBITDA Margin |
+    |---------|---------|------------|--------------|--------|---------------|
+    | CSYN | $280M | 22% | 74% | $56M | 20.0% |
+    | PLTX | $450M | 18% | 71% | $108M | 24.0% |
+    | MHUB | $310M | 25% | 78% | $68M | 21.9% |
+    | FSTK | $190M | 30% | 80% | $34M | 17.9% |
+    | DBRG | $520M | 14% | 68% | $135M | 26.0% |
+    | | | | | | |
+    | Max | | 30% | 80% | | 26.0% |
+    | 75th %ile | | 25% | 78% | | 24.0% |
+    | **Median** | | **22%** | **74%** | | **21.9%** |
+    | 25th %ile | | 18% | 71% | | 20.0% |
+    | Min | | 14% | 68% | | 17.9% |
+    | | | | | | |
+    | **DFLW** | **$320M** | **20%** | **72%** | **$64M** | **20.0%** |
+
+    DataFlow's growth (20%) is near the peer median (22%), and its EBITDA margin (20.0%) is at the 25th percentile. This suggests DataFlow should trade at or slightly below the peer median multiple.
+  </Step>
+  <Step title="Gather Valuation Data">
+    | Company | Mkt Cap | EV | EV/Revenue | EV/EBITDA | P/E |
+    |---------|---------|-----|------------|-----------|------|
+    | CSYN | $2,100M | $2,000M | 7.1x | 35.7x | 42.0x |
+    | PLTX | $3,800M | $3,600M | 8.0x | 33.3x | 38.5x |
+    | MHUB | $2,500M | $2,400M | 7.7x | 35.3x | 45.2x |
+    | FSTK | $1,900M | $1,850M | 9.7x | 54.4x | N/M |
+    | DBRG | $3,200M | $3,400M | 6.5x | 25.2x | 28.1x |
+    | | | | | | |
+    | Max | | | 9.7x | 54.4x | 45.2x |
+    | 75th %ile | | | 8.0x | 35.7x | 43.6x |
+    | **Median** | | | **7.7x** | **35.3x** | **40.3x** |
+    | 25th %ile | | | 7.1x | 33.3x | 33.3x |
+    | Min | | | 6.5x | 25.2x | 28.1x |
+  </Step>
+  <Step title="Apply Multiples to DataFlow">
+    Using the peer median multiples:
+
+    ```
+    EV/Revenue: $320M x 7.7x = $2,464M implied EV
+    EV/EBITDA:  $64M x 35.3x = $2,259M implied EV
+
+    Average implied EV = ($2,464M + $2,259M) / 2 = $2,362M
+
+    DataFlow net debt = $50M
+    Implied equity value = $2,362M - $50M = $2,312M
+
+    Diluted shares = 40M
+    Implied price per share = $2,312M / 40M = $57.80
+
+    Current stock price = $37.50 ($1,500M market cap)
+    Implied upside = ($57.80 - $37.50) / $37.50 = 54.1%
+    ```
+
+    **Interpretation:** The comps suggest DataFlow is significantly undervalued relative to peers. However, DataFlow's below-median margins may justify some discount. At the 25th percentile EV/EBITDA (33.3x), the implied EV would be $2,131M and the implied price $52.03 -- still meaningful upside.
+  </Step>
+</Steps>
 
 ## Why It Matters
 
@@ -51,6 +137,8 @@ Always establish context first:
 - **"Who is the audience?"** -- IC presentation, quick reference, detailed memo?
 - **"What is the context?"** -- M&A advisory, investment decision, sector overview?
 
+Adapt the analysis depth and metrics based on answers. A 20-slide IC deck and a quick Slack response are both "comps" but take completely different shapes.
+
 ### Step 2: Select Peers
 
 Select 4-6 comparable companies based on:
@@ -75,6 +163,8 @@ Using available MCP sources (S&P Global, FactSet, Daloopa preferred), pull:
   1. MCP data sources (S&P Global, FactSet, Daloopa) -- use exclusively if available
   2. Bloomberg Terminal, SEC EDGAR filings -- only if MCPs are unavailable
   3. **Never use web search** as a primary data source for institutional-grade analysis
+
+  MCP sources provide verified, institutional-grade data with proper citations. Web search results can be outdated, inaccurate, or unreliable.
 </Warning>
 
 ### Step 4: Build the Analysis
@@ -97,6 +187,8 @@ Using available MCP sources (S&P Global, FactSet, Daloopa preferred), pull:
 | Retail | Revenue Growth, Gross Margin, Inventory Turnover, Same-Store Sales |
 | Healthcare | R&D/Revenue, Pipeline Value |
 
+**The "5-10 Rule":** 5 operating metrics + 5 valuation metrics = 10 total columns. Enough to tell the story without noise. If you have more than 15 metrics, edit ruthlessly.
+
 ### Step 5: Formatting and Delivery
 
 **Formula rules:**
@@ -108,6 +200,194 @@ Using available MCP sources (S&P Global, FactSet, Daloopa preferred), pull:
 **Statistics that need statistical summary:** Revenue Growth %, Gross Margin %, EBITDA Margin %, EV/Revenue, EV/EBITDA, P/E
 
 **Statistics that do NOT need summary:** Revenue $, EBITDA $, Market Cap $, EV $ (not comparable across different-sized companies)
+
+**Verify step-by-step with the user:**
+- After setting up the structure, show the header layout before filling data
+- After entering raw inputs, show the input block and confirm sources/periods
+- After building operating metrics formulas, show calculated margins and sanity-check
+- After building valuation multiples, show multiples and confirm reasonableness
+- Do NOT build the entire sheet end-to-end and then present it
+
+### Formatting Standards
+
+<Tabs>
+  <Tab title="Color Palette">
+    | Element | Fill | Font |
+    |---------|------|------|
+    | Section headers | Dark blue `#1F4E79` | White bold |
+    | Column headers | Light blue `#D9E1F2` | Black bold |
+    | Data rows | White | Black (formulas), Blue (inputs) |
+    | Statistics rows | Light grey `#F2F2F2` | Black |
+
+    That is the whole palette: dark blue + light blue + light grey + white. Nothing else.
+  </Tab>
+  <Tab title="Number Formatting">
+    - Percentages: 1 decimal (12.3%)
+    - Multiples: 1 decimal (13.5x)
+    - Dollar amounts: No decimals, thousands separator (69,632)
+    - No borders (clean, minimal appearance)
+    - All metrics center-aligned
+    - One blank row between company data and statistics rows
+  </Tab>
+</Tabs>
+
+### Sanity Checks
+
+Before delivering, verify:
+- **Margin test:** Gross margin > EBITDA margin > Net margin (always true by definition)
+- **Multiple reasonableness:** EV/Revenue 0.5-20x, EV/EBITDA 8-25x, P/E 10-50x
+- **Growth-multiple correlation:** Higher growth usually means higher multiples
+- **Negative EBITDA:** If a company has negative EBITDA, its EV/EBITDA is meaningless -- use EV/Revenue instead
+
+### Cross-Reference Rule
+
+**Valuation multiples MUST reference the operating metrics section.** Never input the same raw data twice. If revenue is in C7, then EV/Revenue formula should reference C7.
+
+## Common Mistakes
+
+<Accordion title="1. Mixing market cap and enterprise value">
+  **The mistake:** Using Market Cap / EBITDA instead of EV / EBITDA, or mixing EV-based and equity-based metrics in the same comparison.
+
+  **Why it happens:** Market cap and EV are both "how much the company is worth" and get confused.
+
+  **The fix:** EV = Market Cap + Net Debt. EV-based multiples (EV/EBITDA, EV/Revenue) pair with pre-interest metrics. Equity-based multiples (P/E) pair with post-interest metrics. Never cross them.
+</Accordion>
+
+<Accordion title="2. Inconsistent time periods">
+  **The mistake:** Comparing Company A's LTM revenue to Company B's FY2024 revenue to Company C's Q4 annualized revenue.
+
+  **Why it happens:** Different data sources report different periods, and it is tempting to use whatever is available.
+
+  **The fix:** All companies must use the same period. LTM (last twelve months) is preferred because it is always current. If using fiscal year data, ensure all companies have the same fiscal year end.
+</Accordion>
+
+<Accordion title="3. Including non-comparable companies">
+  **The mistake:** Including a hardware manufacturer in a SaaS comp set because both are "technology companies."
+
+  **Why it happens:** Overly broad industry definitions. GICS "Information Technology" includes companies with fundamentally different business models.
+
+  **The fix:** Focus on business model similarity, not sector labels. A SaaS company's comps are other SaaS companies with similar revenue scale, growth profiles, and end markets. A hardware company has different margins, capital intensity, and growth dynamics.
+</Accordion>
+
+<Accordion title="4. Using averages instead of medians">
+  **The mistake:** Reporting the average EV/EBITDA as 18.5x when the median is 15.0x, because one outlier trades at 45x.
+
+  **Why it happens:** Averages are the default in many analyses and feel more inclusive.
+
+  **The fix:** Always use median for comps statistics. One outlier can dramatically skew an average. Include the average as supplementary information if needed, but anchor on the median.
+</Accordion>
+
+<Accordion title="5. Ignoring negative EBITDA">
+  **The mistake:** Computing EV/EBITDA for a company with negative EBITDA and including that negative multiple in the statistics.
+
+  **Why it happens:** The formula mechanically produces a number (a negative one), and the analyst does not notice.
+
+  **The fix:** If EBITDA is negative, EV/EBITDA is meaningless. Show "N/M" (not meaningful) instead. Use EV/Revenue for companies that are not yet profitable.
+</Accordion>
+
+<Accordion title="6. Hardcoding formulas instead of cell references">
+  **The mistake:** Typing `=3000/200` in the EV/EBITDA cell instead of `=C7/G7`.
+
+  **Why it happens:** Faster to type the numbers directly, especially when building quickly.
+
+  **The fix:** Every derived value must reference source cells. Hardcoded multiples cannot be audited, updated, or traced to their inputs. If EV changes, the hardcoded multiple silently becomes wrong.
+</Accordion>
+
+<Accordion title="7. Missing cell comments on hardcoded inputs">
+  **The mistake:** Entering revenue of $280M in a cell with no documentation of where that number came from.
+
+  **Why it happens:** Adding comments feels tedious when building quickly under deadline pressure.
+
+  **The fix:** Every hardcoded input gets a cell comment citing the exact source: "Source: FactSet, Q4 2025 10-K, Page 42" or "Bloomberg Terminal - CSYN Equity DES, accessed 2025-12-15." Include hyperlinks when possible.
+</Accordion>
+
+<Accordion title="8. Statistics on absolute dollar amounts">
+  **The mistake:** Computing the median revenue across the peer set and presenting it as meaningful.
+
+  **Why it happens:** The statistics block is applied to every column without thinking about which columns are comparable.
+
+  **The fix:** Only compute statistics (median, quartiles) for comparable metrics: growth rates, margins, and multiples. Revenue in absolute dollars varies by company size and is not comparable. Showing "median revenue = $310M" is meaningless.
+</Accordion>
+
+<Accordion title="9. Stale market data">
+  **The mistake:** Using a stock price from three weeks ago to calculate market cap and EV.
+
+  **Why it happens:** The analyst built the comps weeks ago and did not refresh the market data before presenting.
+
+  **The fix:** Always update stock prices, market caps, and EV calculations on the day of presentation. Add an "As of [Date]" label to the header. If the analysis is for a client meeting on Thursday, refresh the data Thursday morning.
+</Accordion>
+
+<Accordion title="10. Different fiscal year ends creating timing mismatches">
+  **The mistake:** Comparing a company with a June fiscal year end to companies with December fiscal year ends without adjusting.
+
+  **Why it happens:** The analyst pulls "FY2024" data for all companies without realizing that Company A's FY2024 ended in June while the others ended in December.
+
+  **The fix:** Use LTM (last twelve months) data instead of fiscal year data when fiscal year ends differ. This ensures all companies are measured over the same approximate time period. If using fiscal year data, flag the discrepancy.
+</Accordion>
+
+## Daily Workflow
+
+<Accordion title="Scenario 1: Quarterly Comps Update for Sector Coverage">
+  You cover the enterprise software sector and need to update your comps table after Q4 earnings season.
+
+  **Workflow:**
+  1. Pull updated LTM financials for all peer companies from FactSet or S&P Global MCP
+  2. Update market caps and enterprise values with current stock prices
+  3. Recalculate all multiples (the formulas should auto-update if the model is properly built)
+  4. Review the statistics block -- did any company move significantly relative to peers?
+  5. Check for any peer set changes -- did any company get acquired, go private, or change its business model?
+  6. Update the "As of" date on the header
+  7. Send the updated comps to your team with a 2-sentence summary of key changes
+</Accordion>
+
+<Accordion title="Scenario 2: IPO Valuation for a New Listing">
+  Your team is advising a SaaS company on its IPO. You need to build a comps analysis to support the offering price range.
+
+  **Workflow:**
+  1. Select 6-8 publicly traded SaaS companies with similar growth profiles, scale, and end markets
+  2. Build operating metrics (Revenue, Growth, Gross Margin, EBITDA Margin, Rule of 40, NRR)
+  3. Build valuation multiples (EV/Revenue NTM, EV/EBITDA NTM -- use forward multiples for growth companies)
+  4. Calculate the implied valuation range: apply the 25th-75th percentile EV/Revenue to the IPO candidate's NTM revenue
+  5. Present the range to the underwriting team: "Based on peer multiples of 6.5-9.0x NTM revenue, the implied enterprise value is $1.3B-$1.8B"
+  6. Discuss whether a premium or discount to the median is appropriate based on growth, margins, and competitive position
+</Accordion>
+
+<Accordion title="Scenario 3: M&A Fairness Opinion Support">
+  A client's board needs to evaluate whether a $2.5B acquisition offer is fair. You need comps to support the fairness opinion.
+
+  **Workflow:**
+  1. Build a comprehensive peer set (8-10 companies) for maximum statistical robustness
+  2. Include both LTM and NTM multiples to capture different perspectives
+  3. Calculate the implied valuation range at the 25th and 75th percentile multiples
+  4. Compare the offer price ($2.5B) to the comps-implied range
+  5. If the offer falls within the range, the price is "within the range of fairness"
+  6. Document everything meticulously -- fairness opinions face legal scrutiny
+</Accordion>
+
+## Practice Exercise
+
+**Scenario:** Build a comps analysis for MediTech Corp, a healthcare IT company with $150M LTM revenue, $22.5M LTM EBITDA, and a current market cap of $600M (net debt of $25M).
+
+**Given peer data (LTM):**
+
+| Company | Revenue | Growth | Gross Margin | EBITDA | EBITDA Margin | Mkt Cap | Net Debt |
+|---------|---------|--------|--------------|--------|---------------|---------|----------|
+| HealthSoft | $200M | 18% | 65% | $40M | 20.0% | $1,100M | $50M |
+| CareData | $120M | 22% | 70% | $18M | 15.0% | $750M | -$30M |
+| MedCloud | $180M | 15% | 62% | $36M | 20.0% | $850M | $80M |
+| ClinicAI | $90M | 28% | 75% | $9M | 10.0% | $500M | -$20M |
+| PharmaTech | $250M | 12% | 60% | $62.5M | 25.0% | $1,400M | $100M |
+
+**Your tasks:**
+1. Calculate EV and valuation multiples (EV/Revenue, EV/EBITDA, P/E) for each peer
+2. Compute statistics (Max, 75th %ile, Median, 25th %ile, Min) for growth, margins, and multiples
+3. Apply the median EV/Revenue and EV/EBITDA multiples to MediTech to get an implied valuation range
+4. Determine where MediTech's current market valuation sits relative to the peer-implied range
+5. Explain whether MediTech appears over- or under-valued and identify which metrics drive the gap
+
+<Tip>
+  Remember: CareData and ClinicAI have negative net debt (net cash), which means their EV is lower than their market cap. EV = Market Cap + Net Debt, so net cash is subtracted. Watch for ClinicAI's low EBITDA margin (10%) -- it may warrant a discount to the peer median or use of EV/Revenue instead of EV/EBITDA.
+</Tip>
 
 ## How to Add to Your Local Context
 
