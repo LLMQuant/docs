@@ -1,0 +1,113 @@
+---
+title: "保密信息备忘录构建（CIM Builder）技能"
+description: "Finance 101：深入讲解 CIM 的结构、如何讲述有说服力的公司故事、财务展示标准与注意事项"
+---
+
+# CIM 构建技能
+
+## 什么是 CIM？
+
+保密信息备忘录（Confidential Information Memorandum, CIM）是卖方并购流程中的"主角文件"。它是买家在决定是否提交初步意向书（IOI）之前阅读的最核心材料。一份优秀的 CIM 需要完成一项看似矛盾的任务：既要"卖"（展示公司的吸引力和增长潜力），又要"真实"（每个声明都有数据支撑，不夸大、不隐瞒）。
+
+在投资银行的实际工作中，CIM 通常由分析师（Analyst）和经理（Associate）在副总裁（VP）的指导下撰写，整个过程可能需要 3-6 周。分析师负责收集财务数据、制作图表和表格，经理负责撰写叙事性章节、确保整体逻辑连贯，VP 则负责战略性定位和客户沟通。CIM 完成后需要经过客户（卖方）的事实审核和法律团队的合规审查，然后才能分发给已签署 NDA 的潜在买家。
+
+CIM 的质量直接影响交易结果。一份结构清晰、叙事有力、数据充分的 CIM 能让买家对公司形成积极的第一印象，愿意支付更高的估值溢价。相反，一份杂乱或言过其实的 CIM 会让专业买家产生怀疑，降低出价意愿。
+
+## 为什么重要
+
+- **投行分析师和经理**：CIM 是最核心的可交付物（Deliverable），撰写质量直接影响职业评价
+- **卖方客户**：CIM 的叙事和定位决定了买家对公司的第一印象和估值锚定
+- **私募股权基金**：PE 基金根据 CIM 决定是否进入下一轮，CIM 质量影响竞价参与度
+- **战略买家（Corporate Development）**：公司战略发展部门通过 CIM 评估潜在目标的战略匹配度
+
+## 核心概念
+
+| 中文术语 | 英文术语 | 含义 |
+|---------|---------|------|
+| 保密信息备忘录 | CIM (Confidential Information Memorandum) | 卖方并购的核心销售文件 |
+| 执行摘要 | Executive Summary | CIM 的开篇章节，浓缩全部精华 |
+| 投资亮点 | Investment Highlights | 公司最核心的 5-7 个卖点 |
+| EBITDA | EBITDA | 息税折旧摊销前利润，最常用的运营盈利指标 |
+| 调整后 EBITDA | Adjusted EBITDA | 剔除一次性费用后的 EBITDA |
+| 可寻址市场 | TAM/SAM/SOM | 总可寻址市场 / 可服务市场 / 可获取市场 |
+| 收益质量报告 | QoE (Quality of Earnings) | 第三方对财务数据的验证性审计 |
+| 保密免责声明 | Confidentiality Disclaimer | CIM 开篇的法律保护条款 |
+
+## 工作流程
+
+<Steps>
+  <Step title="收集源材料">
+    - 管理层演示文稿（Management Presentation）
+    - 历史财务数据（3-5 年）
+    - 预算/预测（Budget / Forecast）
+    - 公司官网和营销材料
+    - 客户数据（需匿名化处理）
+    - 组织架构图
+    - 收益质量报告（QoE Report，如有）
+  </Step>
+  <Step title="CIM 结构框架">
+    标准 CIM 目录（40-60 页）：
+
+    **一、执行摘要（Executive Summary）**（2-3 页）
+    - 公司概况
+    - 投资亮点（Investment Highlights，5-7 个）
+    - 财务摘要
+    - 交易概述
+
+    **二、公司概况（Company Overview）**（3-5 页）
+
+    **三、行业概述（Industry Overview）**（3-5 页）
+
+    **四、增长机会（Growth Opportunities）**（2-3 页）
+
+    **五、客户与销售（Customers & Sales）**（3-5 页）
+
+    **六、运营（Operations）**（2-3 页）
+
+    **七、财务概述（Financial Overview）**（5-8 页）
+
+    **八、附录（Appendix）**
+  </Step>
+  <Step title="起草规范">
+    - **语气**：专业、真实、引人注目但不夸大
+    - **数据驱动**：用数据支撑每一个主张（"强劲增长" → "2021-2024 年收入 CAGR 15%"）
+    - **视觉化**：图表展示财务趋势、市场规模、竞争格局
+    - **篇幅**：40-60 页
+    - **保密性**：包含免责声明，敏感客户数据匿名化
+  </Step>
+  <Step title="输出成果">
+    - Word 文档（.docx），格式专业
+    - Excel 附录，包含详细财务数据
+    - 图表和展示材料嵌入文档
+  </Step>
+</Steps>
+
+## 如何添加到本地环境
+
+```bash
+claude plugin install investment-banking@financial-services-plugins
+```
+
+自定义配置：
+
+```bash
+# 设置默认 CIM 页数范围
+claude config set investment-banking.cim-pages "40-60"
+
+# 设置默认财务数据年限
+claude config set investment-banking.historical-years 5
+
+# 设置默认输出格式
+claude config set investment-banking.output-format "docx"
+```
+
+## 最佳实践
+
+<Tip>
+  - **CIM 是销售文件，但不是广告**：以优势为主，但不隐藏重大问题——买家会在 DD 中发现
+  - **投资亮点须回答核心问题**：增长潜力、利润率水平、防御性——这是买家最关心的三个方面
+  - **调整后 EBITDA 必须透明**：每一项调整（Adjustment / Add-Back）都需要清晰说明和依据
+  - **CIM 确立估值预期**：确保叙事能支撑你希望的交易价格
+  - **客户审核不可省略**：分发前请管理层确认事实准确性，法律团队审核合规性
+  - **追踪分发记录**：记录每份 CIM 的接收方，这是交易流程审计的重要环节
+</Tip>

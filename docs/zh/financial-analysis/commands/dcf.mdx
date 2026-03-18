@@ -1,0 +1,108 @@
+---
+title: "DCF 命令"
+description: "构建 DCF（折现现金流）估值模型 —— 金融分析中最基础的内在价值评估方法"
+---
+
+# `/dcf` —— DCF 估值模型
+
+DCF（Discounted Cash Flow，折现现金流）是金融行业最核心的估值方法之一。它的核心思想很简单：**一家公司的价值等于它未来能产生的所有现金流，折算到今天的总和。** 这个命令帮你构建一个完整的、符合投行标准的 DCF 模型，并使用 Comps（可比公司分析）来交叉验证假设。
+
+无论你是在投行做 Pitch Book（推介材料），在买方做投资决策，还是在企业做战略分析，DCF 都是你必须掌握的工具。
+
+## 命令语法
+
+```
+/dcf [公司名称或股票代码]
+```
+
+**示例：**
+
+```bash
+/dcf Apple
+/dcf AAPL
+/dcf "腾讯控股"
+```
+
+如果未提供参数，Claude 会询问："你想对哪家公司进行估值？"
+
+## 工作流程
+
+<Steps>
+  <Step title="获取公司信息">
+    提供公司名称或股票代码。Claude 通过可用的 MCP 数据源（如 FactSet、S&P Global）获取该公司的基础数据。
+  </Step>
+  <Step title="运行可比公司分析（Comps）">
+    Claude 首先加载 `comps-analysis` 技能，构建一份交易 Comps：
+    - 筛选 4-6 家可比上市公司
+    - 获取运营指标：Revenue（营收）、EBITDA（息税折旧摊销前利润）、利润率、增长率
+    - 获取估值倍数：EV/Revenue（企业价值/营收）、EV/EBITDA、P/E（市盈率）
+    - 计算统计摘要：中位数（Median）、25/75 分位数
+  </Step>
+  <Step title="构建 DCF 模型">
+    Claude 加载 `dcf-model` 技能，构建完整估值模型：
+    - 获取历史财务数据和市场数据
+    - 构建营收预测（Bear/Base/Bull 三个情景）
+    - 建模运营费用和自由现金流（FCF）
+    - 使用 CAPM 模型计算 WACC（加权平均资本成本）
+    - 折现现金流并计算终值（Terminal Value）
+    - 从企业价值（EV）桥接到股权价值（Equity Value）和隐含股价
+  </Step>
+  <Step title="交叉验证估值">
+    DCF 完成后，Claude 用 Comps 数据验证结果的合理性：
+    - 隐含 EV/EBITDA 对比同行中位数
+    - 隐含 P/E 对比同行中位数
+    - 终值占 EV 的比例（目标：50-70%）
+    - 估值隐含的增长率对比同行增长率
+  </Step>
+  <Step title="交付产出">
+    Claude 交付：
+    1. **Comps 分析表格**（.xlsx）—— 同行交易倍数
+    2. **DCF 模型**（.xlsx）—— 包含 Bear/Base/Bull 情景、敏感性分析表和估值摘要
+    3. **书面总结** —— 解释关键驱动因素、Comps 如何影响分析以及主要风险
+  </Step>
+</Steps>
+
+## Comps 如何指导 DCF
+
+理解这个关系是金融建模的关键 —— Comps 提供"市场怎么看"的参照，DCF 提供"内在价值是多少"的回答：
+
+| Comps 输出 | DCF 输入 |
+|-----------|---------|
+| 同行中位数 EV/EBITDA | 终值退出倍数（Terminal Exit Multiple）的参考范围 |
+| 同行 25-75 分位 EV/EBITDA | 敏感性分析的变化范围 |
+| 同行中位数增长率 | 营收假设的合理性基准 |
+| 同行中位数 EBITDA 利润率 | 终端年利润率目标 |
+| 同行中位数 P/E | DCF 隐含 P/E 的交叉验证 |
+
+## 产出示例
+
+```
+估值摘要：[公司名称]（[股票代码]）
+
+可比公司分析：
+- 同行组：[4-6 家公司列表]
+- 中位数 EV/EBITDA：12.5x（区间：10.2x - 15.8x）
+- 中位数 EV/Revenue：3.2x（区间：2.1x - 4.5x）
+
+DCF 估值（Base Case）：
+- 隐含股价：$XX.XX
+- 当前股价：$YY.YY
+- 隐含回报：+XX%
+
+估值交叉验证：
+- DCF 隐含 EV/EBITDA：13.2x（对比同行中位数 12.5x）
+- DCF 隐含 P/E：22.4x（对比同行中位数 20.1x）
+- 终值占 EV 比例：62%（在正常范围内）
+
+关键假设：
+- 营收 CAGR（复合年增长率）：X%（对比同行中位数 X%）
+- 终端 EBITDA 利润率：X%（对比同行中位数 X%）
+- WACC（加权平均资本成本）：X.X%
+- 终端增长率（Terminal Growth Rate）：X.X%
+```
+
+## 相关内容
+
+- [DCF 模型技能](/zh/financial-analysis/skills/dcf-model) —— 完整的 DCF 工作流、公式模式和敏感性分析构建方法
+- [可比公司分析技能](/zh/financial-analysis/skills/comps-analysis) —— 同行筛选方法论和统计基准
+- [`/comps` 命令](/zh/financial-analysis/commands/comps) —— 单独运行可比公司分析

@@ -1,0 +1,73 @@
+---
+title: "业绩预览（Earnings Preview，Beta版）"
+description: "使用标普 Capital IQ 数据生成简洁的4-5页股票研究业绩预览报告"
+---
+
+# 单公司业绩预览
+
+## 什么是业绩预览（Earnings Preview）？
+
+业绩预览（Earnings Preview）是股票研究分析师在公司发布季度财报（Quarterly Earnings）之前撰写的前瞻性分析报告。它汇总了市场的共识预测（Consensus Estimates）——分析师对收入、EPS（每股收益）等核心指标的预期，管理层上季度给出的指引（Guidance），近期影响公司的重要新闻和行业动态，以及本季度需要关注的关键主题。业绩预览帮助投资者在财报发布前做好准备——了解市场在预期什么，以及哪些方面可能出现超预期（Beat）或不及预期（Miss）。
+
+本技能为单一公司生成简洁、专业的4-5页业绩预览报告，输出为独立的HTML文件。
+
+<Warning>
+**数据来源（零例外）：** 唯一允许的数据来源是 **Kensho Grounding MCP**（`search`）和 **标普全球 MCP**（`kfinance`）。不允许使用网页搜索或URL获取工具。
+</Warning>
+
+## 报告结构（4-5页）
+
+### 第1页：封面与投资主题
+- 针对该季度的主题性标题（Thematic Headline）
+- 执行摘要（Executive Summary）——2-3段加要点
+- 管理层逐字引用（Verbatim Quotes）自然融入叙述
+
+### 第2页：预测、主题与新闻
+- **共识预测表（Consensus Estimates）**：收入（Revenue）、EPS、毛利率（Gross Margin）、营业利润（Operating Income） + 公司特定KPI
+- **关键指标**：本季度重要的3-5个具体指标（超越标题EPS Beyond Headline EPS）
+- **关注主题（Key Topics）**：3-5个前瞻性要点
+- **近期新闻**：过去60天的3-5条重要动态
+
+### 第3-5页：图表
+- 季度收入与EPS趋势图（8个季度）
+- 利润率趋势（Margin Trends）——毛利率与营业利润率
+- 收入同比增长率（Revenue YoY Growth）
+- 业务分部收入（Segment Revenue）
+- 1年股价走势与业绩发布日标注
+- 竞争对手股价表现比较（以100为基准的Indexed Chart）
+- LTM P/E（过去12个月市盈率）竞争对手比较
+- 竞争对手比较表（Peer Comparison Table）
+
+## 工作流程
+
+<Steps>
+  <Step title="公司概况与设置">
+    解析公司代码，创建工作目录，建立报告期间上下文
+  </Step>
+  <Step title="财报电话会议记录分析">
+    提取逐字引用（Verbatim Quotes）、指引（Guidance）、关键驱动因素和分析师Q&A主题
+  </Step>
+  <Step title="竞争对手分析">
+    选择5-7家上市竞争对手（Listed Peers），收集价格、EPS、市值（Market Cap）和共识预测
+  </Step>
+  <Step title="新闻与行业情报">
+    运行 Kensho `search` 查询，涵盖预测、分析师评级（Analyst Ratings）、风险和行业背景
+  </Step>
+  <Step title="财务数据收集">
+    获取8个季度的季度财务数据和分部数据（Segment Data）
+  </Step>
+  <Step title="验证、计算与报告生成">
+    交叉检查所有数据，计算利润率和增长率，生成HTML报告
+  </Step>
+</Steps>
+
+## 估值规则
+
+- 所有比率标记为 **LTM**（Trailing Twelve Months，过去12个月）或 **NTM**（Next Twelve Months，未来12个月）
+- LTM P/E = 股价 / 最近4个已报告季度EPS之和
+- NTM P/E = 股价 / 未来4个季度共识平均EPS预测之和
+
+<Note>
+**AI免责声明（必须出现在3个位置）：** 标题横幅、页脚和附录。
+"分析由AI生成 — 请确认所有输出（AI-generated analysis — verify all outputs）"
+</Note>

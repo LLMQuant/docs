@@ -1,0 +1,107 @@
+---
+title: "buyer-list"
+description: "Build and organize a tiered universe of potential acquirers for sell-side M&A processes -- strategic buyers and financial sponsors"
+---
+
+## What is a Buyer Universe?
+
+A **buyer universe** is a comprehensive, researched, and prioritized list of every entity that might be interested in acquiring a company being sold. It is one of the first deliverables an investment bank produces when engaged on a sell-side M&A mandate, because the buyer list determines who receives the teaser and CIM -- and ultimately who competes to buy the company.
+
+Buyer universes include two fundamental categories. **Strategic buyers** are operating companies that would acquire the target for business reasons: gaining market share, expanding into new geographies, acquiring technology, or vertically integrating their supply chain. **Financial buyers** (also called financial sponsors) are private equity firms that acquire companies as investments, typically using leverage (debt) to amplify returns, with the goal of growing the business and selling it 3-7 years later.
+
+The quality of the buyer list directly impacts deal outcomes. A well-researched list that identifies the "right" 30-40 buyers generates competitive tension, drives valuation higher, and produces a successful transaction. A lazy list of 200 names wastes time, risks information leaks, and signals desperation.
+
+## Why It Matters
+
+- **Competitive tension drives value**: More genuinely interested buyers means more competition, which drives higher bids. The ideal outcome is 3-5 serious bidders in the final round
+- **Process efficiency**: A focused, tiered list lets the bank prioritize outreach. Tier 1 buyers are contacted first; Tier 2 and 3 provide fallback options
+- **Strategic fit assessment**: Not all buyers are equal. Understanding each buyer's strategic rationale, financial capacity, and M&A track record lets the bank predict who will bid highest
+- **Antitrust screening**: Some strategic buyers may face regulatory challenges. Identifying this early prevents wasted effort
+- **Seller input**: The client often has preferences (or exclusions) about who should or should not be approached. The buyer list is where these are documented
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Strategic Buyer** | An operating company acquiring for business synergies (revenue growth, cost savings, market share) |
+| **Financial Sponsor** | A private equity firm acquiring as an investment, typically using leverage |
+| **Platform Investment** | When a PE firm acquires a company as the foundation for building a larger business through add-on acquisitions |
+| **Add-on / Bolt-on** | A smaller acquisition by a PE portfolio company to expand capabilities, geography, or product lines |
+| **Tier 1 / 2 / 3** | Priority ranking based on strategic fit, likelihood to bid, and financial capacity |
+| **Contact Mapping** | Identifying the right person to call at each buyer (CEO, Corp Dev head, PE Partner) |
+| **M&A Track Record** | A buyer's history of acquisitions, indicating both capability and appetite |
+
+## How It Works
+
+<Steps>
+  <Step title="Step 1: Understand the Target">
+    Gather target company details: description, sector, business model, revenue and EBITDA, growth profile, key assets and capabilities (IP, customer relationships, geographic footprint, team), expected valuation range, and seller preferences (strategic vs. financial, management continuity requirements, timeline).
+  </Step>
+  <Step title="Step 2: Identify Strategic Buyers">
+    Research potential acquirers across four categories:
+
+    **Direct Competitors**: Companies in the same space that would gain market share.
+    **Adjacent Players**: Companies in adjacent markets that could expand into the target's space.
+    **Vertical Integrators**: Customers or suppliers that could integrate vertically.
+    **Platform Builders**: Large companies building a platform through M&A.
+  </Step>
+  <Step title="Step 3: Identify Financial Sponsors">
+    Research PE firms across three types: **Platform Investors** (looking for a new platform in this sector), **Add-on Buyers** (sponsors with existing portfolio companies that could bolt on the target), and **Growth Equity** (for earlier-stage or high-growth targets).
+  </Step>
+  <Step title="Step 4: Prioritize and Tier">
+    Rank all buyers into three tiers based on strategic fit, financial capacity, and M&A track record. Tier 1 (5-10 buyers): highest fit, contact first. Tier 2 (10-15): good fit, second wave. Tier 3 (10-20): possible but lower probability, contact if process needs broadening.
+  </Step>
+  <Step title="Step 5: Contact Mapping (Tier 1)">
+    For each Tier 1 buyer, identify: key decision maker (CEO, Corp Dev head, Partner), relationship status (existing relationship, cold outreach, need introduction), known preferences or constraints, and best approach channel.
+  </Step>
+  <Step title="Step 6: Deliver Output">
+    Excel workbook with strategic buyers tab (sorted by tier), financial sponsors tab (sorted by tier), contact mapping for Tier 1, and summary statistics. Plus a one-page buyer universe summary for the engagement letter or pitch.
+  </Step>
+</Steps>
+
+<Tip>
+  Quality over quantity -- a focused list of 30-40 well-researched buyers beats a list of 200 names. The process becomes unmanageable and signals desperation with too many parties.
+</Tip>
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install investment-banking@financial-services-plugins
+```
+
+**Customizing for your firm:**
+
+If your firm has a CRM, relationship database, or specific buyer research framework, edit the skill file:
+
+```bash
+open ~/.claude/skills/investment-banking/buyer-list.md
+```
+
+Add your firm's specific tiering criteria, relationship data sources, and buyer assessment frameworks.
+
+**Connecting to databases:**
+
+```json
+{
+  "mcpServers": {
+    "crm": {
+      "command": "crm-mcp-server",
+      "args": ["--database", "your-crm"]
+    },
+    "pitchbook": {
+      "command": "pitchbook-mcp-server",
+      "args": ["--api-key", "YOUR_KEY"]
+    }
+  }
+}
+```
+
+## Best Practices
+
+- **Research recent M&A activity**: Buyers who just completed a deal in the space are either hungry for more (strategic thesis in play) or tapped out (integration-focused). Check both
+- **Check antitrust concerns**: Flag any direct competitors that might face regulatory challenges. This is especially important for large strategic buyers in concentrated industries
+- **Financial sponsors -- check fund vintage**: A fund nearing end of investment period may be more motivated to deploy capital. A fund that just closed is in the sweet spot for new platforms
+- **Always ask the seller**: The client may have buyers they want included (existing relationships) or excluded (competitors they do not want to share information with). Document these preferences early
+- **Update the list as the process progresses**: Move buyers between tiers based on feedback, NDA execution rates, and IOI quality. The buyer list is a living document
+- **Include rationale for each buyer**: For every name on the list, document *why* they would be interested. This helps the team prioritize outreach and tailor messaging

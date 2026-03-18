@@ -1,0 +1,48 @@
+---
+title: "债券相对价值分析（Bond Relative Value）技能"
+description: 通过价差分解、信用利差分析和情景压力测试，评估债券的富/廉（Rich/Cheap）定价
+---
+
+# 债券相对价值分析技能
+
+## 什么是债券相对价值分析？
+
+债券相对价值分析（Bond Relative Value Analysis）是固定收益（Fixed Income）投资者用来判断一只债券定价是否合理的核心方法。其核心思想是将债券收益率相对于无风险利率的总价差（Total Spread）分解为可归因的组成部分：G-spread（相对政府债券的利差，反映整体信用风险溢价）、信用曲线利差（Credit Curve Spread，该评级和行业的"正常"信用补偿）和残差（Residual，反映流动性溢价、技术因素和特异性风险）。残差为正意味着债券提供了超出正常补偿的额外收益——可能是被低估的（Cheap）；残差为负意味着定价偏高（Rich）。
+
+## 为什么重要
+
+在拥有数万只在交易的债券市场中，相对价值分析是识别错误定价机会的系统化方法。它帮助投资组合经理做出知情的超配/低配（Overweight/Underweight）决策。
+
+## 核心概念
+
+| 术语 | 英文 | 说明 |
+|------|------|------|
+| G-spread | Government Spread | 债券收益率与同期限政府债券收益率的差 |
+| Z-spread | Zero-Volatility Spread | 加到整条零息利率曲线上使折现值等于市价的常数利差 |
+| OAS | Option-Adjusted Spread | 剔除含权（如可赎回）影响后的利差 |
+| 残差价差 | Residual Spread | G-spread减去信用曲线利差后的剩余 |
+| 富/廉 | Rich / Cheap | 债券定价偏高/偏低的判断 |
+
+## 工作流程
+
+<Note>
+  **触发条件**：当用户提及分析债券富/廉程度、计算价差分解、比较债券、评估相对价值，或运行利率冲击情景时自动激活。
+</Note>
+
+1. **债券定价**：调用 `bond_price` 获取收益率、Z-spread、久期（Duration）、DV01
+2. **无风险曲线**：调用 `interest_rate_curve` 计算G-spread
+3. **信用曲线**：调用 `credit_curve` 分离信用成分，计算残差
+4. **情景分析**：调用 `yieldbook_scenario` 测试利率冲击
+5. **综合分析**：价差分解表、情景盈亏表和富/廉评估
+
+## 如何添加到本地环境
+
+```bash
+claude plugins add LSEG
+```
+
+需要LSEG MCP服务器访问权限。可通过 `/analyze-bond-rv` 命令触发。
+
+## 最佳实践
+
+始终将总价差分解为无风险溢价、信用溢价和残差三个组成部分。残差揭示真实的富/廉程度。通过情景分析确认观点在不同利率环境下均能成立。量化多少bp的价差变动会改变建议。

@@ -1,0 +1,39 @@
+---
+title: "保密信息备忘录（CIM）命令"
+description: "Finance 101：什么是 CIM？卖方并购流程中的核心文件"
+---
+
+# 保密信息备忘录（CIM）命令
+
+## 什么是 CIM？
+
+保密信息备忘录（Confidential Information Memorandum，简称 CIM，有时也叫 Offering Memorandum 或 Information Memorandum）是卖方并购流程中最重要的文件。当一家公司决定出售时，投资银行（卖方顾问）会为其制作一份 CIM——这是一份 40-60 页的专业文件，全面展示目标公司的业务概况、竞争优势、财务表现、增长机会和行业前景。
+
+CIM 的本质是一份"销售文件"（Sales Document），但又不能仅仅是广告。它必须以数据为支撑，以事实为基础，用引人注目但不夸大的语言讲述一个有说服力的公司故事。为什么？因为买方（无论是战略买家还是私募股权基金）在阅读 CIM 后会做出初步的估值判断——CIM 直接影响了买家愿意出多少钱。同时，买方在后续的尽职调查（Due Diligence）中会验证 CIM 中的每一个声明，如果发现夸大或隐瞒，不仅会损害交易价格，还可能导致交易破裂。
+
+在实际操作中，CIM 是在潜在买家签署保密协议（NDA，Non-Disclosure Agreement）之后才发放的。在此之前，买家只会看到匿名的路演摘要（Teaser）。
+
+**使用方式：** `/investment-banking:cim [公司名称]`
+
+## 命令工作流程
+
+加载 `cim-builder` 技能，为指定公司构建 CIM 结构。
+
+若已提供公司名称，直接使用；否则询问用户目标公司及可用的源材料。
+
+<Note>
+  CIM 是卖方并购流程的核心文档——应以专业、真实、引人注目但不夸大的语气撰写，以事实和数据为支撑，通常为 40-60 页。
+</Note>
+
+## 输出自定义
+
+```bash
+# 基本用法
+/investment-banking:cim "Acme Corp"
+
+# 指定行业侧重
+/investment-banking:cim "Acme Corp" --focus "recurring revenue and growth story"
+
+# 指定目标买家类型
+/investment-banking:cim "Acme Corp" --target-buyers "PE funds"
+```

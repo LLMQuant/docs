@@ -1,0 +1,89 @@
+---
+title: "Portfolio AI Readiness"
+description: "Scan the portfolio for the highest-leverage AI opportunities and rank where to deploy operating-partner time"
+---
+
+## What is an AI Readiness Assessment?
+
+An AI readiness assessment is a structured evaluation of whether a company -- or group of portfolio companies -- is prepared to adopt AI tools and where AI can create the most economic value. For PE firms, this has become a critical component of the value creation toolkit. AI-driven automation and intelligence can reduce operating costs, improve customer experience, accelerate revenue, and enhance exit multiples.
+
+The key insight that separates effective AI deployment in PE from hype-driven initiatives is a focus on **practical readiness over technological ambition**. A portfolio company does not need a data science team or a sophisticated tech stack. It needs three things: (1) clean data inputs for the specific use case, (2) a management team champion who will own implementation, and (3) the ability to run a pilot in 30 days using off-the-shelf tools. Companies that meet all three criteria are "Go." Companies that fail any gate are "Wait" until the specific blocker is resolved.
+
+The portfolio-level view adds another dimension: **replays**. If one portfolio company successfully deploys AI for invoice processing, every other portfolio company with significant AP volume can copy that playbook. This is the highest-leverage move in PE AI strategy -- one implementation, multiple deployments.
+
+## Why It Matters
+
+AI is increasingly a factor in PE exit valuations. Companies that have successfully adopted AI tools are perceived as more operationally sophisticated, more scalable, and better positioned for future growth. Conversely, companies that have not adopted AI where competitors have may face valuation discounts.
+
+For operating partners, the AI readiness assessment provides a prioritized action list. Instead of guessing which company should get AI investment first, the assessment ranks every opportunity across the entire portfolio by dollar impact, speed to value, and probability of success.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Go / Wait Gate** | A three-question framework to determine if a company is ready for an AI pilot: is the data there, is there an owner, can you pilot in 30 days |
+| **Replay** | A successful AI deployment at one portfolio company that can be copied to others with similar characteristics |
+| **Off-the-shelf Tooling** | AI tools that can be purchased and deployed without custom development (e.g., document processing, CRM automation, AP/AR matching) |
+| **EBITDA Impact** | The estimated annual earnings improvement from an AI initiative, net of tool costs |
+| **Speed to Value** | The number of months from pilot launch to first measurable financial result |
+| **Hold Period Urgency** | Companies near exit need quick-hit AI wins that show up in LTM EBITDA for the CIM; companies early in hold can afford foundational projects |
+
+## How It Works
+
+<Steps>
+  <Step title="Connect to Portfolio Data">
+    Ingest quarterly updates, board decks, and financials for the portfolio (or a subset). For each company, extract: sector, revenue, headcount by function, tech stack, and any AI/automation initiatives already in flight. Ask about hold period remaining per company.
+  </Step>
+  <Step title="Per-Company Scan">
+    Answer three gate questions for each company. All three yes = Go; any no = Wait with a note on what unblocks it. Then identify the top 2-3 leverage points from patterns: back office (AP/AR, contract abstraction, month-end close), revenue/front office (RFP drafts, CRM hygiene, support triage), and operations (SOP documentation, scheduling, code generation).
+  </Step>
+  <Step title="Rank Across the Portfolio">
+    Stack every opportunity from every company into one list. Rank by dollar impact (annualized EBITDA contribution), speed to value (months to first result), and probability (discounted for data quality, change management, and management capability). Tiebreaker: favor companies with less hold period remaining.
+  </Step>
+  <Step title="Find the Replays">
+    Scan for playbooks that work at multiple companies: same sector/same function, same tool/different company, and shared vendor leverage (multiple companies buying the same tool creates pricing power).
+  </Step>
+  <Step title="Output">
+    One page for the operating partner: top 5 across the portfolio with owners and 30-day first steps, replays (2-3 playbooks hitting multiple companies), Go/Wait by company with blockers, what you are NOT doing (saves relitigating), and aggregate EBITDA contribution (Year 1 quick wins vs. Years 2-3 scale).
+  </Step>
+</Steps>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install private-equity@financial-services-plugins
+```
+
+Customize for your portfolio:
+
+```markdown
+## Portfolio Company List
+| Company | Sector | Revenue | Hold Period Remaining | AI Status |
+|---------|--------|---------|----------------------|-----------|
+| [Company A] | SaaS | $25M | 3 years | No initiatives |
+| [Company B] | Industrial | $80M | 18 months | Exploring AP automation |
+
+## Preferred AI Vendors
+- Document Processing: [vendor]
+- CRM/Sales: [vendor]
+- Finance/Accounting: [vendor]
+
+## Quick Win Threshold
+- Minimum EBITDA impact: $100K annualized
+- Maximum time to pilot: 30 days
+- Maximum implementation cost: $50K
+```
+
+Connect to portfolio company data rooms, SharePoint, or Google Drive for automatic document ingestion.
+
+## Best Practices
+
+<Warning>
+Rank by dollars, not excitement. A boring AP automation that saves $400k at a $40M revenue company beats a flashy customer-facing chatbot every time.
+</Warning>
+
+- **The binding constraint is almost always data, not models.** If a company cannot produce a clean customer list, AI is not the first project -- a data cleanup is. Say so plainly.
+- **Off-the-shelf first.** Custom builds are slow, expensive, and fragile for companies without engineering depth. Favor tools they can buy and deploy.
+- **Ownership is the real gate.** A quick win with no internal owner dies in 90 days. If no one on the management team wants it, mark it Wait regardless of the dollar size.
+- **Hold period drives urgency.** A company 3 years from exit can afford a foundational data project. A company 12 months out needs something that shows up in LTM EBITDA for the CIM -- or skip it.
+- **Failed pilots are signal.** If management already tried something and it did not stick, find out why before proposing the same thing again.

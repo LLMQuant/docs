@@ -1,0 +1,122 @@
+---
+title: "morning-note"
+description: "Draft concise morning meeting notes summarizing overnight developments, trade ideas, and key events for coverage stocks"
+---
+
+## What is a Morning Note?
+
+A **morning note** (also called a morning call note or daily note) is a 1-page research communication published before the market opens, typically by 7:00 AM. It summarizes overnight developments, earnings surprises, key events for the day, and any actionable trade ideas across the analyst's coverage universe. It is the written companion to the **morning meeting** -- a daily gathering where each analyst has 2-3 minutes to brief portfolio managers and traders.
+
+Morning notes are a cornerstone of how equity research communicates with the trading floor. At sell-side firms, they are distributed to institutional clients via email and Bloomberg. At buy-side firms like Citadel, Point72, or Millennium, they are shared internally with the portfolio management team. The format is standardized: a "Top Call" headline, overnight developments, today's events, and trade ideas -- all in a format that can be read in under 2 minutes.
+
+The morning note is one of the highest-leverage activities in equity research. A well-crafted note that identifies a mispricing before the market opens can generate significant trading revenue. Conversely, a note that merely summarizes headlines without a view adds no value.
+
+## Why It Matters
+
+- **Time-sensitive edge**: The window between overnight news and market open is when informed positioning decisions are made. A note published at 7:00 AM drives pre-market trading activity
+- **Analyst visibility**: Morning notes are how analysts stay top-of-mind with portfolio managers. A consistently strong morning note is the best marketing tool an analyst has
+- **Accountability**: Morning notes create a written record of views. Over time, they demonstrate whether an analyst's real-time calls were accurate
+- **Prioritization**: PMs and traders are overwhelmed with information. The morning note's job is to cut through noise and surface what actually matters
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Top Call** | The single most important development -- the headline that PMs need to hear first |
+| **Coverage Universe** | The set of stocks an analyst follows (typically 10-20 companies in a specific sector) |
+| **Pre-Market / After-Hours** | Trading that occurs before 9:30 AM or after 4:00 PM ET, when earnings are often released |
+| **Trade Idea** | A specific, actionable investment recommendation (Long XYZ for ABC reason, risk is DEF) |
+| **Quick Take** | A 2-3 sentence reaction to earnings results, not a full report |
+| **Implied Move** | The stock price swing the options market is pricing in for a specific event |
+
+## How It Works
+
+<Steps>
+  <Step title="Step 1: Scan Overnight Developments">
+    Review what happened since market close: coverage companies reporting earnings, M&A announcements, management changes, regulatory decisions, competitor analyst upgrades/downgrades, and macro data. Check overnight futures and sector ETF performance for market context.
+  </Step>
+  <Step title="Step 2: Prioritize and Draft">
+    Lead with the **Top Call** -- the single most important development. Then cover overnight news with your take (not just a summary), key events today with expected impact, and trade ideas if applicable. For any coverage company that reported earnings, include a beat/miss table and 2-3 sentence reaction.
+  </Step>
+  <Step title="Step 3: Add Quick Takes on Earnings">
+    If a coverage company reported, provide a quick reaction:
+
+    | Metric | Consensus | Actual | Beat/Miss |
+    |--------|-----------|--------|-----------|
+    | Revenue | $X.XB | $X.XB | +X.X% |
+    | EPS | $X.XX | $X.XX | +$X.XX |
+    | Key metric | X | Y | Beat/Miss |
+
+    Plus 2-3 sentences: Is this good or bad? Does it change the thesis? Maintain/upgrade/downgrade?
+  </Step>
+  <Step title="Step 4: Deliver Output">
+    Markdown text for email/Slack distribution or Word document for formal distribution. Maximum 1 page -- PMs and traders will not read more.
+  </Step>
+</Steps>
+
+<Tip>
+  Be opinionated. Morning notes that summarize news without a view are useless. Lead with the most important thing -- do not bury the headline.
+</Tip>
+
+## Morning Note Format
+
+```
+[Date] Morning Note -- [Analyst Name]
+[Sector Coverage]
+
+Top Call: [Headline -- the one thing PMs need to hear]
+- 2-3 sentences on the key development and why it matters
+- Stock impact: price target, rating reiteration/change
+
+Overnight/Pre-Market Developments
+- [Company A]: One-line summary + our take
+- [Company B]: One-line summary + our take
+- [Sector/Macro]: Relevant sector-wide development
+
+Key Events Today
+- [Time]: [Company] earnings call
+- [Time]: Economic data release (expectations vs. our view)
+
+Trade Ideas (if any)
+- [Long/Short] [Company]: 1-2 sentence thesis + catalyst
+- Risk: What would make this wrong
+```
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install equity-research@financial-services-plugins
+```
+
+**Customizing for your firm:**
+
+If your firm has a specific morning note template or distribution format, edit the skill file:
+
+```bash
+open ~/.claude/skills/equity-research/morning-note.md
+```
+
+Add your coverage universe, preferred formatting, and distribution channel details.
+
+**Connecting to news sources:**
+
+```json
+{
+  "mcpServers": {
+    "news-feed": {
+      "command": "news-mcp-server",
+      "args": ["--sources", "bloomberg,reuters,company-ir"]
+    }
+  }
+}
+```
+
+## Best Practices
+
+- **"No news" is a valid morning note**: Say "nothing material overnight, maintaining positioning" rather than fabricating content to fill space
+- **Distinguish signal from noise**: Actionable events (earnings, M&A) vs. non-events (minor analyst notes, routine press releases)
+- **Time-stamp your takes**: If writing at 6am, note that pre-market moves may change by open
+- **Own your mistakes**: If yesterday's call was wrong, acknowledge it. Credibility matters more than being right every time
+- **Be specific on trade ideas**: "Long XYZ at $45, target $55, stop at $40, catalyst is Q2 earnings in 3 weeks" is useful. "XYZ looks interesting" is not
+- **Keep it under 1 page**: Every word beyond one page reduces readership. Edit ruthlessly

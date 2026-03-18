@@ -1,0 +1,41 @@
+---
+title: "固定收益投资组合分析（Fixed Income Portfolio）技能"
+description: 通过定价、参考数据、现金流和情景压力测试审阅固定收益投资组合
+---
+
+# 固定收益投资组合分析技能
+
+## 什么是固定收益投资组合管理？
+
+固定收益投资组合（Fixed Income Portfolio）管理是在控制利率风险（Interest Rate Risk）、信用风险（Credit Risk）和流动性风险（Liquidity Risk）的前提下，优化组合收益的专业领域。与单只债券分析不同，投资组合管理需要关注组合层面的汇总指标——加权平均到期收益率（Weighted Average YTW）、组合久期（Portfolio Duration）、总DV01——以及分类敞口（按行业 Sector、评级 Rating、到期期限 Maturity、货币 Currency的分布），确保组合特征符合投资授权（Mandate）和基准（Benchmark）。
+
+## 核心概念
+
+| 术语 | 英文 | 说明 |
+|------|------|------|
+| 修正久期 | Modified Duration | 债券/组合对收益率变动1%的价格敏感度 |
+| DV01 | Dollar Value of 01 | 收益率变动1bp时的价值变化（美元） |
+| 关键利率久期 | Key Rate Duration | 组合对特定期限利率变动的敏感度 |
+| 现金流瀑布 | Cash Flow Waterfall | 未来各期间的票息和本金支付汇总 |
+| 情景分析 | Scenario Analysis | 不同利率环境下的组合盈亏模拟 |
+
+## 工作流程
+
+<Note>
+  **触发条件**：当用户提及审阅债券投资组合、计算组合久期（Duration）和DV01、分析现金流（Cash Flow）、或对利率情景进行压力测试时自动激活。
+</Note>
+
+1. **全面定价**：`bond_price` 计算各债券指标，汇总组合层面
+2. **参考数据**：`yieldbook_bond_reference` 构建行业/评级/到期/货币分类
+3. **现金流预测**：`yieldbook_cashflow` 汇总为季度现金流瀑布图
+4. **情景压力测试**：`yieldbook_scenario` 覆盖-200bp至+200bp
+5. **曲线背景**：`interest_rate_curve` 计算各债券利差
+6. **综合报告**：组合摘要、分类明细、现金流和情景盈亏
+
+## 如何添加到本地环境
+
+```bash
+claude plugins add LSEG
+```
+
+可通过 `/review-fi-portfolio` 命令触发。以市值加权平均计算组合层面指标。有基准时将所有内容相对于基准表达。

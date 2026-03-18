@@ -1,0 +1,27 @@
+---
+title: /analyze-bond-basis
+description: 债券期货基差分析（Bond Futures Basis）——CTD识别、隐含回购利率和基差交易评估
+---
+
+# /analyze-bond-basis
+
+债券期货基差（Bond Futures Basis）是现货债券市场和期货市场之间定价关系的核心指标。基差（Basis）= 现货价格 - 期货价格 × 转换因子（Conversion Factor）。在交割日，卖方有权选择交割篮子（Delivery Basket）中最经济的债券——即最廉价可交割债券（CTD, Cheapest-to-Deliver）。CTD的识别和基差分析是债券期货交易和套利（Arbitrage）的基础。隐含回购利率（Implied Repo Rate）——通过买入现货债券并卖出期货套保计算的隐含融资成本——与市场回购利率（Repo Rate）的比较，揭示了期货是被高估（Rich）还是被低估（Cheap）。
+
+> 本命令使用LSEG债券期货定价、现货债券定价、收益率曲线和历史数据工具。完整工具参考请见 [连接器文档](../connectors)。
+
+## 工作流程
+
+1. **收集输入**：债券期货RIC（如FGBLc1、TYc1、FFIc1）
+2. **期货定价**：调用 `bond_future_price` 获取公允价格、CTD识别、交割篮子和合约DV01
+3. **CTD债券定价**：对CTD调用 `bond_price` 获取详细分析
+4. **计算隐含回购利率（Implied Repo Rate）**：与市场短期利率比较
+5. **历史基差追踪**：评估3个月基差趋势和波动率
+6. **综合分析**：基差交易评估（做多基差 Long Basis / 做空基差 Short Basis / 中性 Neutral）
+
+## 输出格式
+
+以基差交易评估和隐含回购利率对比开篇，随后展示期货摘要、CTD分析和历史背景。
+
+## 相关技能
+
+本命令使用 [债券期货基差技能](../skills/bond-futures-basis) 进行深入分析。

@@ -1,0 +1,61 @@
+---
+title: "/initiate"
+description: "Launch the 5-task workflow to create an institutional-quality initiating coverage report"
+---
+
+## What Does "Initiating Coverage" Mean?
+
+When a research analyst begins covering a new company for the first time, they publish an **initiating coverage report** -- a comprehensive, deep-dive analysis that introduces the company to clients. This is a major event in equity research. Initiation reports are typically 30-50 pages long and represent weeks of work. They include a thorough analysis of the business, a full financial model, a valuation with a price target, and an investment recommendation (Buy/Hold/Sell).
+
+Initiating coverage is a big deal because it signals that the analyst's firm is committing resources to follow this company going forward. It also means the firm's institutional clients (hedge funds, mutual funds, pension funds) will receive ongoing research coverage, earnings updates, and trade ideas on this name.
+
+<Note>
+  At major sell-side firms (JPMorgan, Goldman Sachs, Morgan Stanley), an initiation report goes through multiple rounds of internal review before publication. The report must be approved by compliance, reviewed by the publishing committee, and fact-checked against primary sources.
+</Note>
+
+## Command Syntax
+
+```bash
+/initiate [company ticker]
+```
+
+If a ticker is not provided, the command asks: "Which company would you like to initiate coverage on?"
+
+## The 5-Task Workflow
+
+This command operates in **single-task mode**. Each task produces a verified deliverable before the next begins.
+
+| Task | Name | Output |
+|------|------|--------|
+| 1 | Company Research | 6,000-8,000 word research document (.md) |
+| 2 | Financial Modeling | Excel financial model with 6 tabs (.xlsx) |
+| 3 | Valuation Analysis | Valuation document (.md) + Excel tabs added to Task 2 model |
+| 4 | Chart Generation | 25-35 professional charts packaged in a zip file |
+| 5 | Report Assembly | 30-50 page final DOCX report |
+
+```
+Task 1 - Company Research      (independent)
+Task 2 - Financial Modeling    (independent)
+Task 3 - Valuation Analysis    (requires Task 2)
+Task 4 - Chart Generation      (requires Tasks 1, 2, 3)
+Task 5 - Report Assembly       (requires ALL previous tasks)
+```
+
+Tasks 1 and 2 can be run in any order. Tasks 3-5 have strict prerequisites.
+
+## Output
+
+- **Length**: 30-50 pages (minimum 30)
+- **Word count**: 10,000-15,000 words
+- **Charts**: 25-35 embedded images
+- **Tables**: 12-20 comprehensive tables
+- **Format**: Professional DOCX with clickable hyperlinks
+
+## How to Customize
+
+- To match your firm's initiation report template, provide a sample DOCX and edit the `initiating-coverage` skill file
+- To adjust the financial model structure (e.g., adding industry-specific tabs), modify Task 2 specifications in the skill
+
+## Related
+
+- [initiating-coverage skill](/en/equity-research/skills/initiating-coverage) -- detailed per-task instructions, prerequisites, and quality standards

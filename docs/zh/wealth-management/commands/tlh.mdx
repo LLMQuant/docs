@@ -1,0 +1,57 @@
+---
+title: "/tlh（Tax-Loss Harvesting）"
+description: 识别税损收割机会——通过系统化亏损收割实现税务阿尔法
+---
+
+# /tlh
+
+税损收割（Tax-Loss Harvesting，简称TLH）是在应税账户（Taxable Account）中系统化地卖出存在未实现亏损的证券、用亏损抵消已实现资本利得或普通收入（每年最多抵扣3000美元），从而降低税务负担的策略。同时买入具有相似市场敞口（Market Exposure）但不属于"实质相同证券"（Substantially Identical Securities）的替代证券，以维持投资组合的风险收益特征不变。这一策略创造的税务节省被称为税务阿尔法（Tax Alpha）。
+
+本命令扫描应税账户中的可收割亏损，建议替代证券（Replacement Securities），并管理洗售规则（Wash Sale Rules）窗口期。
+
+## 使用方式
+
+```
+/tlh [客户姓名或账户]
+```
+
+## 参数说明
+
+| 参数 | 必填 | 说明 |
+|------|------|------|
+| `[客户姓名或账户]` | 可选 | 客户姓名或具体账户 |
+
+## 分析内容
+
+### 候选识别（Candidate Identification）
+扫描应税账户中存在未实现亏损的仓位，按优先级排序：
+1. 亏损绝对金额最大的（税收收益最高）
+2. 短期亏损优先——按普通所得税率（Ordinary Income Tax Rate）抵扣，节税效果更好
+3. 亏损比例最大的仓位
+
+### 税务情况计算
+分析当年已实现资本利得/亏损（Realized Gains/Losses）状况，结转损失（Carryforward Losses），估算税收节省金额
+
+### 替代证券建议（Replacement Securities）
+对每个收割候选标的，建议保持相似市场敞口但不违反"实质相同"认定的替代证券
+
+### 洗售规则核查（Wash Sale Rule Check）
+核查家庭名下所有账户——应税账户、IRA、Roth IRA、配偶账户——确保合规执行
+
+## 示例用法
+
+```
+/tlh 张明
+```
+
+<Warning>
+  洗售规则（Wash Sale Rules）十分严格——违规将导致亏损不被认可并调整成本基础（Cost Basis）。规则适用于家庭名下所有账户（包括退休账户），30天前看和30天后看窗口期内不得购买实质相同证券。
+</Warning>
+
+<Note>
+  年末是最佳收割时机（Year-End Tax Planning），但全年均存在机会。共同基金（Mutual Funds）在12月进行资本利得分配（Capital Gains Distributions）可能带来额外的收割紧迫性。并非所有亏损都值得收割——交易成本（Trading Costs）和跟踪误差（Tracking Error）有实际成本。
+</Note>
+
+## 相关技能
+
+本命令使用 [税损收割技能](/zh/wealth-management/skills/tax-loss-harvesting) 执行完整分析。

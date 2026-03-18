@@ -1,0 +1,41 @@
+---
+title: "宏观利率监控（Macro Rates Monitor）技能"
+description: 结合宏观指标、收益率曲线、通胀和互换利率构建宏观经济与利率仪表板
+---
+
+# 宏观利率监控技能
+
+## 什么是宏观利率分析？
+
+宏观利率分析（Macro Rates Analysis）将多个经济和市场指标综合为一套连贯的叙事框架，帮助投资者理解经济周期（Economic Cycle）位置、央行政策走向和金融条件（Financial Conditions）状态。核心框架包括四个层次：（1）经济周期定位——GDP增长、就业和PMI（采购经理指数）判断经济是扩张还是收缩；（2）政策利率分析——央行（Central Bank）正在加息、降息还是按兵不动；（3）收益率曲线（Yield Curve）信号——曲线斜率反映市场对未来增长和通胀的预期；（4）金融条件——互换利差（Swap Spread）和实际利率（Real Rate）反映金融体系的紧缩或宽松程度。
+
+## 核心概念
+
+| 术语 | 英文 | 说明 |
+|------|------|------|
+| 收益率曲线倒挂 | Yield Curve Inversion | 短端利率高于长端，常被视为衰退前兆 |
+| 实际利率 | Real Rate | 名义利率减去通胀预期 |
+| 盈亏平衡通胀 | Breakeven Inflation | 名义利率与TIPS（通胀保值债券）收益率的差 |
+| 金融条件 | Financial Conditions | 融资成本、利差和资产价格综合反映的货币政策传导效果 |
+| PMI | Purchasing Managers' Index | 采购经理指数，>50表示扩张，<50表示收缩 |
+
+## 工作流程
+
+<Note>
+  **触发条件**：当用户提及监控宏观条件、分析收益率曲线（Yield Curve）形态、分解实际利率（Real Rate）、或评估金融条件（Financial Conditions）时自动激活。
+</Note>
+
+1. **宏观指标**：`qa_macroeconomic` 获取GDP、CPI、失业率、PMI
+2. **收益率曲线**：`interest_rate_curve` 计算曲线斜率和形态分类
+3. **通胀分解**：`inflation_curve` 计算实际利率
+4. **互换利差**：`ir_swap` 定价后计算Swap Spread
+5. **历史背景**：当前收益率在历史区间中的位置
+6. **综合仪表板**：宏观摘要、曲线分析、实际利率和总体评估
+
+## 如何添加到本地环境
+
+```bash
+claude plugins add LSEG
+```
+
+可通过 `/macro-rates` 命令触发。从宏观入手逐步深入细节，将多个指标综合为连贯的经济叙事。

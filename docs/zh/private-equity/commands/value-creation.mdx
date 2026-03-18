@@ -1,0 +1,68 @@
+---
+title: "/value-creation（Value Creation）"
+description: 制定收购后价值创造计划（Value Creation Plan）
+---
+
+# /value-creation
+
+价值创造计划（Value Creation Plan）是PE基金区别于被动投资者的核心能力体现。在收购完成后，GP（普通合伙人）和运营合伙人（Operating Partner）会与管理层共同制定一份系统性的价值提升路线图，明确每一项举措对EBITDA（税息折旧摊销前利润）的贡献。PE通过"买入、改善、卖出"（Buy, Improve, Sell）的模式创造价值，具体路径包括收入增长（Revenue Growth）、利润率扩张（Margin Expansion）、战略并购（Add-on Acquisitions）和估值倍数扩张（Multiple Expansion）。
+
+本命令构建价值创造路线图，包含EBITDA改善桥（EBITDA Bridge）、百日计划（100-Day Plan）和KPI仪表板。
+
+## 使用方式
+
+```
+/value-creation [公司名称]
+```
+
+## 参数说明
+
+| 参数 | 必填 | 说明 |
+|------|------|------|
+| `[公司名称]` | 可选 | 目标公司名称 |
+
+## 计划内容
+
+### 价值创造驱动因素
+- **收入增长驱动**：有机增长（Organic Growth）、交叉销售/向上销售（Cross-sell / Upsell）、新市场开拓、附加收购（Add-on Acquisition）整合
+- **利润率提升驱动**：定价优化（Pricing Optimization）、采购节约（Procurement Savings）、运营精益化、技术投入
+- **战略/估值倍数扩张（Multiple Expansion）**：平台化整合（Platform Build）、经常性收入转型、市场定位提升
+
+### EBITDA改善桥（EBITDA Bridge）
+逐年呈现从当前EBITDA到目标EBITDA的路径，按各驱动因素分解贡献
+
+### 百日计划（100-Day Plan）
+
+<Steps>
+  <Step title="第1-30天：稳定与评估">
+    管理层对齐与留任、快速见效举措（Quick Wins）、各职能详细运营评估
+  </Step>
+  <Step title="第31-60天：规划与启动">
+    制定战略计划，启动前3-5项价值创造举措，开始搭建并购管道（M&A Pipeline）
+  </Step>
+  <Step title="第61-100天：执行与衡量">
+    快速见效举措初步显现成果，第一次董事会（Board Meeting）会议，调整优化计划
+  </Step>
+</Steps>
+
+### KPI仪表板
+定义追踪价值创造的核心指标，包含当前值、年度目标、责任人和汇报频率
+
+## 示例用法
+
+```
+/value-creation Acme公司
+```
+
+```
+/value-creation
+```
+（不提供公司名称时，系统将询问目标公司详情）
+
+<Note>
+  多数PE价值创造需要12-24个月才能在财务数据中体现。请对时间节点保持现实，不要为追求短期成本节约而牺牲长期增长。
+</Note>
+
+## 相关技能
+
+本命令使用 [价值创造计划技能](/zh/private-equity/skills/value-creation-plan) 构建完整路线图。

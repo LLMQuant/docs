@@ -1,0 +1,110 @@
+---
+title: "数据包构建（Datapack Builder）技能"
+description: "Finance 101：如何为尽职调查创建标准化金融数据包——数据提取、规范化与投资委员会级别的 Excel 工作簿"
+---
+
+# 数据包构建技能
+
+## 什么是数据包？
+
+数据包（Datapack）是一份标准化的 Excel 工作簿，将公司的关键财务和运营数据从各种源文件（CIM、招股说明书、SEC 文件、管理层演示）中提取出来，规范化为统一的格式，供投资委员会（Investment Committee, IC）审查使用。它是连接"杂乱的源数据"和"可做决策的分析"之间的桥梁。
+
+在私募股权基金（PE Fund）和投资银行中，数据包是尽职调查（Due Diligence）阶段最核心的工作产出之一。当一个 PE 基金收到一份 CIM 并决定进一步研究时，分析师的第一项任务就是将 CIM 中的财务数据提取到标准化的 Excel 工作簿中——这样才能进行比较分析、建立估值模型、进行敏感性测试。
+
+数据包的质量标准极高——"零容错"是基本要求。每一个数字都必须可追溯到来源文件（附页码），所有计算都必须使用公式（绝不硬编码），格式必须严格遵守投行和 PE 的专业标准（财务金额用 $、运营数据不带 $、百分比用 %、年份用文本格式防止千位逗号）。
+
+## 为什么重要
+
+- **PE 分析师**：数据包是搭建 LBO 模型和进行投资分析的数据基础
+- **投资委员会**：通过数据包快速理解一家公司的财务全貌，支持投资决策
+- **投行分析师**：为并购交易创建标准化的数据汇总，支持估值和尽职调查
+- **跨投资组合分析**：标准化的数据格式使得在多个目标公司之间进行横向对比成为可能
+
+## 核心概念
+
+| 中文术语 | 英文术语 | 含义 |
+|---------|---------|------|
+| 数据包 | Datapack | 标准化的财务数据 Excel 工作簿 |
+| 尽职调查 | Due Diligence (DD) | 买方对目标公司进行的深入审查 |
+| 投资委员会 | Investment Committee (IC) | PE 基金内部的投资决策机构 |
+| 调整后 EBITDA | Adjusted EBITDA | 剔除一次性费用后的运营利润指标 |
+| 规范化调整 | Normalization Adjustments | 使财务数据可比所做的调整 |
+| 加回项 | Add-Back | 被加回到 EBITDA 中的一次性费用 |
+| 数据可追溯性 | Data Traceability | 每个数字都能追溯到来源文件和页码 |
+
+## 工作流程
+
+<Steps>
+  <Step title="文件处理与数据提取">
+    - 分析源数据结构
+    - 提取财务报表（损益表、资产负债表、现金流量表，3-5 年历史数据）
+    - 提取运营指标和行业 KPI
+    - 提取市场与行业数据
+    - 记录关键背景（交易逻辑、管理团队、投资亮点）
+  </Step>
+  <Step title="数据规范化与标准化">
+    - 统一各年度科目名称
+    - 识别和记录一次性费用
+    - 创建调整后 EBITDA 调节表（Adjusted EBITDA Bridge）
+    - 应用正确的格式：财务金额（$）、运营数据（无$）、百分比（%）、年份（文本）
+  </Step>
+  <Step title="构建 Excel 工作簿">
+    标准 8 工作表结构：
+    1. 执行摘要（Executive Summary）
+    2. 历史损益表（Historical P&L）
+    3. 资产负债表（Balance Sheet）
+    4. 现金流量表（Cash Flow Statement）
+    5. 运营指标（Operating Metrics）
+    6. 物业/业务部门表现（如适用）
+    7. 市场分析（Market Analysis）
+    8. 投资亮点（Investment Highlights）
+
+    **关键规则：** 所有计算使用公式，绝不硬编码计算值
+  </Step>
+  <Step title="情景构建（如含预测数据）">
+    - 管理层情景（Management Case）
+    - 基准情景（Base Case / Risk-Adjusted）
+    - 下行情景（Downside Case）——可选但推荐
+  </Step>
+  <Step title="质量控制与验证">
+    - 数据准确性：每个数字可追溯来源
+    - 格式一致性：$ / 无$ / % 正确应用
+    - 结构完整性：所有工作表齐全
+    - 无公式错误（#REF!、#VALUE!、#DIV/0!）
+    - 资产负债表平衡验证
+  </Step>
+  <Step title="最终交付">
+    文件命名：`公司名称_数据包_YYYY-MM-DD.xlsx`
+  </Step>
+</Steps>
+
+## 如何添加到本地环境
+
+```bash
+claude plugin install investment-banking@financial-services-plugins
+```
+
+自定义配置：
+
+```bash
+# 设置默认工作表结构
+claude config set investment-banking.datapack-sheets "standard-8"
+
+# 设置默认历史数据年限
+claude config set investment-banking.historical-years 5
+
+# 设置默认货币格式
+claude config set investment-banking.currency-format "USD-millions"
+```
+
+## 最佳实践
+
+<Tip>
+  - **零容错标准**：每个数字都必须可追溯到来源文件的具体页码
+  - **绝不硬编码**：所有计算结果必须使用 Excel 公式
+  - **格式规范是非谈判性的**：财务金额带 $、运营指标不带 $、百分比用 % 格式
+  - **年份用文本格式**：防止 Excel 自动将 2024 显示为 2,024
+  - **负数用括号**：$(15.0) 而非 -$15.0——这是投行的标准
+  - **最简边框**：只在结构必要处使用边框，避免"满格线"的 Excel 新手风格
+  - **行业专项指标**：SaaS（ARR、NRR）、零售（SSS）、房地产（NOI、Cap Rate）——根据行业添加对应 KPI
+</Tip>

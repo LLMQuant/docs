@@ -1,0 +1,88 @@
+---
+title: "Due Diligence Checklist"
+description: "Generate and track comprehensive due diligence checklists tailored to the target company's sector, deal type, and complexity"
+---
+
+## What is Due Diligence?
+
+Due diligence (DD) is the formal investigation that a buyer conducts before acquiring a company. It is the PE industry's version of "trust, but verify." The seller and their investment bank present the company in the most favorable light through the CIM; due diligence is where the buyer independently validates every claim, uncovers hidden risks, and determines the true value of the business.
+
+DD is organized into **workstreams** -- parallel tracks of investigation each led by specialists. Financial DD is typically conducted by an accounting firm (e.g., Deloitte, KPMG, or a boutique QoE firm). Legal DD is handled by a law firm. Commercial DD may be done by a strategy consulting firm (e.g., Bain, L.E.K.) or the deal team itself. IT, HR, and environmental DD involve additional specialists as needed.
+
+The output of DD directly impacts the deal: findings can change the purchase price (through adjustments to the working capital peg, identification of debt-like items, or QoE adjustments to EBITDA), change the deal structure (representations and warranties, indemnities, escrows), or kill the deal entirely (if a deal-breaker is discovered).
+
+## Why It Matters
+
+Incomplete diligence is the single biggest source of PE deal failures. A customer concentration risk that was not investigated, an environmental liability that was missed, or a quality of earnings adjustment that was too aggressive can turn a promising investment into a loss. The DD checklist ensures every critical area is covered, tracked, and escalated appropriately.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Quality of Earnings (QoE)** | An independent analysis of a company's earnings to determine "normalized" or "run-rate" EBITDA, adjusting for one-time items, owner perks, and accounting anomalies |
+| **Data Room** | A secure virtual repository (e.g., Intralinks, Datasite) where the seller uploads company documents for buyer review |
+| **Working Capital** | The operating cash tied up in the business (accounts receivable + inventory - accounts payable); typically normalized and set as a "peg" in the purchase agreement |
+| **Red Flag** | A significant finding that may be a deal-breaker or require material changes to price or structure |
+| **P0 / P1 / P2** | Priority levels -- P0 items are gating to LOI or close, P1 items are important but not gating, P2 items are nice-to-have |
+| **LOI** | Letter of Intent -- a non-binding agreement on key deal terms that typically precedes full diligence |
+
+## How It Works
+
+<Steps>
+  <Step title="Scope the Diligence">
+    Define: target company name and sector, deal type (platform acquisition, add-on, growth equity, recap, carve-out), deal size/complexity, key concerns to prioritize, and timeline (LOI/close targets).
+  </Step>
+  <Step title="Generate Workstream Checklists">
+    Generate a comprehensive checklist across all major workstreams, tailored to the sector. Covers Financial DD (QoE, working capital, debt, capex, tax), Commercial DD (market size, competition, customers), Legal DD (contracts, litigation, IP, regulatory), Operational DD (management, IT, supply chain), HR DD (org chart, compensation, key person risk), IT DD (tech stack, security, scalability), and Environmental/ESG.
+  </Step>
+  <Step title="Track Status">
+    Each item tracks: workstream, priority (P0/P1/P2), status (Not Started, Requested, Received, In Review, Complete, Red Flag), owner, and notes.
+  </Step>
+  <Step title="Escalate Red Flags">
+    Maintain a running red flag summary: what was found, which workstream, severity (deal-breaker / significant / manageable), mitigant or path to resolution, and impact on valuation or deal terms.
+  </Step>
+  <Step title="Output">
+    Excel workbook with tabs per workstream, summary dashboard (% complete, outstanding items, red flags), and weekly status update format.
+  </Step>
+</Steps>
+
+## Sector-Specific Additions
+
+| Sector | Additional DD Items |
+|--------|-------------------|
+| Software/SaaS | ARR quality, cohort analysis, hosting costs, SOC2 compliance, code review |
+| Healthcare | Regulatory approvals, reimbursement risk, payor mix, compliance history, HIPAA |
+| Industrial | Equipment condition, environmental remediation, safety record, maintenance capex |
+| Financial Services | Regulatory capital, compliance history, credit quality, BSA/AML |
+| Consumer | Brand health, channel mix, seasonality, inventory management, product liability |
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install private-equity@financial-services-plugins
+```
+
+Customize the checklist for your firm by editing the skill file:
+
+```markdown
+## Firm-Specific DD Items
+- Board observer rights and information rights
+- D&O insurance tail policy
+- Management rollover and employment agreements
+- Post-close IT integration assessment
+- [Add your firm's standard items]
+```
+
+Connect to your data room provider (Intralinks, Datasite) via MCP to auto-check document availability against the checklist.
+
+## Best Practices
+
+<Warning>
+Prioritize P0 items that are gating to LOI or close. Flag items where the seller is slow to respond -- it may indicate issues they want to hide.
+</Warning>
+
+- Cross-reference data room contents against the checklist to identify gaps
+- Update the checklist as diligence progresses -- it is a living document
+- Hold weekly DD status calls with the full deal team to review progress and escalate issues
+- When you find a red flag, immediately assess: is it a deal-breaker, a price adjustment, or a manageable risk?
+- Never assume missing information is benign -- always follow up and document the response

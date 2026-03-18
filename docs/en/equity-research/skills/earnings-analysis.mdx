@@ -1,0 +1,150 @@
+---
+title: "earnings-analysis"
+description: "Create professional 8-12 page equity research earnings update reports analyzing quarterly results for companies under coverage"
+---
+
+## What is an Earnings Update Report?
+
+An **earnings update report** is the core deliverable of an equity research analyst during earnings season. When a publicly traded company releases its quarterly financial results, the analyst publishes a report within 24-48 hours that tells institutional investors (hedge funds, mutual funds, pension funds) what the numbers mean, how they compare to expectations, and whether the investment thesis has changed.
+
+Unlike an initiation report (which introduces a company from scratch), an earnings update assumes the reader already knows the business. It focuses entirely on **what is new**: Did the company beat or miss consensus estimates? By how much? Why? What did management say about the future? Should investors buy more, hold, or sell?
+
+At major sell-side firms like JPMorgan, Goldman Sachs, and Morgan Stanley, these reports follow a standardized format: a front-page summary with rating and price target, followed by detailed analysis, charts, and a sources section. The first page is the most important -- many portfolio managers only read that.
+
+## Why It Matters
+
+Earnings reports move stocks. A company that beats expectations by 5% might see its stock rise 8-10% in a single day, while a miss can trigger a similar decline. The equity research analyst's job is to help investors understand the implications *before* the market fully digests the information.
+
+**Who uses these reports:**
+- **Portfolio managers** at mutual funds and hedge funds use them to decide whether to add, trim, or exit positions
+- **Traders** use them to understand the fundamental story behind price moves
+- **Sales teams** at investment banks use them as talking points when calling institutional clients
+- **Corporate management** reads competitor coverage to understand how Wall Street perceives their peers
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Beat/Miss** | Whether actual results exceeded (beat) or fell short of (missed) consensus analyst estimates |
+| **Consensus Estimates** | The average of all sell-side analysts' forecasts for a metric, published by Bloomberg or FactSet |
+| **Guidance** | Management's own forecast for future periods, which may be raised, lowered, or maintained |
+| **Estimate Revisions** | Changes to analysts' forward estimates after new information -- a key driver of stock price moves |
+| **EPS** | Earnings Per Share -- net income divided by shares outstanding, the most-watched metric |
+| **Margin Trends** | Gross, operating, and net margins over time -- show whether the business is becoming more or less profitable |
+| **Price Target** | The analyst's estimate of where the stock should trade in 12 months, derived from valuation analysis |
+| **Rating** | Buy, Hold, or Sell recommendation (terminology varies by firm: Overweight/Equal Weight/Underweight) |
+
+## How It Works
+
+<Steps>
+  <Step title="Phase 1: Data Collection (30-60 minutes)">
+    Gather primary sources: earnings press release, 10-Q filing from SEC EDGAR, earnings call transcript, investor presentation, and consensus estimates from Bloomberg/FactSet. **Timeliness is critical** -- always search for the latest data rather than relying on training data.
+  </Step>
+  <Step title="Phase 2: Beat/Miss Analysis (1-2 hours)">
+    Compare every key metric against consensus: revenue (total and by segment), EPS, margins, operating metrics. Quantify each variance ("Revenue beat by $120M or 3%") and explain *why* results differed from expectations. This is where the analytical value lies -- not just "what" but "why."
+  </Step>
+  <Step title="Phase 3: Forward Estimate Revision">
+    Update your financial model with new actuals, plug in revised guidance, and adjust forward estimates. Show old vs. new estimates clearly. This feeds directly into the updated price target.
+  </Step>
+  <Step title="Phase 4: Chart Generation (1-2 hours)">
+    Create 8-12 charts covering quarterly revenue and EPS progression, margin trends, revenue by segment/geography, beat/miss history, estimate revisions, and valuation. Charts make the report scannable and highlight trends at a glance.
+  </Step>
+  <Step title="Phase 5: Report Assembly (2-3 hours)">
+    Write the 8-12 page DOCX report following the institutional structure: Page 1 summary with rating and price target, Pages 2-3 detailed results, Pages 4-5 metrics and guidance, Pages 6-7 thesis update, Pages 8-10 valuation, and a complete sources section with clickable hyperlinks.
+  </Step>
+  <Step title="Phase 6: Quality Check">
+    Verify all data is current, beat/miss is quantified with specific numbers, all charts are embedded, every figure has a source citation, and the report meets the 8-12 page / 3,000-5,000 word standard.
+  </Step>
+</Steps>
+
+<Warning>
+  **CRITICAL: Training data is outdated.** Before starting, complete these 4 steps:
+  1. Check today's date
+  2. Search for "[Company] latest earnings results"
+  3. Verify the earnings release is within the last 3 months
+  4. Verify the transcript date matches the release date
+</Warning>
+
+## Report Specifications
+
+| Attribute | Value |
+|-----------|-------|
+| **Length** | 8-12 pages |
+| **Word Count** | 3,000-5,000 words |
+| **Tables** | 1-3 summary tables (NOT comprehensive) |
+| **Charts** | 8-12 embedded charts |
+| **Turnaround** | 1-2 days (within 24-48 hours of earnings) |
+| **Audience** | Clients already familiar with the company |
+| **Focus** | What is NEW -- beat/miss, updated estimates, thesis impact |
+| **Font** | Times New Roman throughout (unless specified otherwise) |
+
+<Warning>
+  **MANDATORY**: Properly cite all data with specific sources and clickable hyperlinks. Every figure and table must include a source citation with a clickable link. The sources section must include the earnings release, 10-Q filing (EDGAR link), earnings call transcript, investor presentation, and consensus estimates source with dates.
+</Warning>
+
+## Earnings Update vs. Initiation Report
+
+| Aspect | Earnings Update | Initiation Report |
+|--------|----------------|-------------------|
+| **Length** | 8-12 pages | 30-50 pages |
+| **Words** | 3,000-5,000 | 10,000-15,000 |
+| **Tables** | 1-3 summary | 12-20 comprehensive |
+| **Figures** | 8-12 | 25-35 |
+| **Turnaround** | 1-2 days | 3-6 weeks |
+| **Scope** | Quarterly results | Complete company |
+| **Focus** | What is NEW | Everything |
+| **Company Background** | Brief mention | 6-10 pages |
+| **XLS Model** | Optional | Required |
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install equity-research@financial-services-plugins
+```
+
+**Customizing for your firm's template:**
+
+If your firm has specific formatting requirements (custom fonts, header styles, disclaimer text), edit the SKILL.md file in your local skills directory:
+
+```bash
+# Find and edit the skill file
+open ~/.claude/skills/equity-research/earnings-analysis.md
+```
+
+**Connecting to your data sources:**
+
+To use your firm's Bloomberg Terminal or FactSet data, configure the MCP server in your project's `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "bloomberg": {
+      "command": "bloomberg-mcp-server",
+      "args": ["--api-key", "YOUR_KEY"]
+    }
+  }
+}
+```
+
+**Using your firm's PPT/DOCX template:**
+
+To teach Claude your report layout, use `/ppt-template` to capture your firm's specific styling, then reference it in the earnings-analysis skill.
+
+## Best Practices
+
+- **Lead with the headline**: The first sentence should tell the reader whether this was a beat or miss and the magnitude. Do not bury the lead.
+- **Quantify everything**: "Revenue beat by $120M or 3%" is useful. "Revenue was strong" is not.
+- **Separate signal from noise**: One-time items, FX impacts, and accounting changes are noise. Organic growth, margin trends, and market share shifts are signal.
+- **Show old vs. new estimates clearly**: After updating your model, present a clean table showing prior estimates, new estimates, and the change with explanation.
+- **Cite every number**: Institutional investors need to verify claims. Every figure should trace to a specific source document.
+- **Publish fast**: An earnings update published 3 days after the report is worthless. Aim for same-day or next-morning publication.
+
+## Dependencies
+
+**Required:**
+- Python (matplotlib, pandas, seaborn) for chart generation
+- DOCX skill for report creation
+
+**Optional:**
+- XLS skill for model updates (not required for earnings updates)

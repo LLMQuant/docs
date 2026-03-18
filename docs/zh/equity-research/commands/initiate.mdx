@@ -1,0 +1,67 @@
+---
+title: "启动覆盖（Initiating Coverage）命令"
+description: "Finance 101：什么是'启动覆盖'？为什么这是卖方研究的重要里程碑"
+---
+
+# 启动覆盖命令
+
+## 什么是"启动覆盖"？
+
+启动覆盖（Initiating Coverage）是卖方研究中最重要的里程碑之一。当一位分析师决定正式开始跟踪（Cover）一家公司时，他/她需要产出一份 30-50 页的综合研究报告——首次覆盖报告（Initiating Coverage Report，简称 IC Report）。这份报告相当于分析师对这家公司的"全面体检"，涵盖商业模式分析、竞争格局、财务建模、估值分析，最终给出投资评级（Buy/Hold/Sell）和目标价。
+
+为什么这是卖方研究的重要里程碑？因为一旦启动覆盖，分析师就承担了持续跟踪这家公司的责任——每个季度都要发布盈利更新报告，每次重大事件都要发表观点，公司管理层也会开始与分析师建立关系。对于投资银行来说，覆盖一家公司也意味着可以参与该公司未来的股权融资（IPO、增发）和并购交易。在高盛、摩根士丹利等顶级投行，启动一个新的覆盖需要经过严格的内部审批流程。
+
+**使用方式：** `/equity-research:initiate [公司股票代码]`
+
+## 五步任务结构
+
+<Note>
+  本命令采用**单任务模式**。首次覆盖报告分为五个独立任务依次完成，每个任务需要单独执行并审核输出。
+</Note>
+
+<Steps>
+  <Step title="任务 1：公司研究（Company Research）">
+    研究公司业务、管理层、竞争定位、行业情况及风险因素。
+
+    **输出：** 6,000-8,000 字的公司研究文档
+  </Step>
+  <Step title="任务 2：财务建模（Financial Modeling）">
+    提取历史财务数据，构建包含预测和情景分析的综合 Excel 财务模型。
+
+    **输出：** 含 6 个工作表的 Excel 财务模型
+  </Step>
+  <Step title="任务 3：估值分析（Valuation Analysis）">
+    运用 DCF（折现现金流）、可比公司分析（Comps）及先例交易法（Precedent Transactions）进行全面估值。
+
+    **输出：** 含目标价（Target Price）和评级（Rating）的估值分析（4-6 页）
+  </Step>
+  <Step title="任务 4：图表生成（Chart Generation）">
+    生成 25-35 张专业金融图表，用于报告配图。
+
+    **输出：** 25-35 张 PNG/JPG 格式图表（300 DPI）
+  </Step>
+  <Step title="任务 5：报告组装（Report Assembly）">
+    撰写并组装最终的综合 DOCX 报告。
+
+    **输出：** 30-50 页、10,000-15,000 字的完整首次覆盖报告
+  </Step>
+</Steps>
+
+## 使用示例
+
+```bash
+# 执行单个任务
+/equity-research:initiate TSLA --task 1
+
+# 完整报告需要 5 个独立请求依次完成
+```
+
+## 输出自定义
+
+```bash
+# 指定目标读者
+/equity-research:initiate NVDA --audience "growth-focused hedge funds"
+
+# 指定重点分析方向
+/equity-research:initiate MSFT --focus "AI monetization potential"
+```

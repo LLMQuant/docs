@@ -1,0 +1,86 @@
+---
+title: "Financial Plan"
+description: "Build or update a comprehensive financial plan covering retirement projections, education funding, estate planning, and cash flow analysis"
+---
+
+## What is Financial Planning?
+
+Financial planning is the discipline of mapping a person's or family's complete financial picture -- income, expenses, assets, liabilities, insurance, taxes, and goals -- into a forward-looking strategy with quantified projections and actionable recommendations. It is the most comprehensive service a wealth manager provides, going far beyond investment management to address how all financial decisions interact.
+
+A financial plan typically covers five core areas: (1) **cash flow and budgeting** -- understanding current income and spending patterns, (2) **retirement planning** -- projecting whether current savings and investment strategies will fund retirement at the desired standard of living, (3) **education funding** -- planning for children's or grandchildren's education costs, (4) **estate planning** -- structuring wealth transfer to minimize taxes and achieve legacy goals, and (5) **risk management** -- ensuring adequate insurance coverage for life, disability, long-term care, and liability risks.
+
+The plan is not a static document -- it is a living tool that should be updated annually or whenever major life events occur (job change, marriage, birth, inheritance, health event, home purchase).
+
+## Why It Matters
+
+Without a financial plan, most people either save too little (risking a shortfall in retirement) or save too much (sacrificing current quality of life unnecessarily). A well-constructed plan provides confidence and clarity. It answers specific questions with specific numbers: "You can retire at 62 with 89% probability of not running out of money" is far more actionable than "you're doing fine."
+
+Financial planning is also the primary driver of client retention and AUM growth in wealth management. Clients with plans are more likely to consolidate assets with their advisor, follow recommendations, and stay through market volatility.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Monte Carlo Simulation** | A method that runs thousands of possible market scenarios to calculate the probability that a plan succeeds (client does not run out of money) |
+| **Probability of Success** | The percentage of Monte Carlo scenarios where the client's money lasts through their assumed lifespan (target: >85%) |
+| **Withdrawal Rate** | Annual spending from the portfolio as a percentage of total value; the classic "4% rule" suggests 4% is sustainable over a 30-year retirement |
+| **Required Minimum Distribution (RMD)** | Mandatory annual withdrawals from tax-deferred retirement accounts starting at age 73 (as of current law) |
+| **Roth Conversion** | Moving money from a traditional IRA to a Roth IRA, paying taxes now for tax-free growth and withdrawals later |
+| **529 Plan** | A tax-advantaged savings account specifically for education expenses |
+| **Estate Tax Exemption** | The amount of wealth that can be transferred tax-free at death (currently $13.99M per person in 2025) |
+
+## How It Works
+
+<Steps>
+  <Step title="Gather Client Profile">
+    Collect: demographics (ages, dependents, life expectancy assumptions), employment (income, expected raises, retirement age), all accounts with balances and allocations, income sources (salary, bonuses, rental, Social Security, pensions), expenses (current annual spending, expected changes), liabilities (mortgage, loans, debt), insurance (life, disability, LTC, health), and estate documents (wills, trusts, beneficiaries, gifting strategy).
+  </Step>
+  <Step title="Build Cash Flow Projections">
+    Create annual projections from current age through life expectancy, modeling gross income, taxes, living expenses, savings, and net cash flow. Include inflation (typically 2.5-3%), tax rates (marginal and effective), and savings allocation (pre-tax, Roth, taxable).
+  </Step>
+  <Step title="Run Retirement Projections">
+    Model the accumulation phase (current portfolio + contributions + growth) and distribution phase (spending - Social Security - pensions = required portfolio withdrawals). Run Monte Carlo simulation to calculate probability of success at various spending levels.
+  </Step>
+  <Step title="Goal-Specific Analysis">
+    **Education:** Children's ages, target college start, current 529 balances, target funding level, required monthly savings. **Estate:** Current estate value, tax exposure, trust structures, gifting strategy, charitable plans. **Risk Management:** Life insurance needs, disability coverage, long-term care planning, umbrella liability.
+  </Step>
+  <Step title="Scenario Modeling">
+    Run key scenarios: base case, retire 2 years early, 20% market drop in Year 1, higher spending (+20%), one spouse lives to 95, and long-term care event. Compare probability of success and portfolio at age 90 across all scenarios.
+  </Step>
+  <Step title="Recommendations and Output">
+    Prioritized action items: savings rate changes, allocation adjustments, tax optimization (Roth conversions, TLH, asset location), insurance gaps, estate document updates, and beneficiary review. Output as financial plan document (15-25 pages), cash flow spreadsheet, retirement charts, and scenario comparison table.
+  </Step>
+</Steps>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install wealth-management@financial-services-plugins
+```
+
+Customize for your practice:
+
+```markdown
+## Default Assumptions
+- Inflation: 2.5%
+- Equity return: 7.0% nominal
+- Fixed income return: 4.0% nominal
+- Social Security COLA: 2.0%
+- Life expectancy: 92 (plan to 95 for safety)
+- Tax rates: [your default assumptions]
+
+## Planning Software Integration
+- Connect to [MoneyGuidePro / eMoney / RightCapital] for automated data import
+- Use firm's standard Monte Carlo methodology
+```
+
+## Best Practices
+
+<Tip>
+Be conservative with return assumptions -- overestimating returns gives false confidence. Social Security timing is a major lever -- model start ages of 62, 67, and 70.
+</Tip>
+
+- Financial plans are living documents -- review and update annually or after major life events
+- Tax planning is as important as investment returns -- model tax implications of every recommendation
+- Always stress-test the plan -- if it only works in the base case, it needs adjustments
+- Compliance: ensure recommendations align with suitability/fiduciary standards

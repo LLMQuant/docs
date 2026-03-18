@@ -1,0 +1,41 @@
+---
+title: "模型更新（Model Update）命令"
+description: "Finance 101：新数据发布后如何更新财务模型"
+---
+
+# 模型更新命令
+
+## 什么是模型更新？
+
+财务模型（Financial Model）是股票研究分析师最核心的工作工具之一——一个包含历史财务数据和未来预测的 Excel 电子表格。模型不是一次建好就不管了，每当有新的信息出现，分析师就需要更新模型。最常见的触发场景是季度财报发布：公司报告了实际业绩数字，分析师需要将实际数据录入模型，对比之前的预测，然后调整未来的预测。
+
+模型更新看似简单，实则需要严谨的判断力。假设一家公司本季度利润率超出预期 200 个基点（Basis Points, bps），分析师需要判断：这是一次性因素（如原材料价格波动），还是可持续的结构性改善？答案直接影响未来的预测和目标价。一个不仔细的模型更新可能导致错误的投资建议。
+
+**使用方式：** `/equity-research:model-update [公司股票代码]`
+
+## 命令工作流程
+
+加载 `model-update` 技能，录入最新盈利数据、管理层指引（Guidance）或修订假设。
+
+若已提供股票代码，直接使用；否则询问用户需要更新的模型及具体变化内容。
+
+## 更新触发场景
+
+- **财报发布（Earnings Release）**：录入新的季度实际数据
+- **指引变化（Guidance Change）**：公司更新了前瞻性业务展望
+- **预测修订（Estimate Revision）**：基于新信息修订分析师假设
+- **宏观更新**：利率、汇率、大宗商品价格发生变化
+- **事件驱动**：并购（M&A）、重组（Restructuring）、新产品、管理层变动
+
+## 输出自定义
+
+```bash
+# 财报后更新
+/equity-research:model-update AAPL --trigger earnings
+
+# 指引变化后更新
+/equity-research:model-update TSLA --trigger guidance-change
+
+# 宏观假设更新
+/equity-research:model-update XOM --trigger macro --detail "oil price assumption change"
+```

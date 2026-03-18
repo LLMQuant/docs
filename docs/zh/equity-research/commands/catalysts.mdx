@@ -1,0 +1,40 @@
+---
+title: "催化剂（Catalyst）追踪命令"
+description: "Finance 101：什么是催化剂？事件驱动投资与催化剂日历"
+---
+
+# 催化剂日历命令
+
+## 什么是催化剂？
+
+在投资领域，催化剂（Catalyst）指的是能够触发股价显著变动的具体事件。一个好的投资论点不仅需要"方向正确"，还需要"时机匹配"——如果你的论点是对的但没有催化剂，股价可能长期不动，资金被锁住的机会成本会吞噬回报。这就是为什么华尔街流行一句话："Being early is the same as being wrong"（太早和判断错误是一样的）。
+
+常见的催化剂包括：季度财报发布（Earnings Release）、管理层指引更新（Guidance Update）、产品发布、FDA 药物审批、并购公告、分析师评级变动、行业会议演讲、宏观经济数据发布（如美联储利率决议、非农就业数据）等。催化剂日历（Catalyst Calendar）是分析师用来追踪这些事件的工具，帮助提前布局仓位、管理事件风险。
+
+**使用方式：** `/equity-research:catalysts [时间范围，例如"未来 2 周"]`
+
+## 命令工作流程
+
+加载 `catalyst-calendar` 技能，构建或查看覆盖标的的近期催化剂日历。
+
+若已提供时间范围，直接使用；否则默认覆盖未来 2 周。
+
+## 可追踪的催化剂类型
+
+- **财报与财务事件**：季报日期（Earnings Date）、股东年会（AGM）、投资者日（Investor Day）
+- **公司事件**：产品发布、FDA 审批/监管决定、并购里程碑（M&A Milestones）、管理层变动
+- **行业事件**：重要会议（Conferences）、行业数据发布
+- **宏观事件**：美联储会议（FOMC）、就业报告（NFP）、CPI、GDP 等
+
+## 输出自定义
+
+```bash
+# 默认未来 2 周
+/equity-research:catalysts
+
+# 指定时间范围
+/equity-research:catalysts "next month"
+
+# 指定覆盖标的
+/equity-research:catalysts --tickers "AAPL,MSFT,GOOGL" --range "2 weeks"
+```

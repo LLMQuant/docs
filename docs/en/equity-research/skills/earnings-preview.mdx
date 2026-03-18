@@ -1,0 +1,115 @@
+---
+title: "earnings-preview"
+description: "Build pre-earnings analysis with estimate models, scenario frameworks, and key metrics to watch before a company reports"
+---
+
+## What is a Pre-Earnings Preview?
+
+A **pre-earnings preview** is a research note published before a company reports its quarterly results. Its purpose is to frame expectations: what does the market expect, what are the key metrics to watch, and what scenarios could play out for the stock? This is essential preparation for both the analyst (who needs to react quickly once results drop) and the portfolio manager (who needs to decide whether to adjust positioning ahead of the event).
+
+The core insight behind earnings previews is that **stock price reactions are driven by surprise, not absolute performance**. A company can report 20% revenue growth and see its stock fall if the market expected 25%. Conversely, a company in decline can rally if results are "less bad" than feared. Understanding the consensus expectation -- and where it might be wrong -- is the key to anticipating the stock's reaction.
+
+Earnings previews are published 1-5 days before a company reports. At sell-side firms like Goldman Sachs or Barclays, they are distributed to institutional clients. At buy-side firms like Citadel or Millennium, they are prepared internally to inform portfolio positioning.
+
+## Why It Matters
+
+Earnings events are the most concentrated sources of stock volatility. On average, a stock moves 5-8% on earnings day -- more than in any normal trading week. For options traders, the "implied move" priced into options tells you exactly how much movement the market expects. If your analysis suggests the actual move will be larger or smaller, there is a trading opportunity.
+
+**Who uses earnings previews:**
+- **Portfolio managers** deciding whether to add, reduce, or hedge ahead of the report
+- **Options traders** evaluating whether implied volatility is fairly priced
+- **Sales teams** preparing talking points for client calls during earnings week
+- **The analyst** preparing their own reaction framework so they can publish quickly after results
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Consensus Estimates** | Average of all sell-side analysts' forecasts, aggregated by Bloomberg/FactSet |
+| **Whisper Number** | Unofficial buy-side expectation that may differ from published consensus |
+| **Options-Implied Move** | The stock price swing the options market is pricing in for the earnings event |
+| **Guidance** | Management's own forecast, which may differ from consensus |
+| **Buy-side Survey** | Informal polls of institutional investors on their expectations |
+| **Beat Rate** | Historical percentage of quarters where the company has beaten consensus |
+| **Pre-announce** | When a company discloses results (positive or negative) ahead of the scheduled date |
+
+## How It Works
+
+<Steps>
+  <Step title="Step 1: Gather Context">
+    Identify the company, reporting quarter, and earnings date/time (pre-market vs. after-hours). Pull consensus estimates via web search for revenue, EPS, and key segment metrics. Review the prior quarter's earnings call for guidance or commentary that set current expectations.
+  </Step>
+  <Step title="Step 2: Build the Key Metrics Framework">
+    Identify the 3-5 metrics that will determine the stock's reaction, ranked by importance. These vary by sector: for SaaS companies, net retention and RPO matter most; for retailers, same-store sales and inventory levels; for banks, net interest margin and credit quality. Financial metrics (revenue, EPS, margins) always matter, but the **operational metrics** are often what drive the surprise.
+  </Step>
+  <Step title="Step 3: Build Scenario Analysis">
+    Construct bull/base/bear scenarios with specific revenue and EPS ranges, the key driver for each scenario, and the expected stock price reaction. Use historical context -- how has the stock moved on similar beats or misses in prior quarters?
+  </Step>
+  <Step title="Step 4: Create the Catalyst Checklist">
+    Identify the 3-5 specific things that will determine the stock's post-earnings direction. For example: "Guidance for next quarter above $X would signal demand acceleration" or "If gross margin falls below X%, it confirms pricing pressure." This is the most actionable part of the preview.
+  </Step>
+  <Step title="Step 5: Produce the One-Page Output">
+    Compile into a single-page preview: company/quarter/date, consensus estimates table, key metrics to watch (ranked), bull/base/bear scenario table, catalyst checklist, and trading setup (recent stock performance, implied move).
+  </Step>
+</Steps>
+
+**Sector-Specific Operational Metrics:**
+
+<Accordion title="Tech / SaaS">
+  ARR, net retention, RPO, customer count, net new ARR, gross margin
+</Accordion>
+
+<Accordion title="Retail">
+  Same-store sales, traffic, basket size, inventory levels, e-commerce penetration
+</Accordion>
+
+<Accordion title="Industrials">
+  Backlog, book-to-bill ratio, price vs. volume growth, capacity utilization
+</Accordion>
+
+<Accordion title="Financials">
+  Net interest margin, credit quality (NPLs, charge-offs), loan growth, fee income
+</Accordion>
+
+<Accordion title="Healthcare">
+  Scripts, patient volumes, pipeline updates, reimbursement rate changes
+</Accordion>
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install equity-research@financial-services-plugins
+```
+
+**Customizing for your firm:**
+
+If your firm has a specific preview template or requires additional sections (e.g., options analysis, ownership data), edit the skill file:
+
+```bash
+open ~/.claude/skills/equity-research/earnings-preview.md
+```
+
+**Connecting to live data:**
+
+To pull real-time consensus estimates and options-implied moves, configure your data provider in `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "factset": {
+      "command": "factset-mcp-server",
+      "args": ["--credentials", "path/to/creds.json"]
+    }
+  }
+}
+```
+
+## Best Practices
+
+- **Note the source and date of estimates**: Consensus estimates change daily during earnings week. Always timestamp which consensus you used.
+- **Include the options-implied move**: This tells you what the market expects. If you think the actual move will be 10% but options imply 5%, that is a meaningful insight.
+- **Study historical reactions**: Search for "[company] earnings reaction history" to calibrate expectations. Some companies consistently beat-and-raise; others beat on revenue but miss on margins.
+- **Distinguish consensus from buy-side expectations**: Published consensus and what large investors actually expect can diverge significantly. If available, include buy-side survey data.
+- **Flag pre-announce risk**: Some companies have a history of pre-announcing. Track this pattern.
+- **Time your publication**: If writing early (6am), note that pre-market moves may change by open.

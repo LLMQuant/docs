@@ -1,0 +1,54 @@
+---
+title: "Equity Research Analysis"
+description: "Generate comprehensive equity research snapshots combining analyst consensus estimates, company fundamentals, historical prices, and macroeconomic context"
+---
+
+## What is Equity Research?
+
+Equity research is the systematic analysis of publicly traded companies to determine whether their stocks are attractively valued. It combines **quantitative analysis** (financial statements, valuation ratios, growth rates) with **qualitative assessment** (competitive positioning, management quality, industry trends) to form an investment view.
+
+The backbone of institutional equity research is **IBES consensus estimates** -- the aggregated forecasts of sell-side analysts who cover a company. When a company reports earnings, the stock moves based on results versus these consensus expectations, not absolute performance. A company earning $2.00 EPS when consensus expected $1.80 will see its stock rise (an "earnings beat"); the same $2.00 when consensus expected $2.20 will see a decline (an "earnings miss").
+
+Fundamental analysis examines the company's financial health through its income statement (revenue growth, margins), balance sheet (leverage, working capital efficiency), and cash flow statement (free cash flow generation, capital allocation). Valuation metrics like P/E (price-to-earnings), EV/EBITDA, and PEG ratio help determine whether the current stock price reflects the company's intrinsic value.
+
+## Why It Matters
+
+Equity research is the foundation of stock selection at every investment institution. Buy-side analysts at mutual funds, hedge funds, and pension funds rely on their own research (supplemented by sell-side reports) to decide where to allocate billions of dollars. The key question in any equity research note is: "Where might consensus be wrong?" -- because that is where the opportunity lies.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **IBES Consensus** | The average (mean or median) of all sell-side analyst forecasts for a company's EPS, revenue, EBITDA, and dividends |
+| **Estimate Dispersion** | How much analysts disagree -- wide dispersion signals uncertainty and potential for surprise |
+| **Forward P/E** | Current stock price divided by consensus EPS estimate for the next 12 months -- the most common valuation metric |
+| **EV/EBITDA** | Enterprise value divided by EBITDA -- a leverage-neutral valuation metric useful for comparing companies with different capital structures |
+| **Earnings Revision** | When analysts raise or lower their estimates -- an important signal of changing sentiment |
+| **Beta** | A measure of how much a stock moves relative to the broad market; beta >1 means more volatile than the market |
+
+## How It Works
+
+<Steps>
+  <Step title="Consensus Snapshot">Call `qa_ibes_consensus` for FY1 and FY2 estimates (EPS, Revenue, EBITDA, DPS). Note analyst count and dispersion.</Step>
+  <Step title="Historical Fundamentals">Call `qa_company_fundamentals` for 3-5 fiscal years. Extract revenue growth, margins, leverage, returns (ROE, ROIC).</Step>
+  <Step title="Price Performance">Call `qa_historical_equity_price` for 1Y. Compute YTD return, 52-week range position, beta.</Step>
+  <Step title="Recent Price Detail">Call `tscc_historical_pricing_summaries` for 3M daily data. Assess volume trends and momentum.</Step>
+  <Step title="Macro Context">Call `qa_macroeconomic` for GDP, CPI, policy rate. Summarize macro tailwinds/headwinds.</Step>
+  <Step title="Synthesize">Combine into a research note with consensus tables, financials summary, valuation metrics (forward P/E from price / consensus EPS), and investment thesis.</Step>
+</Steps>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install lseg@financial-services-plugins
+```
+
+Customize by adding your firm's valuation frameworks, sector-specific metrics, or proprietary screening criteria.
+
+## Best Practices
+
+- Every piece of data must connect to an investment thesis -- do not just present numbers
+- Focus on where consensus might be wrong -- that is where alpha comes from
+- Use both absolute and relative valuation (vs. sector peers and vs. own history)
+- Dispersion is as informative as the consensus itself -- high dispersion means high uncertainty
+- Always include upcoming catalysts (earnings dates, product launches, regulatory events)

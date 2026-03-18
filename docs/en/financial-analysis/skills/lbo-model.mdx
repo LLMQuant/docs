@@ -1,0 +1,147 @@
+---
+title: "LBO Model Skill"
+description: "Learn leveraged buyouts from scratch -- what an LBO is, how debt creates returns, the LBO math (entry, operations, exit), IRR/MOIC, and how to build institutional-quality LBO models."
+---
+
+# LBO Model Skill
+
+## What is a Leveraged Buyout?
+
+A leveraged buyout (LBO) is a transaction where a private equity firm acquires a company using a combination of equity (the PE firm's own money) and a significant amount of debt (borrowed money). The word "leveraged" refers to the use of debt as a lever to amplify returns -- just as a physical lever lets you move a heavy object with less force, financial leverage lets you control a large asset with a relatively small equity investment.
+
+Here is a simplified example: Imagine you buy a house for $500,000. You put down $100,000 (20%) and borrow $400,000 (80%). Five years later, you sell the house for $700,000. After repaying the $400,000 loan, you have $300,000 -- a 3x return on your original $100,000 investment. If you had paid all cash ($500,000), you would have made $200,000 -- only a 1.4x return. The debt amplified your returns because you controlled a $500,000 asset with only $100,000 of your own money.
+
+LBOs work the same way at a corporate scale. A PE firm might buy a $1 billion company with $400M of equity and $600M of debt. Over 5 years, the company uses its cash flows to pay down the debt. At exit, the company might sell for $1.5 billion. After repaying the remaining debt (say $300M after paydowns), the PE firm receives $1.2 billion on its $400M investment -- a 3x return.
+
+The LBO model is the analytical tool that evaluates whether this math works for a specific deal. It projects the company's cash flows, models the debt paydown, and calculates the expected returns (IRR and MOIC) under various scenarios.
+
+## Why It Matters
+
+LBO analysis is central to private equity but extends well beyond PE firms:
+
+- **PE firms** use LBO models to evaluate every potential acquisition. The model determines the maximum price they can pay while still achieving their target returns (typically 20%+ IRR).
+- **Investment bankers** build LBO models for sell-side advisory to understand what PE firms would be willing to pay, and for buy-side advisory to help PE clients structure deals.
+- **Leveraged finance teams** use LBO models to evaluate creditworthiness and structure the debt packages that fund these transactions.
+- **Corporate development teams** use LBO analysis to understand whether a PE firm might bid on a division they are considering divesting.
+
+If you do LBO analysis poorly, you might overpay for an acquisition (destroying value for your LPs), or you might structure debt incorrectly (creating financial distress for the portfolio company).
+
+## Key Concepts
+
+| Term | Definition | Why It Matters |
+|------|-----------|---------------|
+| **IRR** | Internal Rate of Return. The annualized return on the equity investment, accounting for the timing of cash flows. | The primary return metric PE firms use. A deal needs to clear the firm's hurdle rate (typically 20%+) to proceed. |
+| **MOIC** | Multiple of Invested Capital. Total proceeds divided by total equity invested. A 3.0x MOIC means you tripled your money. | Simpler than IRR -- does not account for timing. A 3.0x MOIC over 3 years is much better than 3.0x over 10 years. |
+| **Sources & Uses** | The financing structure of the transaction. Sources = where the money comes from (equity + debt). Uses = where the money goes (purchase price + fees). Sources must equal Uses. | The foundation of the LBO model. Getting this wrong means everything downstream is wrong. |
+| **Entry Multiple** | The EV/EBITDA multiple at which the company is acquired. Entry EV = Entry Multiple x LTM EBITDA. | Determines the purchase price. Lower entry multiples mean more potential upside. |
+| **Exit Multiple** | The EV/EBITDA multiple at which the company is sold at the end of the hold period. | The single biggest driver of returns in most LBOs. Even 0.5x of multiple expansion can add 5%+ to IRR. |
+| **Leverage** | Total Debt / EBITDA. Typical range: 4x-6x for most LBOs. | Higher leverage amplifies returns but also increases risk. Too much debt can cause financial distress. |
+| **Cash Sweep** | Excess cash flow used to pay down debt, following a priority waterfall (senior debt first). | Debt paydown is one of the three sources of LBO returns (along with EBITDA growth and multiple expansion). |
+| **Debt Tranches** | Different layers of debt with different seniority, rates, and terms (Senior Secured, Senior Unsecured, Mezzanine). | Senior debt is cheaper but has tighter covenants. Subordinated debt is more expensive but more flexible. |
+
+## How It Works
+
+**Triggers when:** completing LBO model templates, deal materials requiring LBO analysis, or investment committee presentations for PE acquisitions.
+
+### The Three Sources of LBO Returns
+
+Understanding this framework is essential. PE returns come from three sources:
+
+1. **EBITDA Growth** -- Growing the company's earnings through revenue growth, margin improvement, or cost cuts.
+2. **Debt Paydown** -- Using the company's cash flows to pay down debt, increasing the equity owner's share of enterprise value.
+3. **Multiple Expansion** -- Selling the company at a higher EV/EBITDA multiple than you bought it at (e.g., buy at 8x, sell at 10x).
+
+The best deals have all three working. The riskiest deals depend primarily on multiple expansion (which you cannot control).
+
+### Model Structure
+
+<Accordion title="Sources & Uses">
+  The transaction financing structure. Sources must equal Uses -- this is the fundamental balancing equation.
+
+  - **Sources:** Equity contribution, Senior Secured, Senior Unsecured, Mezz/Sub debt
+  - **Uses:** Equity purchase price, transaction fees, financing fees, balance sheet cash
+
+  One item is always the "plug" (balancing figure) -- typically equity contribution (how much the PE firm needs to write the check for).
+</Accordion>
+
+<Accordion title="Operating Model / Projections">
+  Revenue build, cost structure, and EBITDA through the projection period (typically 5 years).
+
+  - Revenue growth by year (Bear/Base/Bull scenarios)
+  - Gross margin and EBITDA margin progression
+  - D&A schedule linked to PP&E
+  - Working capital assumptions
+</Accordion>
+
+<Accordion title="Debt Schedule">
+  Beginning and ending balances for each debt tranche, interest calculations, and cash sweep mechanics.
+
+  - Interest calculated on beginning balances (to avoid circularity)
+  - Cash sweep respects payment priority waterfall
+  - Balances cannot go negative (MAX/MIN functions)
+</Accordion>
+
+<Accordion title="Returns Analysis">
+  Exit valuation, equity proceeds distribution, and IRR/MOIC calculation.
+
+  - Exit EV = Exit EBITDA x Exit Multiple
+  - Equity proceeds = Exit EV - Net Debt at exit
+  - IRR and MOIC calculated on sponsor cash flows
+  - Sensitivity tables: IRR/MOIC across entry multiple vs. exit multiple (5x5 or 7x7 grids)
+</Accordion>
+
+### Verification Checklist
+
+- Sources = Uses (balances exactly)
+- Assets = Liabilities + Equity (balance sheet, if included)
+- CF Ending Cash = BS Cash (every period)
+- Interest calculated on beginning balances
+- Debt balances cannot go negative
+- IRR cash flow signs are correct (investment = negative, proceeds = positive)
+- Sensitivity table center cell = base case IRR/MOIC
+- All hardcoded inputs in blue, formulas in black
+
+## How to Add to Your Local Context
+
+<Steps>
+  <Step title="Install the Plugin">
+    ```bash
+    claude plugin install financial-analysis@financial-services-plugins
+    ```
+  </Step>
+  <Step title="Set Debt Structure Defaults">
+    Edit `skills/lbo-model/SKILL.md`:
+
+    ```markdown
+    ## Firm-Specific LBO Conventions
+    ### Debt Structure Defaults
+    - Senior Secured: 4.0x EBITDA at SOFR + 350bps
+    - Subordinated: 1.5x EBITDA at 8.5% fixed
+    - Never model mezzanine above 2.0x without explicit approval
+
+    ### Returns Thresholds
+    - Minimum target IRR: 20% gross
+    - Target MOIC: 2.5x or higher
+    - Flag deals where > 50% of returns come from multiple expansion
+    ```
+  </Step>
+  <Step title="Add Template Preferences">
+    If your firm has a standard LBO template:
+
+    ```markdown
+    ## Template
+    - Always use our standard LBO template (stored in Egnyte at /templates/LBO_Template_v4.xlsx)
+    - Template uses positive convention for revenues and EBITDA
+    - Cash flow items follow IB standard sign convention
+    ```
+  </Step>
+</Steps>
+
+## Common Pitfalls
+
+- **Circular references from interest** -- Interest depends on debt balance, which depends on cash flow, which depends on interest. Break the circle by calculating interest on beginning balances, not average balances.
+- **Wrong cash flow signs for IRR** -- The initial investment must be negative, exit proceeds must be positive. Reversed signs produce nonsensical IRR.
+- **Exit multiple applied to wrong EBITDA** -- Some models use LTM exit EBITDA, others use NTM. Be explicit about which convention you are using.
+- **Ignoring management rollover** -- If management rolls over equity, it dilutes the sponsor's returns. This must be modeled.
+- **Transaction fees missing from Uses** -- Advisory fees, financing fees, and legal costs reduce day-1 equity and must be included.
+- **Debt paydown exceeding available cash** -- Use MAX(0, ...) functions to prevent debt balances from going negative.

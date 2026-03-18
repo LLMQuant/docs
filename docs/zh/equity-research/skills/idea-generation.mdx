@@ -1,0 +1,102 @@
+---
+title: "投资想法生成（Idea Generation）技能"
+description: "Finance 101：如何系统性地筛选新投资想法——价值、成长、质量、做空等多种策略"
+---
+
+# 想法生成技能
+
+## 什么是投资想法生成？
+
+投资想法生成（Idea Generation）是投资研究流程的起点——在数千只可投资的股票中，如何系统性地找到值得深入研究的候选标的？这个过程本质上是一个"漏斗"（Funnel）：从广泛的筛选（Screening）开始，逐步缩小范围，最终产出 5-10 个高质量的投资想法，每个想法都附有初步的论点和值得进一步研究的理由。
+
+在专业投资机构中，想法生成有两种主要路径。第一种是**量化筛选（Quantitative Screening）**：通过设定财务指标条件（如市盈率 < 15x、自由现金流收益率 > 5%、收入增长 > 20%）来过滤股票池。第二种是**主题研究（Thematic Research）**：识别一个宏观或行业趋势（如 AI 基础设施建设、人口老龄化、供应链回流），然后分析哪些公司最有可能从中受益。
+
+最好的投资想法往往出现在两种方法的交叉点上。例如，通过主题研究发现"AI 基础设施支出加速"的趋势，然后通过量化筛选找到那些既是 AI 受益者、又因临时利空而估值处于历史低位的公司——这就是经典的"以价值价格买入质量资产"（Quality at a Value Price）。
+
+## 为什么重要
+
+- **对冲基金分析师**：每周需要向投资委员会提交新的投资想法，系统性的筛选方法论至关重要
+- **买方研究总监（Director of Research）**：需要评估团队产出的想法质量，追踪哪些筛选方法历史命中率最高
+- **独立投资者**：避免仅依赖新闻或"小道消息"选股，建立纪律化的研究流程
+- **卖方分析师**：通过独特的筛选视角为客户提供差异化的投资观点
+
+## 核心概念
+
+| 中文术语 | 英文术语 | 含义 |
+|---------|---------|------|
+| 量化筛选 | Quantitative Screening | 用财务指标条件过滤股票池 |
+| 主题研究 | Thematic Research | 基于宏观/行业趋势发掘投资机会 |
+| 价值投资 | Value Investing | 寻找被低估的股票 |
+| 成长投资 | Growth Investing | 寻找高增长的股票 |
+| 做空 | Short Selling | 借股卖出，预期价格下跌后买回获利 |
+| 自由现金流收益率 | FCF Yield | 自由现金流除以市值，衡量现金回报 |
+| 错误定价 | Mispricing | 股价偏离公司内在价值 |
+| 二阶受益者 | Second-Order Beneficiary | 非直接但间接从趋势中受益的公司 |
+
+## 工作流程
+
+<Steps>
+  <Step title="定义筛选标准">
+    - **方向**：多方（Long）、空方（Short），或两者兼顾
+    - **市值**：大盘（Large Cap）、中盘（Mid Cap）、小盘（Small Cap）
+    - **行业**：特定行业或跨行业
+    - **风格**：价值（Value）、成长（Growth）、质量（Quality）、特殊情况（Special Situations）
+    - **主题**：任何特定方向（AI、制造业回流、人口老龄化等）
+  </Step>
+  <Step title="量化筛选">
+    根据投资风格运行对应的筛选条件：
+
+    **价值筛选（Value）**：低 P/E、低 EV/EBITDA、高 FCF Yield、内部人士买入
+
+    **成长筛选（Growth）**：收入增长 >15%、利润增长 >20%、收入加速增长
+
+    **质量筛选（Quality）**：连续 5 年收入增长、ROE >15%、低负债率
+
+    **做空筛选（Short）**：收入下滑、利润率压缩、应收账款异常增长、内部人士减持
+
+    **特殊情况（Special Situations）**：近期分拆（Spin-Off）、重组、活跃主义投资者（Activist）参与
+  </Step>
+  <Step title="主题研究">
+    1. 定义论点（如"AI 基础设施支出将持续加速"）
+    2. 绘制价值链（Value Chain）
+    3. 识别纯正受益者 vs. 多元化敞口
+    4. 评估哪些标的已经"Price In"
+    5. 寻找二阶受益者（Second-Order Beneficiaries）
+  </Step>
+  <Step title="想法呈现">
+    每个想法包含：公司名称、方向、一句话论点、关键估值指标、论点支柱、主要风险和建议后续步骤
+  </Step>
+  <Step title="输出成果">
+    5-10 个想法列表，附筛选方法说明和优先级排序
+  </Step>
+</Steps>
+
+## 如何添加到本地环境
+
+```bash
+claude plugin install equity-research@financial-services-plugins
+```
+
+自定义配置：
+
+```bash
+# 设置默认筛选风格
+claude config set equity-research.default-screen-style "quality"
+
+# 设置默认市值范围
+claude config set equity-research.market-cap-range "mid-large"
+
+# 设置默认市场
+claude config set equity-research.market "US"
+```
+
+## 最佳实践
+
+<Tip>
+  - **筛选是起点，不是终点**：通过量化筛选的公司还需要基本面跟进研究
+  - **最好的想法在交叉点**：因临时利空而以价值价格买入的优质公司往往是最佳机会
+  - **避免拥挤的交易（Crowded Trades）**：检查持仓数据和分析师覆盖密度
+  - **逆向想法需要催化剂**：没有催化剂的逆向投资等同于"太早 = 判断错误"
+  - **追踪命中率**：记录哪些筛选方法产生了最好的历史结果
+  - **做空想法需更高确信度**：时机判断更难，风险不对称（上行无限、下行有限）
+</Tip>

@@ -1,0 +1,494 @@
+{
+  "$schema": "https://mintlify.com/docs/mint.json",
+  "name": "Finance Context",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/logo/favicon.svg",
+  "colors": {
+    "primary": "#0D47A1",
+    "light": "#42A5F5",
+    "dark": "#0D47A1",
+    "background": {
+      "dark": "#0A0F1E"
+    }
+  },
+  "theme": "prism",
+  "layout": "sidenav",
+  "sidebar": {
+    "items": "border"
+  },
+  "topbarLinks": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/LLMQuant/finance-context"
+    }
+  ],
+  "topbarCtaButton": {
+    "name": "Get Started",
+    "url": "/en/getting-started"
+  },
+  "tabs": [
+    {
+      "name": "English",
+      "url": "en"
+    },
+    {
+      "name": "中文文档",
+      "url": "zh"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "LLMQuant Community",
+      "icon": "users",
+      "url": "https://llmquant.com"
+    },
+    {
+      "name": "Plugin Marketplace",
+      "icon": "store",
+      "url": "https://claude.com/plugins"
+    },
+    {
+      "name": "MCP Protocol",
+      "icon": "plug",
+      "url": "https://modelcontextprotocol.io"
+    }
+  ],
+  "navigation": [
+    {
+      "group": "Overview",
+      "pages": [
+        "en/introduction",
+        "en/getting-started",
+        "en/mcp-integrations",
+        "en/customization"
+      ]
+    },
+    {
+      "group": "Financial Analysis",
+      "pages": [
+        "en/financial-analysis/overview",
+        {
+          "group": "Commands",
+          "pages": [
+            "en/financial-analysis/commands/dcf",
+            "en/financial-analysis/commands/comps",
+            "en/financial-analysis/commands/lbo",
+            "en/financial-analysis/commands/3-statement-model",
+            "en/financial-analysis/commands/competitive-analysis",
+            "en/financial-analysis/commands/check-deck",
+            "en/financial-analysis/commands/debug-model",
+            "en/financial-analysis/commands/ppt-template"
+          ]
+        },
+        {
+          "group": "Skills",
+          "pages": [
+            "en/financial-analysis/skills/dcf-model",
+            "en/financial-analysis/skills/comps-analysis",
+            "en/financial-analysis/skills/lbo-model",
+            "en/financial-analysis/skills/3-statement-model",
+            "en/financial-analysis/skills/competitive-analysis",
+            "en/financial-analysis/skills/ib-check-deck",
+            "en/financial-analysis/skills/deck-refresh",
+            "en/financial-analysis/skills/audit-xls",
+            "en/financial-analysis/skills/clean-data-xls",
+            "en/financial-analysis/skills/ppt-template-creator"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Equity Research",
+      "pages": [
+        "en/equity-research/overview",
+        {
+          "group": "Commands",
+          "pages": [
+            "en/equity-research/commands/earnings",
+            "en/equity-research/commands/earnings-preview",
+            "en/equity-research/commands/initiate",
+            "en/equity-research/commands/thesis",
+            "en/equity-research/commands/morning-note",
+            "en/equity-research/commands/catalysts",
+            "en/equity-research/commands/screen",
+            "en/equity-research/commands/sector",
+            "en/equity-research/commands/model-update"
+          ]
+        },
+        {
+          "group": "Skills",
+          "pages": [
+            "en/equity-research/skills/earnings-analysis",
+            "en/equity-research/skills/earnings-preview",
+            "en/equity-research/skills/initiating-coverage",
+            "en/equity-research/skills/thesis-tracker",
+            "en/equity-research/skills/morning-note",
+            "en/equity-research/skills/catalyst-calendar",
+            "en/equity-research/skills/idea-generation",
+            "en/equity-research/skills/sector-overview",
+            "en/equity-research/skills/model-update"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Investment Banking",
+      "pages": [
+        "en/investment-banking/overview",
+        {
+          "group": "Commands",
+          "pages": [
+            "en/investment-banking/commands/cim",
+            "en/investment-banking/commands/teaser",
+            "en/investment-banking/commands/process-letter",
+            "en/investment-banking/commands/buyer-list",
+            "en/investment-banking/commands/merger-model",
+            "en/investment-banking/commands/one-pager",
+            "en/investment-banking/commands/deal-tracker"
+          ]
+        },
+        {
+          "group": "Skills",
+          "pages": [
+            "en/investment-banking/skills/cim-builder",
+            "en/investment-banking/skills/teaser",
+            "en/investment-banking/skills/process-letter",
+            "en/investment-banking/skills/buyer-list",
+            "en/investment-banking/skills/merger-model",
+            "en/investment-banking/skills/strip-profile",
+            "en/investment-banking/skills/deal-tracker",
+            "en/investment-banking/skills/pitch-deck",
+            "en/investment-banking/skills/datapack-builder"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Private Equity",
+      "pages": [
+        "en/private-equity/overview",
+        {
+          "group": "Commands",
+          "pages": [
+            "en/private-equity/commands/screen-deal",
+            "en/private-equity/commands/source",
+            "en/private-equity/commands/dd-checklist",
+            "en/private-equity/commands/dd-prep",
+            "en/private-equity/commands/ic-memo",
+            "en/private-equity/commands/returns",
+            "en/private-equity/commands/unit-economics",
+            "en/private-equity/commands/value-creation",
+            "en/private-equity/commands/portfolio",
+            "en/private-equity/commands/ai-readiness"
+          ]
+        },
+        {
+          "group": "Skills",
+          "pages": [
+            "en/private-equity/skills/deal-screening",
+            "en/private-equity/skills/deal-sourcing",
+            "en/private-equity/skills/dd-checklist",
+            "en/private-equity/skills/dd-meeting-prep",
+            "en/private-equity/skills/ic-memo",
+            "en/private-equity/skills/returns-analysis",
+            "en/private-equity/skills/unit-economics",
+            "en/private-equity/skills/value-creation-plan",
+            "en/private-equity/skills/portfolio-monitoring",
+            "en/private-equity/skills/ai-readiness"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Wealth Management",
+      "pages": [
+        "en/wealth-management/overview",
+        {
+          "group": "Commands",
+          "pages": [
+            "en/wealth-management/commands/client-review",
+            "en/wealth-management/commands/financial-plan",
+            "en/wealth-management/commands/rebalance",
+            "en/wealth-management/commands/client-report",
+            "en/wealth-management/commands/proposal",
+            "en/wealth-management/commands/tlh"
+          ]
+        },
+        {
+          "group": "Skills",
+          "pages": [
+            "en/wealth-management/skills/client-review",
+            "en/wealth-management/skills/financial-plan",
+            "en/wealth-management/skills/portfolio-rebalance",
+            "en/wealth-management/skills/client-report",
+            "en/wealth-management/skills/investment-proposal",
+            "en/wealth-management/skills/tax-loss-harvesting"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "LSEG",
+      "pages": [
+        "en/partner-built/lseg/overview",
+        "en/partner-built/lseg/connectors",
+        {
+          "group": "Commands",
+          "pages": [
+            "en/partner-built/lseg/commands/analyze-bond-rv",
+            "en/partner-built/lseg/commands/analyze-fx-carry",
+            "en/partner-built/lseg/commands/research-equity",
+            "en/partner-built/lseg/commands/analyze-swap-curve",
+            "en/partner-built/lseg/commands/analyze-option-vol",
+            "en/partner-built/lseg/commands/review-fi-portfolio",
+            "en/partner-built/lseg/commands/macro-rates",
+            "en/partner-built/lseg/commands/analyze-bond-basis"
+          ]
+        },
+        {
+          "group": "Skills",
+          "pages": [
+            "en/partner-built/lseg/skills/bond-relative-value",
+            "en/partner-built/lseg/skills/fx-carry-trade",
+            "en/partner-built/lseg/skills/equity-research",
+            "en/partner-built/lseg/skills/swap-curve-strategy",
+            "en/partner-built/lseg/skills/option-vol-analysis",
+            "en/partner-built/lseg/skills/fixed-income-portfolio",
+            "en/partner-built/lseg/skills/macro-rates-monitor",
+            "en/partner-built/lseg/skills/bond-futures-basis"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "S&P Global",
+      "pages": [
+        "en/partner-built/spglobal/overview",
+        "en/partner-built/spglobal/skills/earnings-preview-beta",
+        "en/partner-built/spglobal/skills/funding-digest",
+        "en/partner-built/spglobal/skills/tear-sheet"
+      ]
+    },
+    {
+      "group": "概述",
+      "pages": [
+        "zh/introduction",
+        "zh/getting-started",
+        "zh/mcp-integrations",
+        "zh/customization"
+      ]
+    },
+    {
+      "group": "金融分析",
+      "pages": [
+        "zh/financial-analysis/overview",
+        {
+          "group": "命令",
+          "pages": [
+            "zh/financial-analysis/commands/dcf",
+            "zh/financial-analysis/commands/comps",
+            "zh/financial-analysis/commands/lbo",
+            "zh/financial-analysis/commands/3-statement-model",
+            "zh/financial-analysis/commands/competitive-analysis",
+            "zh/financial-analysis/commands/check-deck",
+            "zh/financial-analysis/commands/debug-model",
+            "zh/financial-analysis/commands/ppt-template"
+          ]
+        },
+        {
+          "group": "技能",
+          "pages": [
+            "zh/financial-analysis/skills/dcf-model",
+            "zh/financial-analysis/skills/comps-analysis",
+            "zh/financial-analysis/skills/lbo-model",
+            "zh/financial-analysis/skills/3-statement-model",
+            "zh/financial-analysis/skills/competitive-analysis",
+            "zh/financial-analysis/skills/ib-check-deck",
+            "zh/financial-analysis/skills/deck-refresh",
+            "zh/financial-analysis/skills/audit-xls",
+            "zh/financial-analysis/skills/clean-data-xls",
+            "zh/financial-analysis/skills/ppt-template-creator"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "股票研究",
+      "pages": [
+        "zh/equity-research/overview",
+        {
+          "group": "命令",
+          "pages": [
+            "zh/equity-research/commands/earnings",
+            "zh/equity-research/commands/earnings-preview",
+            "zh/equity-research/commands/initiate",
+            "zh/equity-research/commands/thesis",
+            "zh/equity-research/commands/morning-note",
+            "zh/equity-research/commands/catalysts",
+            "zh/equity-research/commands/screen",
+            "zh/equity-research/commands/sector",
+            "zh/equity-research/commands/model-update"
+          ]
+        },
+        {
+          "group": "技能",
+          "pages": [
+            "zh/equity-research/skills/earnings-analysis",
+            "zh/equity-research/skills/earnings-preview",
+            "zh/equity-research/skills/initiating-coverage",
+            "zh/equity-research/skills/thesis-tracker",
+            "zh/equity-research/skills/morning-note",
+            "zh/equity-research/skills/catalyst-calendar",
+            "zh/equity-research/skills/idea-generation",
+            "zh/equity-research/skills/sector-overview",
+            "zh/equity-research/skills/model-update"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "投资银行",
+      "pages": [
+        "zh/investment-banking/overview",
+        {
+          "group": "命令",
+          "pages": [
+            "zh/investment-banking/commands/cim",
+            "zh/investment-banking/commands/teaser",
+            "zh/investment-banking/commands/process-letter",
+            "zh/investment-banking/commands/buyer-list",
+            "zh/investment-banking/commands/merger-model",
+            "zh/investment-banking/commands/one-pager",
+            "zh/investment-banking/commands/deal-tracker"
+          ]
+        },
+        {
+          "group": "技能",
+          "pages": [
+            "zh/investment-banking/skills/cim-builder",
+            "zh/investment-banking/skills/teaser",
+            "zh/investment-banking/skills/process-letter",
+            "zh/investment-banking/skills/buyer-list",
+            "zh/investment-banking/skills/merger-model",
+            "zh/investment-banking/skills/strip-profile",
+            "zh/investment-banking/skills/deal-tracker",
+            "zh/investment-banking/skills/pitch-deck",
+            "zh/investment-banking/skills/datapack-builder"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "私募股权",
+      "pages": [
+        "zh/private-equity/overview",
+        {
+          "group": "命令",
+          "pages": [
+            "zh/private-equity/commands/screen-deal",
+            "zh/private-equity/commands/source",
+            "zh/private-equity/commands/dd-checklist",
+            "zh/private-equity/commands/dd-prep",
+            "zh/private-equity/commands/ic-memo",
+            "zh/private-equity/commands/returns",
+            "zh/private-equity/commands/unit-economics",
+            "zh/private-equity/commands/value-creation",
+            "zh/private-equity/commands/portfolio",
+            "zh/private-equity/commands/ai-readiness"
+          ]
+        },
+        {
+          "group": "技能",
+          "pages": [
+            "zh/private-equity/skills/deal-screening",
+            "zh/private-equity/skills/deal-sourcing",
+            "zh/private-equity/skills/dd-checklist",
+            "zh/private-equity/skills/dd-meeting-prep",
+            "zh/private-equity/skills/ic-memo",
+            "zh/private-equity/skills/returns-analysis",
+            "zh/private-equity/skills/unit-economics",
+            "zh/private-equity/skills/value-creation-plan",
+            "zh/private-equity/skills/portfolio-monitoring",
+            "zh/private-equity/skills/ai-readiness"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "财富管理",
+      "pages": [
+        "zh/wealth-management/overview",
+        {
+          "group": "命令",
+          "pages": [
+            "zh/wealth-management/commands/client-review",
+            "zh/wealth-management/commands/financial-plan",
+            "zh/wealth-management/commands/rebalance",
+            "zh/wealth-management/commands/client-report",
+            "zh/wealth-management/commands/proposal",
+            "zh/wealth-management/commands/tlh"
+          ]
+        },
+        {
+          "group": "技能",
+          "pages": [
+            "zh/wealth-management/skills/client-review",
+            "zh/wealth-management/skills/financial-plan",
+            "zh/wealth-management/skills/portfolio-rebalance",
+            "zh/wealth-management/skills/client-report",
+            "zh/wealth-management/skills/investment-proposal",
+            "zh/wealth-management/skills/tax-loss-harvesting"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "LSEG 伦交所",
+      "pages": [
+        "zh/partner-built/lseg/overview",
+        "zh/partner-built/lseg/connectors",
+        {
+          "group": "命令",
+          "pages": [
+            "zh/partner-built/lseg/commands/analyze-bond-rv",
+            "zh/partner-built/lseg/commands/analyze-fx-carry",
+            "zh/partner-built/lseg/commands/research-equity",
+            "zh/partner-built/lseg/commands/analyze-swap-curve",
+            "zh/partner-built/lseg/commands/analyze-option-vol",
+            "zh/partner-built/lseg/commands/review-fi-portfolio",
+            "zh/partner-built/lseg/commands/macro-rates",
+            "zh/partner-built/lseg/commands/analyze-bond-basis"
+          ]
+        },
+        {
+          "group": "技能",
+          "pages": [
+            "zh/partner-built/lseg/skills/bond-relative-value",
+            "zh/partner-built/lseg/skills/fx-carry-trade",
+            "zh/partner-built/lseg/skills/equity-research",
+            "zh/partner-built/lseg/skills/swap-curve-strategy",
+            "zh/partner-built/lseg/skills/option-vol-analysis",
+            "zh/partner-built/lseg/skills/fixed-income-portfolio",
+            "zh/partner-built/lseg/skills/macro-rates-monitor",
+            "zh/partner-built/lseg/skills/bond-futures-basis"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "标普全球",
+      "pages": [
+        "zh/partner-built/spglobal/overview",
+        "zh/partner-built/spglobal/skills/earnings-preview-beta",
+        "zh/partner-built/spglobal/skills/funding-digest",
+        "zh/partner-built/spglobal/skills/tear-sheet"
+      ]
+    }
+  ],
+  "footerSocials": {
+    "github": "https://github.com/LLMQuant/finance-context"
+  }
+}

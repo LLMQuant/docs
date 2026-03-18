@@ -1,0 +1,152 @@
+---
+title: "PPT Template Creator Skill"
+description: "Learn why branded presentation templates matter in financial services, how template analysis works, and how to create reusable template skills that ensure every deck matches your firm's style guide."
+---
+
+# PPT Template Creator Skill
+
+## What is a PPT Template Skill?
+
+In financial services, every major firm has carefully designed PowerPoint templates that enforce brand consistency across all client-facing materials. Goldman Sachs presentations look different from Morgan Stanley presentations, which look different from Lazard presentations. These templates define the exact slide dimensions, font families, color palettes, logo placements, and layout structures that every deck must follow.
+
+A PPT template skill is a reusable package that captures everything Claude needs to know about your firm's template: the exact coordinates of every placeholder, the available layouts, the content area boundaries, and the rules for placing content. Once created, this skill allows Claude to generate presentations that match your firm's branding automatically -- no manual formatting required.
+
+Think of it this way: without a template skill, Claude builds presentations using generic layouts. The content might be excellent, but it will not look like it came from your firm. With a template skill, every presentation Claude creates will have the exact fonts, colors, margins, and layout structure that your firm uses.
+
+## Why It Matters
+
+Presentation consistency matters in finance for several reasons:
+
+- **Professionalism.** When a client receives a pitch book, the visual quality signals the firm's attention to detail. Mismatched fonts or off-brand colors suggest carelessness -- even if the analysis is superb.
+- **Efficiency.** Without a template, someone has to manually format every presentation to match the firm's style guide. This formatting work can take 30-60 minutes per deck and is pure overhead.
+- **Compliance.** Many firms require specific disclaimers, confidentiality notices, and regulatory language on specific slides. The template enforces these requirements automatically.
+- **Team consistency.** When multiple analysts contribute slides to the same deck, a shared template ensures all slides look like they belong together.
+
+## Key Concepts
+
+| Term | Definition | Why It Matters |
+|------|-----------|---------------|
+| **Layout** | A pre-defined slide structure with specific placeholder positions (e.g., "Cover Slide", "Content with Bullets", "Two-Column"). | Each layout serves a different purpose. The template skill maps which layout to use for each type of slide. |
+| **Placeholder** | A reserved area on a slide layout with a specific position (x, y coordinates) and purpose (title, subtitle, body, footer). | Content must go into the correct placeholder to match the template's design. |
+| **Content Area** | The safe zone between the subtitle placeholder and the footer where custom content (tables, charts, text) can be placed without overlapping template elements. | Placing content outside this area causes visual overlap with headers, footers, or logos. |
+| **Placeholder idx** | The numerical index that identifies each placeholder in the template. Template-specific and must be extracted from the actual file. | Code references placeholders by idx, not by name. Using the wrong idx puts content in the wrong place. |
+
+## How It Works
+
+**Triggers when:** a user wants to turn their PowerPoint template into a reusable skill for generating presentations later.
+
+<Note>
+  **This skill creates skills, not presentations.** If you just want to create a presentation, describe what you want in natural language. Use this skill only when you want to teach Claude a new template.
+</Note>
+
+### Workflow
+
+<Steps>
+  <Step title="User Provides Template">
+    Accept a .pptx or .potx file.
+  </Step>
+  <Step title="Analyze the Template">
+    Extract precise placeholder positions using python-pptx:
+
+    ```python
+    from pptx import Presentation
+
+    prs = Presentation(template_path)
+    print(f"Dimensions: {prs.slide_width/914400:.2f}\" x {prs.slide_height/914400:.2f}\"")
+
+    for idx, layout in enumerate(prs.slide_layouts):
+        print(f"\n[{idx}] {layout.name}:")
+        for ph in layout.placeholders:
+            ph_idx = ph.placeholder_format.idx
+            left = ph.left / 914400
+            top = ph.top / 914400
+            print(f"    idx={ph_idx}, x={left:.2f}\", y={top:.2f}\"")
+    ```
+
+    **Key measurements:**
+    - Title position
+    - Subtitle/description position
+    - Footer placeholder position
+    - Content area (the space between subtitle and footer)
+  </Step>
+  <Step title="Initialize Skill Directory">
+    ```
+    [company]-ppt-template/
+    ├── SKILL.md          # Complete instructions with exact coordinates
+    └── assets/
+        └── template.pptx # Template file bundled with the skill
+    ```
+  </Step>
+  <Step title="Write SKILL.md">
+    Generate complete, self-contained instructions with all layout indices, placeholder mappings, and content area boundaries.
+  </Step>
+  <Step title="Validate with Example">
+    Create a sample presentation to confirm content stays within boundaries and bullets render correctly.
+  </Step>
+  <Step title="Package and Deliver">
+    The skill is ready for use in any session.
+  </Step>
+</Steps>
+
+### Finding the True Content Start Position
+
+<Warning>
+  The content area does NOT always start immediately after the subtitle placeholder. Many templates have a visual border or reserved space between the subtitle and content area. Look at the OBJECT placeholder's y position to determine where content should actually start.
+</Warning>
+
+### Generated Skill Structure
+
+The generated SKILL.md includes:
+
+- **Template metadata** -- dimensions, number of layouts
+- **Layout index table** -- which layout to use for each slide type
+- **Placeholder mapping** -- exact idx, type, and (x, y) position for every placeholder
+- **Content area boundaries** -- the safe zone for custom content
+- **Python code examples** -- ready-to-use code for creating slides
+
+### PPT-Specific Rules
+
+1. **Template in assets/** -- always bundle the .pptx file
+2. **Self-contained SKILL.md** -- all instructions embedded, no external references
+3. **No manual bullets** -- use paragraph.level for hierarchy, not bullet characters
+4. **Delete slides first** -- always clear existing slides before adding new ones
+5. **Document placeholders by idx** -- template-specific values extracted from the actual file
+
+## How to Add to Your Local Context
+
+<Steps>
+  <Step title="Install the Plugin">
+    ```bash
+    claude plugin install financial-analysis@financial-services-plugins
+    ```
+  </Step>
+  <Step title="Create Your Template Skill">
+    Run the command with your firm's template:
+
+    ```bash
+    /ppt-template path/to/your-firm-template.pptx
+    ```
+  </Step>
+  <Step title="Customize the Generated Skill">
+    After generation, edit the SKILL.md to add firm-specific guidelines:
+
+    ```markdown
+    ## Firm Presentation Rules
+    - Always include confidentiality notice on cover slide
+    - Required disclaimer text on last slide
+    - Source citations in 14pt gray on bottom-left of data slides
+    - Maximum 5 bullet points per slide
+    - Never use fonts smaller than 14pt
+    ```
+  </Step>
+  <Step title="Share with Your Team">
+    The generated skill directory can be committed to your firm's repository so all team members use the same template.
+  </Step>
+</Steps>
+
+## Best Practices
+
+- **Create one skill per template.** Most firms have 2-3 templates (pitch, board materials, internal). Create a separate skill for each.
+- **Test with edge cases.** Create slides with long titles, many bullet points, and wide tables to verify content stays within boundaries.
+- **Update when templates change.** If your firm updates its template (new logo, new colors), regenerate the skill.
+- **Include usage notes.** Add notes in the SKILL.md about when to use each layout (e.g., "Use Layout 2 for financial data slides, Layout 5 for charts").

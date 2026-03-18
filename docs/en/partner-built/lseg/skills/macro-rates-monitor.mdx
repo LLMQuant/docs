@@ -1,0 +1,63 @@
+---
+title: "Macroeconomic and Rates Monitor"
+description: "Build macroeconomic and rates dashboards combining macro indicators, yield curves, inflation breakevens, and swap rates"
+---
+
+## What is Macro-Rates Monitoring?
+
+Macro-rates monitoring synthesizes macroeconomic data (GDP growth, inflation, employment) with interest rate market data (yield curves, swap rates, real rates) to assess the current economic and monetary environment. This is the analytical framework that drives decision-making for rates traders, fixed income portfolio managers, macro hedge funds, and central bank analysts.
+
+The core framework answers four questions: (1) **Where are we in the economic cycle?** -- expansion, peak, contraction, or trough, assessed through GDP, employment, and PMI data. (2) **What is the central bank doing?** -- is policy tightening, easing, or on hold, and what does the market expect next? (3) **What does the bond market signal?** -- curve shape (normal, flat, or inverted), curve slope changes, and the level of real rates. (4) **Are financial conditions tightening or easing?** -- swap spreads, credit spreads, and overall risk appetite.
+
+These four dimensions often send conflicting signals, and the art of macro analysis is synthesizing them into a coherent narrative.
+
+## Why It Matters
+
+Macro-rates analysis is the context that every other financial analysis sits within. Whether you are pricing bonds, managing a portfolio, trading FX, or evaluating corporate credit, the macroeconomic backdrop matters. A corporate bond that looks cheap on a spread basis might be a poor investment if the economy is heading into recession and default rates are about to rise. An FX carry trade that looks attractive might blow up if the central bank is about to cut rates aggressively.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Yield Curve** | A chart plotting government bond yields across maturities; its shape is one of the most important economic signals |
+| **2s10s Slope** | 10-year yield minus 2-year yield; an inverted 2s10s (negative slope) has preceded every US recession since the 1960s |
+| **Real Rate** | Nominal yield minus inflation expectations (breakeven rate); positive real rates indicate restrictive monetary policy |
+| **Swap Spread** | Swap rate minus government yield; widens during financial stress, narrows during stability |
+| **Breakeven Inflation** | The market's implied inflation expectation, derived from the difference between nominal and inflation-linked bond yields |
+| **PMI** | Purchasing Managers' Index; above 50 signals manufacturing expansion, below 50 signals contraction |
+| **Financial Conditions** | An aggregate assessment of how easy or tight it is to borrow and invest, reflecting rates, spreads, equity volatility, and credit availability |
+
+## How It Works
+
+<Steps>
+  <Step title="Pull Macro Indicators">Call `qa_macroeconomic` for GDP, CPI/PCE, unemployment, and policy rate. Assess cycle position.</Step>
+  <Step title="Yield Curve Snapshot">Call `interest_rate_curve` for the government curve. Compute slopes (2s10s, 3M-10Y, 5s30s). Classify curve shape.</Step>
+  <Step title="Inflation Decomposition">Call `inflation_curve` to compute real rates at key tenors. Assess whether policy is accommodative or restrictive.</Step>
+  <Step title="Swap Spreads">Call `ir_swap` at 2Y, 5Y, 10Y. Compute swap spreads. Assess financial conditions.</Step>
+  <Step title="Historical Context">Call `tscc_historical_pricing_summaries` for benchmark yields. Assess where current levels sit in historical range.</Step>
+  <Step title="Synthesize">Combine into a dashboard with macro summary, curve analysis, real rate decomposition, swap spreads, and overall assessment.</Step>
+</Steps>
+
+## Macro Search Patterns
+
+When querying `qa_macroeconomic`, use wildcard patterns:
+- US: `"US*GDP*"`, `"US*CPI*"`, `"US*PCE*"`, `"US*UNEMP*"`
+- Eurozone: `"EZ*GDP*"`, `"EZ*HICP*"`
+- UK: `"UK*GDP*"`, `"UK*CPI*"`
+- Prefer seasonally adjusted series. Monthly for most indicators; GDP is quarterly.
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install lseg@financial-services-plugins
+```
+
+Customize by adding your firm's preferred macro indicators, historical context periods, or specific countries/regions to monitor.
+
+## Best Practices
+
+- Start broad (cycle position), then drill down (curve shape, real rates, spreads)
+- The yield curve is the single best recession predictor -- an inverted 2s10s or 3M-10Y deserves immediate attention
+- Real rates are the best measure of monetary policy stance -- nominal rates alone are misleading if inflation is high
+- Compare swap spreads to their historical range, not just absolute levels
+- Always provide a 2-3 sentence overall assessment that synthesizes all indicators into a coherent narrative

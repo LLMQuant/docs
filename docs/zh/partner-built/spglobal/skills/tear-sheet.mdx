@@ -1,0 +1,61 @@
+---
+title: "公司简报生成器（Tear Sheet）"
+description: "使用标普 Capital IQ 数据生成针对不同受众的专业公司简报Word文档"
+---
+
+# 金融公司简报生成器
+
+## 什么是公司简报（Tear Sheet）？
+
+公司简报（Tear Sheet）是金融行业中广泛使用的标准化公司概况文件。名称来源于早期交易员从报价终端"撕下"（Tear）单页打印纸的习惯。现代公司简报通常为1-2页，浓缩了一家公司的核心财务数据、估值指标（Valuation Metrics）、竞争定位和关键业务信息。不同受众需要不同版本——股票研究分析师（Equity Research Analyst）关注估值和盈利预期，投资银行家（Investment Banker）关注并购活动和战略定位，销售团队关注业务关系切入点。
+
+本技能通过标普 Capital IQ 的MCP工具获取实时数据，生成针对特定受众的公司简报，输出为专业的Word文档（.docx）。
+
+## 受众类型
+
+<CardGroup cols={2}>
+  <Card title="股票研究（Equity Research）" icon="chart-line">
+    面向买方/卖方分析师的投资论点快照。简洁的单页格式，包含估值可比公司（Valuation Comps）和业绩亮点。
+  </Card>
+  <Card title="投资银行 / 并购（IB / M&A）" icon="handshake">
+    交易背景下的公司概况。包含并购活动（M&A Activity）、战略定位和交易角度分析。
+  </Card>
+  <Card title="企业发展（Corporate Development）" icon="building">
+    面向内部战略团队的收购目标概况。包含战略匹配分析和整合考量（Integration Considerations）。
+  </Card>
+  <Card title="销售 / 业务拓展（Sales / BD）" icon="users">
+    面向商务团队的客户会议准备材料。包含对话切入点（Talking Points）和业务关系背景。
+  </Card>
+</CardGroup>
+
+## 工作流程
+
+<Steps>
+  <Step title="确定输入">
+    收集：公司（名称/代码）、受众类型、可比公司（可选）
+  </Step>
+  <Step title="通过标普全球MCP获取数据">
+    执行查询计划，获取4个财年的财务数据——虽然只显示3年，第4年用于计算YoY（同比）增长率
+  </Step>
+  <Step title="计算衍生指标">
+    利润率（Margins）、增长率（Growth Rates）、效率比率、资本结构指标（Capital Structure Metrics）
+  </Step>
+  <Step title="生成DOCX格式">
+    使用组件函数和样式配置生成专业Word文档
+  </Step>
+</Steps>
+
+## 数据完整性规则
+
+<Warning>
+1. **标普全球工具是财务数据的唯一来源** — 绝不用训练知识填补空白
+2. **标注找不到的数据** — 使用 "N/A" 或 "未披露"
+3. **日期很重要** — 注明财年截止日（Fiscal Year End），市场数据包含"截至"日期
+4. **可用时始终包含NTM（未来12个月）估值倍数**
+</Warning>
+
+<Note>
+**页脚（每页必须包含）：**
+- "Data: S&P Capital IQ via Kensho | Analysis: AI-generated"
+- "For informational purposes only. Not investment advice."
+</Note>

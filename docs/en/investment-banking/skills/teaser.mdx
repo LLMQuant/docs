@@ -1,0 +1,90 @@
+---
+title: "teaser"
+description: "Draft anonymous one-page company teasers for sell-side M&A processes that generate buyer interest before NDA execution"
+---
+
+## What is a Blind Teaser?
+
+A **blind teaser** is an anonymous, one-page company profile distributed at the very beginning of a sell-side M&A process. Its purpose is to describe a company compellingly enough to generate acquisition interest -- without revealing the company's identity. Potential buyers who express interest are then asked to sign a Non-Disclosure Agreement (NDA), after which they receive the full Confidential Information Memorandum (CIM).
+
+The teaser is the first impression a buyer gets of the opportunity. It uses a code name (e.g., "Project Falcon"), describes the business in general terms ("a leading provider of specialty industrial services in the Southeast United States"), and includes enough financial detail to attract serious buyers while filtering out tire-kickers. The art of a good teaser is saying enough to be compelling without saying so much that the company can be identified.
+
+Blind teasers are used in virtually every structured M&A process. They are produced by investment banks of all sizes -- from Goldman Sachs and Morgan Stanley on multi-billion dollar deals to middle-market firms like Harris Williams and Baird on $50-500M transactions.
+
+## Why It Matters
+
+- **Confidentiality protection**: If word leaked that a company was for sale, it could destabilize employees, customers, suppliers, and (for public companies) the stock price. The teaser maintains anonymity during the initial outreach phase
+- **Competitive tension**: The teaser is distributed broadly to create competition among potential buyers. More interested parties means better terms for the seller
+- **Efficiency**: By providing enough information to filter serious buyers from casual inquirers, the teaser saves time for everyone. Buyers who are not interested can pass without wasting resources
+- **Process documentation**: The teaser distribution list becomes the outreach log for the entire process, tracking who was contacted, who responded, and who signed NDAs
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Code Name** | A project name (e.g., "Project Atlas") used instead of the company's real name throughout the process |
+| **NDA** | Non-Disclosure Agreement -- must be signed before the buyer receives any identifying information |
+| **Investment Highlights** | The 4-6 most compelling reasons to acquire this company, written in anonymous terms |
+| **Sector Descriptor** | A general description that positions the company without naming it (e.g., "Leading Specialty Chemical Platform") |
+| **Financial Summary** | Key metrics (revenue, EBITDA, growth, margin) that help buyers assess fit without revealing identity |
+| **Transaction Overview** | What is being offered (100% sale, majority stake, growth equity) and indicative timeline |
+
+## How It Works
+
+<Steps>
+  <Step title="Step 1: Gather Inputs">
+    Collect company description, sector/industry, key financial metrics (revenue, EBITDA, growth rate, margins), geographic footprint, key selling points (3-5 highlights), what to anonymize vs. disclose, and target buyer audience (strategic, financial, or both).
+  </Step>
+  <Step title="Step 2: Draft the Teaser Structure">
+    Build a one-page, professionally formatted document with: **Header** (deal code name, sector descriptor, confidentiality notice), **Company Description** (2-3 anonymous sentences), **Investment Highlights** (4-6 bullet points), **Financial Summary** (key metrics table), and **Transaction Overview** (2-3 sentences on what is being offered).
+  </Step>
+  <Step title="Step 3: Anonymization Check">
+    Verify the teaser does not inadvertently identify the company. Remove: company name, brand names, product names, specific city (use region instead), named customers or partners, distinctive employee counts, exact revenue figures in small industries. Use revenue ranges if the sector is small enough that an exact figure would be identifying.
+  </Step>
+  <Step title="Step 4: Deliver Output">
+    Word document (.docx) -- one page with clean formatting. PDF version for distribution. Optional PowerPoint version (single slide).
+  </Step>
+</Steps>
+
+<Tip>
+  The teaser's job is to generate interest, not close a deal. Keep it tight and compelling -- less is more. A good teaser makes buyers want to sign the NDA to learn more.
+</Tip>
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install investment-banking@financial-services-plugins
+```
+
+**Customizing for your firm:**
+
+If your firm has a standard teaser template or preferred formatting, edit the skill file:
+
+```bash
+open ~/.claude/skills/investment-banking/teaser.md
+```
+
+Add your firm's cover page design, disclaimer text, standard font and color scheme, and preferred metric ordering.
+
+**Connecting to deal materials:**
+
+```json
+{
+  "mcpServers": {
+    "deal-files": {
+      "command": "file-server-mcp",
+      "args": ["--root", "/path/to/deal-materials"]
+    }
+  }
+}
+```
+
+## Best Practices
+
+- **Use aspirational but accurate language**: "Leading", "differentiated", "high-growth" are fine descriptors if true. Do not overstate
+- **Include enough financial detail to qualify buyers**: Revenue, EBITDA, growth rate, and margin are the minimum. Serious buyers need these to assess fit
+- **Test the anonymization**: Ask yourself -- could someone in this industry figure out which company this is? If yes, make it more generic
+- **Always have client and legal review before distribution**: The client may want to adjust emphasis; legal reviews the confidentiality notice
+- **Track distribution**: Every teaser sent should be logged with recipient name, firm, date sent, and response. This becomes the process tracker
+- **Coordinate with the buyer list**: The teaser distribution list should match the approved buyer universe from the buyer-list skill

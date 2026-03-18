@@ -1,0 +1,42 @@
+---
+title: "流程函（Process Letter）命令"
+description: "Finance 101：并购拍卖中的流程函——如何组织竞价、设定规则"
+---
+
+# 流程函命令
+
+## 什么是流程函？
+
+流程函（Process Letter）是卖方并购流程中用来向潜在买家传达"游戏规则"的正式信函。当一笔并购交易采用竞争性拍卖（Competitive Auction）形式进行时——即多个买家同时竞争收购同一家公司——卖方顾问需要通过流程函明确告知每位买家：竞价的时间表、需要提交的材料、评估标准以及各个阶段的截止日期。
+
+在一个典型的双轮拍卖流程中，通常会发出两种流程函。**第一轮（IOI 阶段）** 的流程函随 CIM 一起发出，要求买家在 2-3 周内提交初步意向书（Indication of Interest, IOI），包含建议的估值区间、对价形式和融资来源。**第二轮（最终竞价阶段）** 的流程函在尽职调查（Due Diligence）之后发出，要求买家在 3-4 周内提交最终报价（Final Bid），通常需要附上标注过的购买协议草案和确定的融资承诺函。
+
+流程函为整个交易定调——清晰、专业、有条理的流程函能让买家感受到卖方的严肃性，也有助于维持竞争性张力。
+
+**使用方式：** `/investment-banking:process-letter [意向书（IOI）或最终竞价]`
+
+## 命令工作流程
+
+加载 `process-letter` 技能，起草并购流程相关函件。
+
+若已指定函件类型，直接使用；否则询问用户当前所处的流程阶段。
+
+## 支持的函件类型
+
+- **初始流程函**：随 Teaser/CIM 一并发出
+- **意向书（IOI）说明**：第一轮意向书的具体要求
+- **最终竞价函（Final Bid Letter）**：第二轮约束性报价说明
+- **管理层会议邀请（Management Presentation Invitation）**：现场演示安排
+
+## 输出自定义
+
+```bash
+# IOI 阶段流程函
+/investment-banking:process-letter IOI
+
+# 最终竞价流程函
+/investment-banking:process-letter "final bid"
+
+# 管理层会议邀请
+/investment-banking:process-letter "management meeting"
+```

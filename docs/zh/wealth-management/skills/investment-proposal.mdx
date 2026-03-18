@@ -1,0 +1,58 @@
+---
+title: "投资提案（Investment Proposal）技能"
+description: 为潜在客户创建个性化的专业投资提案——从了解需求到推荐策略
+---
+
+# 投资提案技能
+
+## 什么是投资提案（Investment Proposal）？
+
+投资提案（Investment Proposal）是财富管理机构向潜在客户（Prospect）展示服务能力和投资方案的正式文件。一份好的提案不是推销工具，而是展示专业理解力的证明——它应当清晰地反映出顾问对客户独特情况的深入理解，并提出量身定制的解决方案。
+
+提案的核心结构通常包括：机构介绍和投资理念（Investment Philosophy）、对客户目标和需求的复述（证明你在认真倾听）、推荐的资产配置（Asset Allocation）策略及理由、预期成果（Expected Outcomes）的量化展示、透明的收费结构（Fee Structure）、以及清晰的启动流程（Onboarding Process）。
+
+## 为什么重要
+
+在竞争激烈的财富管理市场中，潜在客户通常会同时评估2-3家机构。提案的质量和个性化程度往往是赢得客户的决定性因素——客户选择的不仅是投资方案，更是一个值得长期信赖的合作伙伴。
+
+## 核心概念
+
+| 术语 | 英文 | 说明 |
+|------|------|------|
+| 潜在客户 | Prospect | 尚未成为正式客户但正在评估中的个人/家庭 |
+| 投资理念 | Investment Philosophy | 机构关于如何构建和管理投资组合的核心信仰 |
+| 集中持仓 | Concentrated Position | 单一证券（通常是雇主股票）占投资组合过大比例 |
+| 最大回撤 | Maximum Drawdown | 从峰值到谷值的最大亏损幅度 |
+| 受托人标准 | Fiduciary Standard | 要求顾问将客户利益置于自身利益之上的法律义务 |
+
+## 工作流程
+
+<Note>
+  **触发条件**：当用户提及"投资提案"、"潜在客户演示"、"新客户路演"、"[客户]的提案"或"新客户演示文稿"时自动激活。
+</Note>
+
+### 第一步：了解潜在客户情况
+收集资产状况、目标（退休/增长/收入/教育/遗产）、风险承受能力（Risk Tolerance）、投资限制、费用敏感度和竞争情况
+
+### 第二步：提案结构
+关于我们（Investment Philosophy、团队、服务模式）→ 了解您的需求 → 推荐策略（Asset Allocation + 投资工具 + 税务优化）→ 预期成果（Monte Carlo、风险指标）→ 收费结构 → 如何开始
+
+### 第三步：个性化定制
+针对客户类型调整语气、处理集中持仓（Concentrated Position）、突出差异化价值
+
+### 第四步：输出
+带公司品牌的PowerPoint（12-15张）、PDF留置材料、后续跟进一页纸摘要
+
+## 如何添加到本地环境
+
+```bash
+claude plugin install wealth-management@financial-services-plugins
+```
+
+可通过 `/proposal` 命令触发。支持导入机构品牌模板和投资理念（Investment Philosophy）描述。
+
+## 最佳实践
+
+<Warning>
+  提案应个性化而非模板化——引用客户具体情况。切勿过度承诺业绩——强调投资流程（Process）而非短期表现。始终包含免责声明（Disclaimer）。提案后48小时内跟进，明确下一步行动。提案须经合规审核（Compliance Review）后才能展示。
+</Warning>

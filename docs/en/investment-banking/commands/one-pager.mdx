@@ -1,0 +1,39 @@
+---
+title: "/one-pager"
+description: "Create a one-page company strip profile for pitch books using a branded PPT template"
+---
+
+## What is a Strip Profile / One-Pager?
+
+A **strip profile** (or one-pager) is an information-dense, single-slide company summary used in investment banking pitch books and deal materials. It crams everything a reader needs to know about a company onto one slide: what the business does, key financial metrics, valuation multiples, ownership, and recent stock performance. The name "strip" comes from the format -- a horizontal "strip" of company information that can be stacked with other company profiles in a pitch book.
+
+One-pagers are ubiquitous in investment banking. They appear in M&A pitch books (to profile potential targets or acquirers), in CIMs (to compare the company to peers), in board presentations, and in conference materials. At firms like Goldman Sachs, Morgan Stanley, and JPMorgan, associates and analysts spend significant time creating and updating these profiles.
+
+<Tip>
+  The goal of a one-pager is **maximum information density**. A busy executive should understand the entire company story in 30 seconds. Every bullet point should include a number. "Revenue: $50B (+6% YoY)" is useful. "Large and growing revenue" is not.
+</Tip>
+
+## Command Syntax
+
+```bash
+/one-pager [company name or ticker]
+```
+
+If not provided, the command asks: "What company would you like to profile?"
+
+## What It Produces
+
+A professionally formatted PowerPoint slide with a 4-quadrant layout:
+- **Top-left**: Company Overview (HQ, founded, employees, CEO/CFO, market cap)
+- **Top-right**: Business and Positioning (revenue drivers, products, competitive moat)
+- **Bottom-left**: Key Financials (revenue, EBITDA, margins, EPS, valuation multiples in table format)
+- **Bottom-right**: Stock Performance / Ownership (1Y stock chart + top shareholders)
+
+## How to Customize
+
+- To use your firm's branded PPT template, use `/ppt-template` to teach Claude your layout, then reference it when running `/one-pager`
+- To add specific data fields, edit the `strip-profile` skill file
+
+## Related
+
+- [strip-profile skill](/en/investment-banking/skills/strip-profile) -- the skill loaded by this command, with full layout specifications and PptxGenJS code patterns

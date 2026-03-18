@@ -1,0 +1,85 @@
+---
+title: "process-letter"
+description: "Draft process letters and bid instructions for sell-side M&A processes -- IOI instructions, final bid procedures, and management meeting logistics"
+---
+
+## What is a Process Letter?
+
+A **process letter** is the formal correspondence that governs a sell-side M&A auction. Issued by the investment bank on behalf of the seller, it tells potential buyers exactly what to do at each stage: what information to submit in their indication of interest (IOI), what format to follow, by what deadline, and how bids will be evaluated. Process letters are the rules of the game -- they create structure, fairness, and accountability in what could otherwise be a chaotic negotiation.
+
+There are typically three types of process letters in a structured M&A auction. The **initial process letter** is sent with the CIM and outlines IOI requirements. The **final bid letter** is sent to shortlisted buyers after first-round diligence and provides binding bid instructions. The **management meeting invitation** arranges in-person presentations between the seller's management team and interested buyers.
+
+Process letters may seem administrative, but they have significant strategic importance. Tight deadlines create urgency and prevent buyers from dragging their feet. Clear evaluation criteria signal what the seller values most (price certainty, speed to close, cultural fit). The process letter is where the sell-side advisor demonstrates control of the process.
+
+## Why It Matters
+
+- **Level playing field**: All buyers receive identical instructions, ensuring fairness and preventing any single buyer from gaining an information advantage
+- **Deadline discipline**: Without firm deadlines, M&A processes can drag on indefinitely. Process letters create milestones that keep momentum
+- **Evaluation transparency**: Buyers want to know how they will be judged. Including evaluation criteria (price, certainty, speed, fit) in the process letter builds trust
+- **Legal protection**: Process letters create a documented record of what was communicated and when, which matters if disputes arise later
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **IOI (Indication of Interest)** | A non-binding preliminary bid that includes a valuation range, consideration form, and strategic rationale |
+| **Final / Binding Bid** | A definitive offer backed by financing commitments and accompanied by a marked-up purchase agreement |
+| **SPA / APA** | Stock Purchase Agreement / Asset Purchase Agreement -- the definitive legal document governing the transaction |
+| **Committed Financing** | A letter from a bank committing to provide the debt financing needed to fund the acquisition |
+| **Exclusivity** | A period (typically 30-60 days) during which the seller negotiates with only one buyer |
+| **Confirmatory Diligence** | Limited, focused diligence conducted after bid selection but before signing |
+| **Management Presentation** | An in-person meeting where the company's executives present to potential buyers |
+
+## How It Works
+
+<Steps>
+  <Step title="Step 1: Determine Letter Type">
+    Identify which stage the process is in: initial process letter (sent with CIM), IOI instructions (first-round bid requirements), final bid letter (binding offer requirements), or management meeting invitation (logistics).
+  </Step>
+  <Step title="Step 2: Draft Initial Process Letter / IOI Instructions">
+    Include: introduction with opportunity overview, process overview with timeline and key dates, IOI requirements (proposed valuation range, consideration form, financing sources, diligence needs, timeline to close, conditions, and buyer description), submission details (where, when, format), confidentiality reminder, and banker contacts.
+  </Step>
+  <Step title="Step 3: Draft Final Bid Letter (if applicable)">
+    Add binding bid requirements: markup of purchase agreement (SPA/APA), detailed financing commitments, remaining diligence items, exclusivity terms, regulatory analysis (antitrust), key personnel terms, binding vs. non-binding clarification, and evaluation criteria.
+  </Step>
+  <Step title="Step 4: Draft Management Meeting Invitation (if applicable)">
+    Cover logistics: date/time/location, attendees (from both sides), agenda (overview, financials, operations, growth, Q&A), ground rules (no recording, confidentiality), materials to be distributed, and follow-up question process.
+  </Step>
+  <Step title="Step 5: Deliver Output">
+    Word document (.docx) with professional letter formatting, firm letterhead placeholder, and track changes version for client review.
+  </Step>
+</Steps>
+
+<Tip>
+  Process letters set the tone for the entire deal -- be clear, professional, and organized. Ambiguity in process letters creates confusion and erodes credibility with buyers.
+</Tip>
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install investment-banking@financial-services-plugins
+```
+
+**Customizing for your firm:**
+
+If your firm has standard process letter templates or preferred legal language, edit the skill file:
+
+```bash
+open ~/.claude/skills/investment-banking/process-letter.md
+```
+
+Add your firm's letterhead design, standard legal clauses, preferred timeline templates, and evaluation criteria frameworks.
+
+**Connecting to deal tracking:**
+
+Process letters should coordinate with the deal tracker. Configure your deal management system in `.mcp.json` to automatically update milestones when letters are sent.
+
+## Best Practices
+
+- **Deadlines should be firm but reasonable**: Typically 2-3 weeks for IOIs, 3-4 weeks for final bids. Too short discourages participation; too long loses momentum
+- **Always include evaluation criteria**: Buyers want to know how bids will be judged. Common criteria: price, certainty of close, speed, strategic fit, management continuity
+- **Coordinate with legal**: Any representations or commitments in the process letter should be reviewed by counsel
+- **Client approval is mandatory**: The client should review and approve every process letter before it is sent. They may want to adjust tone, terms, or specific requirements
+- **Keep a distribution log**: Track who received each letter and when -- this becomes the process tracker and is critical for maintaining a defensible sale process
+- **Consistency across buyers**: All buyers at the same stage should receive identical process letters. Providing different terms to different buyers creates legal and ethical issues

@@ -1,0 +1,42 @@
+---
+title: "股票研究分析（Equity Research）技能"
+description: 结合分析师一致性预估、公司基本面、历史价格和宏观背景生成股票研究快照
+---
+
+# 股票研究分析技能
+
+## 什么是股票研究（Equity Research）？
+
+股票研究（Equity Research）是通过系统化分析公司的基本面（Fundamentals）、盈利预期（Earnings Expectations）和估值（Valuation），形成投资观点（Investment View）的过程。买方分析师（Buy-Side Analyst）的核心工作是找出市场一致性预估（Consensus Estimates）可能出错的地方——当你的分析表明公司将超出市场预期时，股价通常还有上涨空间。
+
+IBES（Institutional Brokers' Estimate System）一致性预估是卖方分析师对公司未来EPS（每股收益 Earnings Per Share）、收入（Revenue）、EBITDA等指标预测的汇总。分析师人数（Coverage）和分散度（Dispersion）反映了市场对预测的确定程度——高分散度意味着分析师观点分歧大，这通常暗示更大的超预期或不及预期可能性。
+
+## 核心概念
+
+| 术语 | 英文 | 说明 |
+|------|------|------|
+| 一致性预估 | Consensus Estimates | 卖方分析师预测的中位数/均值 |
+| 远期市盈率 | Forward P/E | 股价 / 一致性EPS预估 |
+| EV/EBITDA | Enterprise Value / EBITDA | 企业价值除以EBITDA，跨资本结构可比的估值指标 |
+| Beta | Beta | 个股收益对市场收益的敏感度 |
+| 超预期/不及 | Beat / Miss | 实际盈利高于/低于一致性预估 |
+
+## 工作流程
+
+<Note>
+  **触发条件**：当用户提及研究股票、对比预估与实际数据、分析公司财务、评估估值（Valuation），或构建投资观点时自动激活。
+</Note>
+
+1. **一致性预估**：`qa_ibes_consensus` 获取FY1/FY2的EPS、收入、EBITDA
+2. **历史基本面**：`qa_company_fundamentals` 获取3-5年财务数据
+3. **价格表现**：`qa_historical_equity_price` 计算收益率和Beta
+4. **宏观背景**：`qa_macroeconomic` 评估宏观环境
+5. **综合分析**：一致性预估表、估值指标（Forward P/E）和投资观点
+
+## 如何添加到本地环境
+
+```bash
+claude plugins add LSEG
+```
+
+可通过 `/research-equity` 命令触发。核心问题始终是：市场预期在哪里可能出错？以标准化表格呈现数据便于快速评估。

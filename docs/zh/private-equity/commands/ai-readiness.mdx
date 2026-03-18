@@ -1,0 +1,64 @@
+---
+title: "/ai-readiness（AI Readiness）"
+description: 扫描投资组合中的最高杠杆AI机会——PE投后增值的新维度
+---
+
+# /ai-readiness
+
+在当前AI技术快速普及的背景下，PE基金越来越关注如何在被投企业（Portfolio Company）中部署AI来创造增量价值。然而，并非每家企业都适合立即启动AI项目——数据质量、管理层能力和持有期限（Holding Period）都是关键考量因素。AI就绪度评估（AI Readiness Assessment）帮助运营合伙人（Operating Partner）在投资组合层面做出优先级排序，把时间和资源投入到回报最高的地方。
+
+本命令扫描被投企业的AI机会，按每家公司的"进行/等待"评估、按EBITDA影响排名的快速见效举措（Quick Wins），以及可跨企业复用的成功方案，进行全面梳理。
+
+## 使用方式
+
+```
+/ai-readiness [季报材料文件夹路径或公司名称]
+```
+
+## 参数说明
+
+| 参数 | 必填 | 说明 |
+|------|------|------|
+| `[文件夹路径或公司名称]` | 可选 | 季报材料所在文件夹路径，或需分析的公司名称列表 |
+
+## 分析框架
+
+### 三道门控问题（Gate Questions）
+所有答案均为"是"则为**进行**；任一答案为"否"则为**等待**（注明解锁条件）：
+
+1. **数据是否就绪？** 无需半年数据整理即可提供干净的输入数据
+2. **是否有负责人（Owner）？** 管理团队中有人主导推进，而非只是"支持"
+3. **能否在30天内试点（Pilot）？** 一个团队、一个工作流、现成工具
+
+### 重点关注领域
+- **后台（Back Office）**——通常最快试点：发票处理、合同摘要、月末关账（Month-End Close）
+- **收入/前台（Revenue / Front Office）**：提案起草（Proposal Drafting）、销售跟进、客服工单处理
+- **运营（Operations）**——行业相关：标准作业程序生成、排班调度、代码生成
+
+### 全组合排名（Portfolio Ranking）
+按以下维度对所有机会进行优先级排序：
+1. **美元影响**：年化EBITDA贡献（扣除工具成本后的降本+增收）
+2. **见效速度（Time to Value）**：首次可衡量成果所需月数
+3. **实现概率（Probability of Success）**：考虑数据质量、变革管理风险、管理团队能力折扣
+
+## 示例用法
+
+```
+/ai-readiness /portfolio/q3-materials/
+```
+
+```
+/ai-readiness Acme公司, Beta科技, Gamma服务
+```
+
+<Warning>
+  按美元规模而非新鲜感排序。一个能为4000万美元收入企业节省40万美元的AP（Accounts Payable，应付账款）自动化项目，远胜于一个华而不实的客户聊天机器人。
+</Warning>
+
+<Note>
+  系统还会识别"复用打法"（Playbook Replication）——即在多家被投企业中应用同一套成功方案，这往往是投资组合层面杠杆效益最高的策略。
+</Note>
+
+## 相关技能
+
+本命令使用 [AI就绪度评估技能](/zh/private-equity/skills/ai-readiness) 进行组合级别扫描。

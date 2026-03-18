@@ -1,0 +1,47 @@
+---
+title: "投资论点（Investment Thesis）命令"
+description: "Finance 101：什么是投资论点？如何追踪和更新你的投资逻辑"
+---
+
+# 投资论点追踪命令
+
+## 什么是投资论点？
+
+投资论点（Investment Thesis）是你持有或做空一只股票的核心理由。它不是一个简单的"我觉得这只股票会涨"，而是一套逻辑严密、可以被证实或证伪的论述。例如："做多微软——AI Copilot 将在 2025-2026 年推动 Office 365 每用户收入提升 20-30%，叠加 Azure 云业务增速重新加速，将驱动估值从 30x 重估至 35x 远期市盈率。"
+
+优秀的投资论点包含几个要素：方向（做多/做空）、核心支柱（3-5 个理由）、关键风险、即将到来的催化剂（Catalyst）、目标价和止损条件。更重要的是，投资论点是"活"的文档——每当新数据出现（季报、行业变化、竞争对手动态），分析师都需要更新论点，判断原始逻辑是否依然成立。
+
+**使用方式：** `/equity-research:thesis [公司股票代码]`
+
+## 命令工作流程
+
+加载 `thesis-tracker` 技能，创建新的投资论点，或使用新数据点更新现有论点。
+
+若已提供股票代码，直接使用；否则询问用户需要审查的持仓标的。
+
+<Note>
+  投资论点追踪适用于：
+  - 使用最新信息更新现有论点（Thesis Update）
+  - 审查持仓依据（Position Review）
+  - 检验论点是否依然成立（Thesis Validation）
+</Note>
+
+## 输出内容
+
+- 论点摘要（含方向、核心支柱、关键风险）
+- 论点评分卡（Thesis Scorecard）——每个支柱的当前状态
+- 催化剂日历
+- 更新日志
+
+## 输出自定义
+
+```bash
+# 创建新论点
+/equity-research:thesis AAPL --action create
+
+# 更新现有论点
+/equity-research:thesis AAPL --action update --datapoint "Q3 iPhone revenue beat 5%"
+
+# 全面审查
+/equity-research:thesis AAPL --action review
+```

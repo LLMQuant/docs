@@ -1,0 +1,82 @@
+---
+title: "Earnings Preview (Beta)"
+description: "Generate concise 4-5 page equity research earnings previews using S&P Capital IQ data"
+---
+
+## What is an Earnings Preview?
+
+An earnings preview is a research document published before a company reports its quarterly or annual financial results. It sets the stage for what investors should expect by summarizing **consensus estimates** (what Wall Street analysts predict), **key themes to watch** (what management has guided or flagged as important), **recent news** that might affect results, and **competitor context** (how peers have performed).
+
+Earnings previews are a staple of sell-side equity research. They are distributed to buy-side clients (mutual funds, hedge funds, pension funds) in the days leading up to an earnings announcement, helping portfolio managers prepare for the event. The most useful previews go beyond restating consensus -- they identify what could go right or wrong and articulate what the stock price is already discounting.
+
+## Why It Matters
+
+Earnings announcements are the most important recurring catalysts for individual stocks. Stock prices can move 5-15% on earnings day based on the magnitude of the beat or miss relative to expectations. An earnings preview helps investors position ahead of the event by understanding what is priced in and where the risks of surprise lie.
+
+For equity research analysts, earnings previews are a high-visibility product that demonstrates analytical rigor and market awareness. For portfolio managers, they are essential preparation for managing positions through earnings volatility.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Consensus Estimate** | The average of all sell-side analyst forecasts for a company's EPS, revenue, or other metric for the upcoming quarter |
+| **Earnings Beat / Miss** | When actual results exceed (beat) or fall short of (miss) consensus estimates |
+| **Guidance** | Forward-looking projections provided by company management, either during previous earnings calls or in press releases |
+| **Key Themes** | The 3-5 most important factors that will determine whether the quarter was strong or weak |
+| **Estimate Dispersion** | The range between the highest and lowest analyst estimates -- wide dispersion signals high uncertainty |
+| **LTM P/E** | Price divided by the sum of the last 4 quarters' EPS -- the trailing valuation metric |
+| **NTM P/E** | Price divided by the sum of the next 4 quarters' consensus EPS estimates -- the forward valuation metric |
+
+## How It Works
+
+<Steps>
+  <Step title="Company Profile and Setup">
+    Parse company ticker, establish reporting period context. Pull company info, summary, and next earnings date via S&P Global MCP tools.
+  </Step>
+  <Step title="Earnings Transcript Analysis">
+    Fetch most recent completed earnings transcript. Extract verbatim quotes, guidance, key drivers, risks, and analyst Q&A themes.
+  </Step>
+  <Step title="Competitor Analysis">
+    Select top 5-7 public competitors. Gather prices, 8 quarters of EPS, market caps, and consensus estimates for all.
+  </Step>
+  <Step title="News and Sector Intelligence">
+    Run Kensho search queries for estimates, analyst ratings, risks, recent news, and sector context.
+  </Step>
+  <Step title="Financial Data Collection">
+    Pull 8 quarters of quarterly financials (revenue, gross profit, operating income, EBITDA, net income, EPS), segment data, and earnings history.
+  </Step>
+  <Step title="Verification and Calculations">
+    Read all intermediate files back. Calculate margins, growth rates, P/E ratios, stock returns. Cross-check everything.
+  </Step>
+  <Step title="Generate HTML Report">
+    Produce a self-contained HTML file targeting 4-5 printed pages with cover and thesis, consensus estimates table, key themes, figures (8 charts/tables), and data sources appendix.
+  </Step>
+</Steps>
+
+## Report Structure
+
+**Page 1:** Executive thesis (2-3 paragraphs), management quotes, thematic title.
+**Page 2:** Consensus estimates table, key metrics beyond headline EPS, themes to watch, recent news.
+**Pages 3-5:** Eight figures including quarterly revenue/EPS trends, margin trends, stock performance vs. peers, LTM P/E comparison, and competitor table.
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install spglobal@financial-services-plugins
+```
+
+Customize by adding your firm's standard competitors for each coverage sector, preferred chart styling, or additional company-specific KPIs to track.
+
+<Warning>
+The ONLY permitted data sources are Kensho Grounding MCP (`search`) and S&P Global MCP (`kfinance`). No web search, no browser tools, no URL fetching. Every claim must have a corresponding source in the appendix.
+</Warning>
+
+## Best Practices
+
+- Target 4-5 printed pages -- tight, punchy bullet points; every sentence must earn its place
+- Use verbatim quotes only -- copy-paste exactly from transcripts, never paraphrase in blockquotes
+- Be specific: "$52.4B revenue, up 5.2% y/y" not "strong revenue growth"
+- Take a view -- state what you expect and why
+- Frame valuation relative to peers, not in isolation
+- All ratios must be labeled as LTM or NTM, never "trailing" or "forward"
+- AI disclaimer must appear in header banner, footer, and appendix: "Analysis is AI-generated -- please confirm all outputs"

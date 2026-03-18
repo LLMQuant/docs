@@ -1,0 +1,107 @@
+---
+title: "merger-model"
+description: "Build accretion/dilution analysis for M&A transactions with synergy sensitivities and purchase price allocation"
+---
+
+## What is a Merger Model?
+
+A **merger model** (also called a merger consequences analysis or accretion/dilution analysis) is a financial model that answers the fundamental question in any acquisition: **"What happens to the acquirer's earnings per share (EPS) when they buy the target?"** If pro forma EPS goes up, the deal is **accretive** (good for shareholders). If it goes down, the deal is **dilutive** (requires justification).
+
+The mechanics work like this: when Company A buys Company B, Company A gains Company B's net income (plus expected synergies) but also incurs costs -- the financing expense of debt raised to fund the deal, the dilution from new shares issued if paying with stock, the amortization of intangible assets created in purchase price allocation, and the loss of interest income on cash used. The merger model combines all of these effects to calculate whether the combined entity earns more or less per share than the acquirer did alone.
+
+Merger models are built for every M&A transaction at every investment bank. They are a core component of board presentations, fairness opinions, proxy statements, and negotiation discussions. An investment banking analyst will typically build dozens of merger models during their first two years.
+
+## Why It Matters
+
+- **Board-level decision making**: The acquirer's board of directors needs to see accretion/dilution before approving any deal. A significantly dilutive deal requires compelling strategic justification
+- **Negotiation tool**: Sensitivity tables showing accretion/dilution at different prices and synergy levels help both sides understand the economics during negotiations
+- **Fairness opinions**: The financial advisor's formal opinion on whether a deal is "fair" to shareholders relies heavily on merger model outputs
+- **Deal structure optimization**: Merger models help determine the optimal cash/stock mix, how much debt to raise, and what synergy targets are needed for the deal to work financially
+- **Regulatory filings**: Accretion/dilution data appears in proxy statements filed with the SEC
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Accretive** | Pro forma EPS is higher than standalone EPS -- the deal adds value per share |
+| **Dilutive** | Pro forma EPS is lower than standalone EPS -- the deal reduces value per share |
+| **Sources & Uses** | How the deal is funded (sources: cash, debt, stock) and where the money goes (uses: equity purchase, debt payoff, fees) |
+| **Synergies** | Cost savings or revenue enhancements expected from combining the two companies |
+| **Purchase Price Allocation (PPA)** | Accounting exercise that allocates the purchase price to identifiable assets, with the remainder as goodwill |
+| **Goodwill** | The premium paid over the fair value of identifiable assets -- tested annually for impairment |
+| **Intangible Amortization** | Non-cash expense from amortizing identified intangible assets (customer relationships, technology, brand) |
+| **Breakeven Synergies** | The minimum synergies needed for the deal to be EPS-neutral in Year 1 |
+| **Exchange Ratio** | In a stock deal, the number of acquirer shares issued per target share |
+
+## How It Works
+
+<Steps>
+  <Step title="Step 1: Gather Inputs">
+    **Acquirer data:** company name, current share price, shares outstanding, LTM and NTM EPS (GAAP and adjusted), P/E multiple, pre-tax cost of debt, tax rate, cash on balance sheet, existing debt.
+
+    **Target data:** company name, current share price, shares outstanding (if public), LTM and NTM EPS or net income, enterprise value.
+
+    **Deal terms:** offer price per share (or premium to current), consideration mix (% cash vs. % stock), new debt raised, expected synergies and phase-in timeline, transaction and financing fees, expected close date.
+  </Step>
+  <Step title="Step 2: Purchase Price Analysis">
+    Calculate the implied valuation: offer price per share, premium to current price, equity value, enterprise value (equity value + net debt assumed), and implied multiples (EV/EBITDA, P/E).
+  </Step>
+  <Step title="Step 3: Sources and Uses">
+    Build the funding table showing where the money comes from (new debt, cash on hand, new equity issued) and where it goes (equity purchase price, refinance target debt, transaction fees, financing fees). Sources must equal uses.
+  </Step>
+  <Step title="Step 4: Pro Forma EPS Calculation">
+    Calculate year-by-year (Year 1-3): start with acquirer standalone net income, add target net income, add synergies (after tax, with phase-in), subtract foregone interest on cash used, subtract new debt interest expense, subtract intangible amortization (after tax), divide by pro forma share count to get pro forma EPS, and compare to standalone EPS for accretion/dilution percentage.
+  </Step>
+  <Step title="Step 5: Sensitivity Analysis">
+    Build two sensitivity tables: **Accretion/Dilution vs. Synergies and Offer Premium** (varying synergy amounts across columns and premium levels across rows), and **Accretion/Dilution vs. Cash/Stock Mix** (varying consideration mix from 100% cash to 100% stock).
+  </Step>
+  <Step title="Step 6: Breakeven Synergies">
+    Calculate the minimum pre-tax synergies needed for the deal to be EPS-neutral in Year 1. This is a key negotiation data point -- if breakeven synergies are $200M but management only expects $150M, the deal is structurally dilutive.
+  </Step>
+  <Step title="Step 7: Deliver Output">
+    Excel workbook with assumptions, sources and uses, pro forma income statement, accretion/dilution summary, sensitivity tables, and breakeven analysis. Plus a one-page merger consequences summary for pitch book use.
+  </Step>
+</Steps>
+
+<Note>
+  Always show both GAAP and adjusted (cash) EPS where relevant. For stock deals, use the acquirer's current price for the exchange ratio and note dilution from new shares.
+</Note>
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install investment-banking@financial-services-plugins
+```
+
+**Customizing for your firm:**
+
+If your firm has a standard merger model template or specific calculation conventions, edit the skill file:
+
+```bash
+open ~/.claude/skills/investment-banking/merger-model.md
+```
+
+Add your firm's preferred Excel layout, synergy phase-in assumptions, and PPA methodology.
+
+**Connecting to financial data:**
+
+```json
+{
+  "mcpServers": {
+    "market-data": {
+      "command": "market-data-mcp",
+      "args": ["--provider", "bloomberg"]
+    }
+  }
+}
+```
+
+## Best Practices
+
+- **Include purchase price allocation**: Goodwill and intangible amortization matter for GAAP EPS. Many deals that look accretive on a cash EPS basis are dilutive on a GAAP basis
+- **Synergy phase-in is critical**: Year 1 typically captures only 25-50% of run-rate synergies. Do not assume full synergies from day one
+- **Do not forget foregone interest**: Cash used to fund the deal was earning interest. That lost interest income reduces pro forma earnings
+- **Tax rate consistency**: Synergies, interest adjustments, and amortization should all use the acquirer's marginal tax rate
+- **Show the breakeven clearly**: Boards and investors want to know: "What is the minimum we need to achieve for this deal to work?" The breakeven synergy number answers this
+- **Test multiple structures**: Run the model with different cash/stock mixes to show the board how deal structure affects shareholder value

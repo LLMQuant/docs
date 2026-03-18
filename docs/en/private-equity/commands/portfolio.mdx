@@ -1,0 +1,68 @@
+---
+title: "/portfolio"
+description: "Review portfolio company performance against plan — KPIs, variances, and red flags"
+---
+
+## What is Portfolio Monitoring?
+
+Once a PE firm acquires a company, it needs to track performance closely throughout the hold period. Portfolio monitoring is the ongoing process of reviewing financial and operational KPIs, comparing actuals to the budget or plan, identifying variances, and flagging issues before they become crises. This typically happens through monthly financial packages, quarterly board meetings, and annual strategic reviews.
+
+Good portfolio monitoring balances oversight with operational autonomy. PE firms are not operators -- they set targets, provide resources, and hold management accountable. The monitoring process provides the data to have productive conversations with management teams about what is working and what needs to change.
+
+## Command
+
+```bash
+/portfolio [company name or path to financial package]
+```
+
+Loads the `portfolio-monitoring` skill and analyzes performance against plan -- KPIs, variances, and red flags.
+
+<Tabs>
+  <Tab title="With file">
+    ```bash
+    /portfolio /path/to/acme-q3-financials.xlsx
+    ```
+  </Tab>
+  <Tab title="With company name">
+    ```bash
+    /portfolio Acme Industrial Services
+    ```
+  </Tab>
+  <Tab title="Without input">
+    ```bash
+    /portfolio
+    ```
+    Claude will ask for the portfolio company name and financial data.
+  </Tab>
+</Tabs>
+
+## What It Analyzes
+
+**Financial KPIs vs. Budget:** Revenue, EBITDA and EBITDA margin, cash balance, net debt, leverage ratio (Net Debt / LTM EBITDA), interest coverage ratio, capex, and free cash flow.
+
+**Operational KPIs** -- customer count, revenue per customer, headcount, backlog, pipeline, churn/retention rates (adapted to the company's sector).
+
+**Traffic-Light Flagging:**
+- **Green:** within 5% of plan
+- **Yellow:** 5-15% below plan -- flag for discussion
+- **Red:** >15% below plan or covenant breach risk -- immediate attention
+
+## Output
+
+1. One-paragraph executive summary on plan tracking
+2. KPI table (actual vs. budget vs. prior period)
+3. Red/yellow flags with context
+4. Covenant compliance status (if applicable)
+5. Questions for management
+
+<Note>
+Always provide the budget/plan alongside actuals. Without a plan comparison, the analysis is limited to trend review.
+</Note>
+
+## How to Customize
+
+Edit the `portfolio-monitoring` skill to adjust variance thresholds, add firm-specific KPIs, or include covenant tracking templates.
+
+## Related Skill
+
+See the [Portfolio Monitoring skill](/en/private-equity/skills/portfolio-monitoring) for the full workflow, trend analysis framework, and notes on covenant tracking.

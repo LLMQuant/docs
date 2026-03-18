@@ -1,0 +1,77 @@
+---
+title: "Tear Sheet Generator"
+description: "Generate professional company tear sheets using S&P Capital IQ data with audience-specific formatting"
+---
+
+## What is a Tearsheet?
+
+A tearsheet (also spelled "tear sheet") is a concise, one-to-two-page company profile that summarizes the most important facts about a business. The name comes from the practice of literally tearing a page out of a financial reference book to share with colleagues. Today, tearsheets are generated digitally but serve the same purpose: giving a professional a quick, structured overview of a company without having to dig through full financial filings or research reports.
+
+Tearsheets are used across the financial industry: equity research analysts use them as investment snapshots, investment bankers use them in M&A contexts to profile targets and acquirers, corporate development teams use them to evaluate potential acquisitions, and sales teams use them to prepare for client meetings. The content and emphasis differ by audience, but the goal is always the same: present the essential facts in a professional, digestible format.
+
+## Why It Matters
+
+In finance, time is the most valuable resource. Before a meeting, a call, or a decision, professionals need to quickly get up to speed on a company. A well-constructed tearsheet saves hours of research by presenting the key information -- financial performance, valuation, competitive positioning, and recent activity -- in a standardized format. Consistency matters too: when every company is profiled in the same format, comparisons become much easier.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Audience Type** | The intended reader determines which data is emphasized: Equity Research (valuation and earnings), IB/M&A (strategic positioning and deal angles), Corp Dev (strategic fit and integration), Sales/BD (conversation starters) |
+| **LTM** | Last Twelve Months -- trailing 12-month financial figures |
+| **NTM** | Next Twelve Months -- forward 12-month consensus estimates |
+| **ACV** | Annual Contract Value -- for SaaS/subscription companies, the annualized value of contracts |
+
+## How It Works
+
+<Steps>
+  <Step title="Identify Inputs">
+    Gather: company name or ticker, audience type (Equity Research, IB/M&A, Corp Dev, Sales/BD), comparable companies (optional), page length preference.
+  </Step>
+  <Step title="Pull Data via S&P Global MCP">
+    Execute the query plan for the audience type, pulling 4 fiscal years of financial data (the 4th year is needed for YoY growth calculations). Write intermediate files after each query step.
+  </Step>
+  <Step title="Calculate Derived Metrics">
+    Compute margins, growth rates, efficiency ratios, capital structure metrics, and segment mix. Validate all arithmetic.
+  </Step>
+  <Step title="Format as DOCX">
+    Generate the Word document using standardized styling: Arial font, navy header banner, alternating row colors, and audience-specific sections.
+  </Step>
+</Steps>
+
+## Audience Types
+
+<CardGroup cols={2}>
+  <Card title="Equity Research">
+    Investment thesis snapshot for buy-side/sell-side analysts. Concise 1-page format with valuation comps and earnings highlights.
+  </Card>
+  <Card title="IB / M&A">
+    Company profile in transaction context. 1-2 pages with M&A activity, strategic positioning, and deal angle analysis.
+  </Card>
+  <Card title="Corp Dev">
+    Acquisition target profile for internal strategic teams. 1-2 pages with strategic fit analysis and integration considerations.
+  </Card>
+  <Card title="Sales / BD">
+    Client meeting prep for commercial teams. 1-2 pages with conversation starters and relationship context.
+  </Card>
+</CardGroup>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install spglobal@financial-services-plugins
+```
+
+Customize tearsheets for your firm by editing the skill to add your firm's branding (colors, fonts, logo), firm-specific sections or metrics, standard comparables sets by sector, and compliance-required disclaimers.
+
+## Best Practices
+
+<Warning>
+S&P Global tools are the only source for financial data -- never fill gaps with training knowledge. Label what you cannot find as "N/A" or "Not disclosed."
+</Warning>
+
+- Always include forward (NTM) multiples when available -- they are more relevant than trailing multiples for valuation
+- Rewrite every narrative for the audience -- never paste CIQ company summaries verbatim
+- Synthesis sections are the differentiator -- connect data points into analytical narrative
+- Negatives should be in parentheses: (2.3%), not -2.3%
+- Never downgrade known transaction values to "Undisclosed"

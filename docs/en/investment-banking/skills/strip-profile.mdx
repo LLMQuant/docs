@@ -1,0 +1,140 @@
+---
+title: "strip-profile"
+description: "Create professional investment banking strip profiles for pitch books and deal materials -- 1-4 information-dense slides with quadrant layouts, charts, and tables"
+---
+
+## What is a Strip Profile?
+
+A **strip profile** (also called a company one-pager or company snapshot) is an information-dense, professionally formatted slide that summarizes everything you need to know about a company on a single page. It is one of the most common deliverables in investment banking -- appearing in pitch books, CIMs, board presentations, and deal comparison materials.
+
+The name "strip" comes from the format's origin: in large pitch books profiling multiple companies (potential targets, comparable companies, or acquirers), each company gets a horizontal "strip" or single slide. When stacked together, they create a scannable reference guide. A senior banker or board member should be able to glance at a strip profile and understand the company's business, financial performance, valuation, and ownership in under 30 seconds.
+
+At top-tier firms like Goldman Sachs, Morgan Stanley, and JPMorgan, strip profiles follow strict quality standards: 4-quadrant layouts, consistent typography, actual financial data (never placeholders), and charts rendered as native PowerPoint objects. Creating these profiles is a core skill for investment banking analysts and associates.
+
+## Why It Matters
+
+- **Pitch book efficiency**: When profiling 10-15 potential targets or comparable companies, strip profiles provide a standardized format that enables rapid comparison
+- **Client communication**: Board members and C-suite executives have limited time. A well-designed one-pager communicates more than a 10-page memo
+- **Deal materials**: Strip profiles for comparable companies appear in CIMs, fairness opinions, and proxy materials
+- **Quality signal**: The quality of a strip profile signals the bank's attention to detail. Sloppy profiles undermine confidence in the bank's broader analytical work
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **4-Quadrant Layout** | Standard format: Company Overview (top-left), Business & Positioning (top-right), Key Financials (bottom-left), Stock/Ownership (bottom-right) |
+| **Information Density** | The goal of maximizing data per square inch -- every bullet should include a number |
+| **4:3 Aspect Ratio** | Standard IB pitch book slide format (not 16:9 widescreen) |
+| **PptxGenJS** | JavaScript library for generating PowerPoint files programmatically |
+| **Accent Bar** | Colored vertical bar next to section headers, matching the company's brand color |
+| **NTM** | Next Twelve Months -- the forward-looking period used for valuation multiples |
+
+## How It Works
+
+<Steps>
+  <Step title="Step 1: Clarify Requirements">
+    Determine single-slide or multi-slide (3-4 slides), any specific focus areas, and template preferences. Proceed to research only after the user confirms.
+  </Step>
+  <Step title="Step 2: Research and Planning">
+    Gather data from company filings (SEC EDGAR), investor presentations, market data (Bloomberg/FactSet), and recent news. Required metrics: financials (Revenue, EBITDA, margins, EPS, FCF for 3 years), valuation (Market Cap, EV, EV/Revenue, EV/EBITDA, P/E), growth rates, ownership (top 5 shareholders), and segment mix. Print an outline to chat with actual numbers before building.
+  </Step>
+  <Step title="Step 3: Build Slide-by-Slide">
+    Create ONE slide at a time, convert to image for visual review, check for text overlap/cutoff/chart boundary issues, fix any problems, show to user, and wait for explicit approval before the next slide.
+  </Step>
+  <Step title="Step 4: Quality Check and Deliver">
+    Verify all 4 quadrants are populated with real data, brand colors applied, accent bars present, financial tables properly formatted, sources cited, no text overflow, and the result meets IB quality standards.
+  </Step>
+</Steps>
+
+<Warning>
+  **Create ONE slide at a time and get user approval before proceeding to the next slide.** Always convert to image for visual review to catch text overlap, cutoff, and boundary issues.
+</Warning>
+
+## First Page Layout (4-Quadrant)
+
+```
++--------------------------------------------------------------+
+| Company Name (TICKER)                                 [Logo] |
++-----------------------------+--------------------------------+
+| COMPANY OVERVIEW            | BUSINESS & POSITIONING         |
+| - HQ, Founded, Employees   | - Core business description    |
+| - CEO, CFO                  | - Key products/services        |
+| - Market cap, industry      | - Competitive positioning      |
+| - 6-8 bullets with numbers  | - Growth drivers, market share |
++-----------------------------+--------------------------------+
+| KEY FINANCIALS              | STOCK PERFORMANCE / OWNERSHIP  |
+| [Table: Rev, EBITDA, EPS,   | [1Y Stock Chart]               |
+|  margins, multiples for     |                                |
+|  FY24 and FY25E]            | Top Shareholders:              |
+|                             | - Vanguard: X.X%               |
+|                             | - BlackRock: X.X%              |
++-----------------------------+--------------------------------+
+Source: Company filings, FactSet
+```
+
+## Information Density Rules
+
+**The #1 goal is maximum information density.** Per quadrant targets:
+
+| Quadrant | Minimum Content |
+|----------|----------------|
+| Company Overview | 6-8 bullets with numbers |
+| Business & Positioning | 6-8 bullets with market share data |
+| Key Financials | Table with 8-10 rows OR chart + 4-5 key metrics |
+| Stock/Developments | 5-7 bullets or chart + shareholders |
+
+**Information packing techniques:**
+- Combine related facts: "HQ: Austin, TX; Founded: 2003; 140K employees"
+- Always include numbers: "$50B revenue" not "large revenue"
+- Add context: "EBITDA margin: 25% (vs. 18% industry avg)"
+- Include YoY changes: "Revenue: $125M (+28% YoY)"
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install investment-banking@financial-services-plugins
+```
+
+**Using your firm's PPT template:**
+
+To produce strip profiles that match your firm's branding, use `/ppt-template` to teach Claude your layout:
+
+```bash
+# First, teach Claude your template
+/ppt-template
+
+# Then reference it when creating profiles
+/one-pager AAPL
+```
+
+**Customizing the skill:**
+
+If your firm requires additional sections (e.g., ESG metrics, credit ratings), edit the skill file:
+
+```bash
+open ~/.claude/skills/investment-banking/strip-profile.md
+```
+
+**Connecting to data sources:**
+
+```json
+{
+  "mcpServers": {
+    "factset": {
+      "command": "factset-mcp-server",
+      "args": ["--api-key", "YOUR_KEY"]
+    }
+  }
+}
+```
+
+## Best Practices
+
+- **Never use placeholder text**: Every data point must be real. "[Insert Revenue]" in a delivered profile is unacceptable
+- **Consistent scaling**: Use either $mm or $bn throughout, never mix. Include the unit label in the table header
+- **Source everything**: Cite "Company filings, FactSet" or equivalent at the bottom of every slide
+- **Font discipline**: Title 24pt, headers 14pt, body 11pt, tables 10pt, source 8pt. Reduce by 1pt if overflow occurs
+- **Brand colors**: Use the company's brand color for the title and accent bars. This small touch makes the profile look polished
+- **Test readability**: If you cannot read the slide from arm's length on a screen, the font is too small or the content is too dense
+- **Multi-slide profiles**: Maintain consistent typography and color scheme across all slides. Suggested flow: Products/Market, Financial Analysis, Leadership

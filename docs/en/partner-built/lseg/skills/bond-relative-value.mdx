@@ -1,0 +1,68 @@
+---
+title: "Bond Relative Value Analysis"
+description: "Perform relative value analysis on bonds by combining pricing, yield curve context, credit spreads, and scenario stress testing"
+---
+
+## What is Bond Relative Value?
+
+Bond relative value (RV) analysis is the process of determining whether a specific bond is cheap, rich, or fairly priced compared to comparable instruments. Unlike equities where value is debated endlessly, bonds have more structured frameworks for assessing value because their cash flows are contractually defined -- you know exactly when and how much a bond will pay (assuming no default).
+
+The core concept is **spread analysis**. Every bond's yield can be decomposed into a risk-free component (what a government bond of the same maturity yields) and a spread (the extra yield compensating for credit risk, liquidity risk, and other factors). RV analysis asks: "Is this spread appropriate for this bond's risk profile, and how does it compare to similar bonds?"
+
+There are multiple ways to measure spreads, each capturing different things. The **G-spread** (Government spread) is the simplest: the bond's yield minus the interpolated government yield at the same maturity. The **Z-spread** (zero-volatility spread) is the constant spread added to the entire risk-free zero-coupon curve to make the present value of the bond's cash flows equal its market price. The **OAS** (Option-Adjusted Spread) goes further by removing the value of embedded options (like call provisions), giving the "true" credit spread for callable bonds.
+
+## Why It Matters
+
+RV analysis is the bread and butter of fixed income portfolio management. Every bond purchase or sale decision at a hedge fund, asset manager, or bank trading desk involves some form of RV assessment. Is this bond cheap enough to buy? Has it richened enough to sell? Is there a better alternative in the same credit quality and maturity range?
+
+Spread decomposition is particularly important because it separates what you can control from what you cannot. If a bond's total spread is 150bp, and 120bp is explained by the credit curve and 30bp is residual, that 30bp residual is where the opportunity lies -- it represents liquidity premium, technical supply/demand factors, or genuine mispricing.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **G-spread** | Bond yield minus the government yield at the same maturity -- the simplest spread measure |
+| **Z-spread** | The constant spread over the entire zero-coupon government curve that prices the bond correctly |
+| **OAS** | Option-Adjusted Spread -- the Z-spread minus the value of embedded options; the "true" credit spread for callable bonds |
+| **Residual Spread** | The portion of a bond's spread not explained by the credit curve -- represents liquidity, technicals, or mispricing |
+| **Rich / Cheap** | A bond is "rich" if its spread is tighter (lower) than fair value; "cheap" if wider (higher) |
+| **Scenario Analysis** | Testing how a bond's price and P&L change under hypothetical rate movements (e.g., +100bp parallel shift) |
+
+## How It Works
+
+<Steps>
+  <Step title="Price the Bond(s)">
+    Call `bond_price` for target and comparison bonds. Extract yield, Z-spread, duration, convexity, DV01.
+  </Step>
+  <Step title="Get Risk-Free Curve">
+    Call `interest_rate_curve` (list then calculate). Interpolate at bond maturity to compute G-spread.
+  </Step>
+  <Step title="Get Credit Curve">
+    Call `credit_curve` for the issuer's country and type. Extract credit spread at the bond's maturity. Compute residual = G-spread minus credit curve spread. Positive residual = cheap; negative = rich.
+  </Step>
+  <Step title="Run Scenarios">
+    Call `yieldbook_scenario` with parallel shifts (-100bp, -50bp, 0, +50bp, +100bp). Extract price changes and P&L.
+  </Step>
+  <Step title="Historical Context">
+    Call `tscc_historical_pricing_summaries` to assess where current spread sits vs. history.
+  </Step>
+  <Step title="Synthesize">
+    Combine spread decomposition, scenario results, and historical context into a rich/cheap assessment with a clear recommendation.
+  </Step>
+</Steps>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install lseg@financial-services-plugins
+```
+
+Customize by adding your firm's spread benchmarks, preferred comparison bonds, or specific scenario assumptions to the skill file.
+
+## Best Practices
+
+- Always decompose total spread into risk-free + credit + residual components -- the residual reveals true richness or cheapness
+- Stress test with scenarios to confirm the view holds under different rate environments
+- For callable bonds, use OAS rather than G-spread or Z-spread
+- Compare residual spread to its own history, not just to absolute levels
+- Quantify how many bp of spread move would change the recommendation

@@ -1,0 +1,78 @@
+---
+title: "标普全球（S&P Global）插件"
+description: "使用标普 Capital IQ 数据进行AI驱动的金融研究——公司简报、业绩预览和融资摘要"
+---
+
+# 标普全球（S&P Global）插件
+
+## 什么是标普全球（S&P Global）？
+
+标普全球（S&P Global）是全球领先的金融数据、分析和评级提供商。其旗下的Capital IQ平台是投资银行（Investment Banking）、股票研究（Equity Research）、企业发展（Corporate Development）和销售团队的核心数据工具，提供覆盖全球上市和私有公司的财务数据、估值指标、交易记录和分析师预估。
+
+本插件将标普全球的金融数据能力直接集成到AI工作流中，通过预构建的技能实现自动化研究、分析和文档生成。专为需要基于权威标普全球数据进行AI辅助研究的金融专业人士设计。
+
+<Info>
+这些技能基于开放标准MCP（Model Context Protocol）构建，与平台无关。虽然插件遵循 Claude Cowork 标准，但所有技能可在各种AI平台和代理框架中使用。
+</Info>
+
+## 技能概览
+
+<CardGroup cols={3}>
+  <Card title="公司简报（Tear Sheet）" icon="file-lines">
+    使用标普 Capital IQ 实时数据生成格式化的公司简报Word文档。支持4种受众类型：股票研究（Equity Research）、投资银行/并购（IB/M&A）、企业发展（Corporate Development）和销售/业务拓展（Sales/BD）。
+  </Card>
+  <Card title="行业交易摘要（Funding Digest）" icon="handshake">
+    使用标普 Capital IQ 交易数据汇总某一行业或特定公司的近期并购和融资活动（M&A and Funding Activity）。
+  </Card>
+  <Card title="业绩预览（Earnings Preview）" icon="chart-line">
+    生成结构化的业绩预览报告（Earnings Preview），包含共识预测（Consensus Estimates）、最新指引（Guidance）、分析师情绪和关键关注主题。
+  </Card>
+</CardGroup>
+
+## 使用要求
+
+<Warning>
+所有技能需要访问标普全球数据：
+- [Capital IQ Pro](https://www.spglobal.com/market-intelligence/en/solutions/products/sp-capital-iq-pro) 订阅，或
+- [标普全球 LLM-ready API](https://www.marketplace.spglobal.com/en/solutions/kensho-llm-ready-api-%28a156fe9f-5564-4f60-a624-95d8645dc98f%29) 订阅
+</Warning>
+
+## 安装方式
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```bash
+    claude plugin install spglobal@financial-services-plugins
+    ```
+  </Tab>
+  <Tab title="Cowork">
+    1. 打开 Claude Desktop 并导航到 **Cowork** 选项卡
+    2. 点击 **Customize with Plugins**
+    3. 在 Browse Plugins 中选择 **Personal**
+    4. 点击 **加号 "+"** 添加插件
+    5. 按提示使用标普全球凭据进行身份验证
+  </Tab>
+  <Tab title="其他平台">
+    技能文件是纯 Markdown 文件。任何支持自定义指令或系统提示的AI平台都可以使用——ChatGPT、Microsoft Copilot等。
+  </Tab>
+</Tabs>
+
+## 示例提示
+
+| 技能 | 示例提示 |
+|------|---------|
+| 公司简报（Tear Sheet） | "为 Palantir 生成一份业务拓展简报" |
+| 交易摘要（Funding Digest） | "汇总数据基础设施领域的近期交易" |
+| 业绩预览（Earnings Preview） | "给我 Salesforce 的业绩预览" |
+
+<Note>
+这些技能是起点。我们鼓励您根据公司的具体流程和模板调整提示、输出和工作流程。
+
+生成的输出和数据不保证正确。**请始终验证由LLM生成的输出的准确性。**
+</Note>
+
+## 许可证
+
+基于 [Apache 2.0 许可证](https://www.apache.org/licenses/LICENSE-2.0) 授权。
+
+版权所有 2026-至今 Kensho Technologies, LLC。

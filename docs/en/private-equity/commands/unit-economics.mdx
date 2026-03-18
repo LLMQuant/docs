@@ -1,0 +1,63 @@
+---
+title: "/unit-economics"
+description: "Analyze unit economics — ARR cohorts, LTV/CAC, net retention, and revenue quality"
+---
+
+## What are Unit Economics?
+
+Unit economics measure the profitability of a business at the individual customer or unit level. Instead of looking at aggregate revenue and costs, unit economics answer: "Does each customer we acquire generate more revenue over their lifetime than it costs to acquire and serve them?" This is the foundation of determining whether a business model is fundamentally sound and scalable.
+
+PE firms care deeply about unit economics because they reveal the quality of revenue. A company growing 30% year-over-year looks great on the surface, but if it costs $5 to acquire each dollar of revenue and customers churn in 12 months, that growth is unprofitable and unsustainable. Unit economics separate high-quality businesses from growth-at-all-costs traps.
+
+## Command
+
+```bash
+/unit-economics [company name or path to data]
+```
+
+Loads the `unit-economics` skill and analyzes customer economics, ARR cohorts, net retention, and revenue quality.
+
+<Tabs>
+  <Tab title="With company name">
+    ```bash
+    /unit-economics Acme SaaS
+    ```
+  </Tab>
+  <Tab title="With data file">
+    ```bash
+    /unit-economics /path/to/cohort-data.xlsx
+    ```
+  </Tab>
+  <Tab title="Without input">
+    ```bash
+    /unit-economics
+    ```
+    Claude will ask for the target company and what data is available.
+  </Tab>
+</Tabs>
+
+## What It Analyzes
+
+**ARR / Revenue Quality** -- ARR bridge (New, Expansion, Contraction, Churn), cohort vintage analysis, revenue concentration, and contract structure.
+
+**Customer Economics** -- CAC, LTV, LTV:CAC ratio, and CAC payback period, broken down by segment.
+
+**Retention & Expansion** -- Gross retention, Net Dollar Retention (NDR), logo churn, dollar churn, and expansion rate.
+
+**Benchmarks Applied:**
+
+| Metric | Best-in-Class | Good | Concerning |
+|--------|---------------|------|------------|
+| NDR | >120% | >110% | <100% |
+| LTV:CAC | >5x | >3x | <2x |
+| Gross Retention | >95% | >90% | <85% |
+| CAC Payback | <12mo | <18mo | >24mo |
+| Rule of 40 | -- | >40% | <40% |
+
+## How to Customize
+
+Edit the `unit-economics` skill to adjust benchmark thresholds, add industry-specific metrics, or change the cohort analysis format.
+
+## Related Skill
+
+See the [Unit Economics skill](/en/private-equity/skills/unit-economics) for the full analysis framework, cohort matrix template, and revenue quality scoring methodology.

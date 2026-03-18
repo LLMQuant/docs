@@ -1,0 +1,93 @@
+---
+title: "Tax-Loss Harvesting"
+description: "Identify tax-loss harvesting opportunities, suggest replacement securities, and track wash sale windows across taxable accounts"
+---
+
+## What is Tax-Loss Harvesting?
+
+Tax-loss harvesting (TLH) is a strategy where an investor intentionally sells investments that have declined in value to realize a capital loss for tax purposes. These realized losses can then offset realized capital gains elsewhere in the portfolio, directly reducing the investor's tax bill. If losses exceed gains in a given year, up to $3,000 can be deducted against ordinary income, with any remaining losses carrying forward indefinitely.
+
+The strategy works because of a key nuance in tax law: you can sell a losing investment to capture the tax benefit, then immediately reinvest the proceeds in a **similar but not identical** investment to maintain your market exposure. Your portfolio's risk and return characteristics remain essentially unchanged, but you have generated a tangible tax benefit. Over time, this "tax alpha" can add 1-2% per year in after-tax value -- one of the most reliable sources of advisor-generated value.
+
+The critical constraint is the **wash sale rule**: if you buy a "substantially identical" security within 30 days before or after selling at a loss, the IRS disallows the loss. This applies across ALL accounts in the household, including IRAs and Roth accounts, making coordination essential.
+
+## Why It Matters
+
+Tax-loss harvesting is one of the most concrete, quantifiable ways a wealth advisor adds value. Unlike investment alpha (which is uncertain and hard to measure), tax alpha from TLH is real, measurable, and repeatable. For a high-net-worth client in the top tax bracket, harvesting $100,000 in losses can save $20,000-$37,000 in taxes (depending on short-term vs. long-term and the client's marginal rate).
+
+TLH also creates optionality: accumulated tax losses can offset gains from rebalancing, concentrated stock sales, or Roth conversions in future years. Many advisors maintain a "loss bank" for each client, strategically deploying harvested losses when they create the most value.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Unrealized Loss** | A decline in value that has not been "locked in" by selling -- it only becomes a tax benefit when the position is sold |
+| **Short-Term vs. Long-Term** | Losses on positions held <1 year are short-term (offset short-term gains taxed at ordinary income rates up to 37%); positions held >1 year are long-term (offset long-term gains taxed at 15-20%) |
+| **Wash Sale Rule** | If you buy a substantially identical security within 30 days before or after selling at a loss, the loss is disallowed and added to the cost basis of the new purchase |
+| **Substantially Identical** | The same security or one that is functionally identical; ETFs tracking different indexes but the same asset class are generally NOT substantially identical |
+| **Replacement Security** | The similar-but-not-identical security purchased after selling the losing position to maintain market exposure |
+| **Cost Basis Step-Down** | Harvesting resets the cost basis to the lower sale price, meaning more gains will be realized when the replacement security is eventually sold |
+| **Gain/Loss Budget** | The client's cumulative realized gains and losses for the year, used to determine how much harvesting creates additional tax benefit |
+
+## How It Works
+
+<Steps>
+  <Step title="Identify Harvest Candidates">
+    Scan all taxable accounts for positions with unrealized losses. Prioritize by: (1) largest absolute loss, (2) short-term losses first (higher tax benefit), (3) largest percentage loss (less likely to recover quickly).
+  </Step>
+  <Step title="Calculate Gain/Loss Budget">
+    Compute: realized short-term gains YTD, realized long-term gains YTD, realized losses YTD, net gain/loss position, carryforward losses from prior years, and target harvesting amount. Estimate tax savings at the client's marginal rate.
+  </Step>
+  <Step title="Select Replacement Securities">
+    For each harvest candidate, identify a replacement that maintains similar market exposure but is NOT substantially identical. Examples: sell SPY (S&P 500 ETF), buy IVV (different S&P 500 ETF from a different fund family); sell an individual stock, buy a sector ETF.
+  </Step>
+  <Step title="Run Wash Sale Check">
+    Before executing, verify no wash sales across ALL household accounts: 30-day lookback (did we buy substantially identical securities recently?), 30-day forward (block repurchase for 30 days), check DRIP programs (dividend reinvestments can trigger wash sales). Document the wash sale window for each trade.
+  </Step>
+  <Step title="Build Execution Plan">
+    Generate trade list: account, action (sell/buy), security, shares, estimated proceeds, estimated loss, replacement security. Summary: total losses harvested, estimated tax savings, net portfolio impact, and wash sale window dates.
+  </Step>
+  <Step title="Post-Harvest Tracking">
+    After 30+ days: optionally swap back to original securities, update cost basis records, and document for tax reporting.
+  </Step>
+</Steps>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install wealth-management@financial-services-plugins
+```
+
+Customize for your practice:
+
+```markdown
+## Approved Replacement Pairs
+| Original | Replacement | Asset Class | Tracking Error |
+|----------|-------------|-------------|----------------|
+| SPY | IVV or VOO | US Large Cap | Minimal |
+| VXUS | IXUS or ACWX | International | Low |
+| AGG | BND or SCHZ | US Agg Bond | Minimal |
+| [Add your firm's pairs] |
+
+## Minimum Harvest Threshold
+- Do not harvest losses below $[X] -- transaction costs and tracking error are not worth it
+- Prioritize short-term losses over long-term when close in size
+
+## DRIP Wash Sale Policy
+- [Your firm's policy on pausing DRIPs during wash sale windows]
+```
+
+Connect to your custodian (Schwab, Fidelity, Pershing) for automated lot-level data and cost basis tracking.
+
+## Best Practices
+
+<Warning>
+Wash sale rules are strict -- violations disallow the loss AND adjust cost basis. Always coordinate across all household accounts including retirement accounts.
+</Warning>
+
+- Substantially identical means the same security, not the same asset class -- ETFs tracking different indexes are generally fine
+- Consider the long-term cost basis step-down: harvesting resets cost basis, meaning more gains later. For clients in high-tax states with long time horizons, the math still works strongly in favor of harvesting.
+- Year-end is prime harvesting season, but opportunities exist throughout the year -- especially during market volatility
+- Mutual fund capital gains distributions in December can create additional harvesting urgency
+- Document everything for tax reporting and compliance
+- Not all losses are worth harvesting -- transaction costs and tracking error have real costs

@@ -1,0 +1,95 @@
+---
+title: "并购模型（Merger Model）技能"
+description: "Finance 101：完整解释增厚/稀释分析——合并两家公司如何影响 EPS、协同效应的作用与购买价格分配"
+---
+
+# 并购模型技能
+
+## 什么是并购模型？
+
+并购模型（Merger Model）是投资银行并购顾问业务中最核心的分析框架。它的核心目的是回答一个看似简单但至关重要的问题：**当 A 公司收购 B 公司后，合并后的公司对 A 的股东是好事还是坏事？** 这个"好事或坏事"通常用每股收益（EPS）的变化来衡量：如果合并后 EPS 增加，称为"增厚"（Accretive）；如果减少，称为"稀释"（Dilutive）。
+
+但并购的财务影响远不止于简单的 EPS 加减法。一笔并购交易涉及多个维度的分析。首先是**交易对价和融资结构**：收购方用什么"货币"支付（现金、股票、或混合支付）？现金来源是动用资产负债表上的现金还是新借债务？其次是**购买价格分配（Purchase Price Allocation, PPA）**：购买价格超过目标公司净资产的部分会被分配为商誉（Goodwill）和无形资产（Intangible Assets），后者需要摊销（Amortization），直接影响 GAAP 口径的 EPS。第三是**协同效应（Synergies）**：合并后预期的成本节约（如裁减重复部门）和收入提升（如交叉销售）——协同效应越大，交易越容易实现增厚。
+
+在投行的实际工作中，并购模型是路演材料（Pitch Deck）中的核心分析页面，也是投资委员会决策的重要依据。模型需要大量的敏感性分析（Sensitivity Analysis）——因为买家和卖家对交易溢价和协同效应的假设往往存在巨大分歧。
+
+## 为什么重要
+
+- **投行并购团队**：增厚/稀释分析是路演材料和客户咨询中的必备内容
+- **收购方管理层/董事会**：需要向股东解释为什么这笔交易对他们有利
+- **卖方顾问**：需要证明买方有能力支付要求的价格
+- **私募股权基金**：虽然 PE 更多使用 LBO 模型，但在"战略出售"退出路径中也需要并购模型
+
+## 核心概念
+
+| 中文术语 | 英文术语 | 含义 |
+|---------|---------|------|
+| 增厚 | Accretive | 并购后 EPS 增加 |
+| 稀释 | Dilutive | 并购后 EPS 减少 |
+| 控制权溢价 | Control Premium | 买方支付的高于市场价格的溢价 |
+| 购买价格分配 | PPA (Purchase Price Allocation) | 将购买价格分配到目标公司各类资产的过程 |
+| 商誉 | Goodwill | 购买价格超过净资产公允价值的差额 |
+| 协同效应 | Synergies | 合并后的成本节约和/或收入提升 |
+| 资金来源与用途 | Sources & Uses | 资金从哪里来、用到哪里去的对照表 |
+| 收支平衡协同 | Breakeven Synergies | 使 EPS 不被稀释所需的最低协同效应 |
+| 预计合并报表 | Pro Forma Financial Statements | 假设合并已完成的模拟财务报表 |
+
+## 工作流程
+
+<Steps>
+  <Step title="收集输入数据">
+    **收购方（Acquirer）：** 当前股价、总股本、EPS、P/E 倍数、税率、资产负债表数据
+
+    **目标方（Target）：** 当前股价（上市公司）、总股本、EPS 或净利润
+
+    **交易条款（Deal Terms）：** 每股收购价格、对价结构（现金/股票）、协同效应假设、交易费用
+  </Step>
+  <Step title="购买价格分析（Purchase Price Analysis）">
+    计算股权价值、企业价值（Enterprise Value）、隐含估值倍数和控制权溢价
+  </Step>
+  <Step title="资金来源与用途（Sources & Uses）">
+    | 资金来源 | 金额 | 资金用途 | 金额 |
+    |---------|------|---------|------|
+    | 新增债务（New Debt） | | 股权收购价格 | |
+    | 动用现金（Cash on Hand） | | 偿还目标方债务 | |
+    | 新发行股票（New Equity） | | 交易费用（Transaction Fees） | |
+  </Step>
+  <Step title="预计合并后 EPS（Pro Forma EPS）">
+    逐年计算（第 1-3 年）增厚或稀释百分比
+  </Step>
+  <Step title="敏感性分析（Sensitivity Analysis）">
+    - 增厚/稀释 vs. 协同效应和收购溢价
+    - 增厚/稀释 vs. 现金/股票结构比例
+    - 收支平衡协同效应（Breakeven Synergies）
+  </Step>
+  <Step title="输出成果">
+    Excel 工作簿（假设、S&U、Pro Forma P&L、增厚/稀释摘要、敏感性分析）
+  </Step>
+</Steps>
+
+## 如何添加到本地环境
+
+```bash
+claude plugin install investment-banking@financial-services-plugins
+```
+
+自定义配置：
+
+```bash
+# 设置默认预测年限
+claude config set investment-banking.merger-forecast-years 3
+
+# 设置默认协同效应实现节奏
+claude config set investment-banking.synergy-phasing "25%,75%,100%"
+```
+
+## 最佳实践
+
+<Tip>
+  - **同时展示 GAAP 和调整后（Cash）EPS**：商誉摊销影响 GAAP 但不影响现金
+  - **股票交易注意换股比例**：用收购方当前股价计算，注明新股摊薄效果
+  - **协同效应实现有时间差**：第一年通常只实现稳定状态的 25-50%
+  - **不要忽略机会成本**：动用现金牺牲了利息收入，新增债务产生利息支出
+  - **税率一致性**：协同效应和利息调整的税率应与收购方边际税率一致
+  - **包含购买价格分配**：无形资产摊销对 GAAP EPS 有重要影响
+</Tip>

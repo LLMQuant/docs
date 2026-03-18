@@ -1,0 +1,99 @@
+---
+title: "sector-overview"
+description: "Create comprehensive industry and sector landscape reports covering market dynamics, competitive positioning, key players, and thematic trends"
+---
+
+## What is a Sector Overview?
+
+A **sector overview** (also called an industry landscape report or sector primer) is a comprehensive analysis of an entire industry -- its size, growth trajectory, competitive dynamics, key players, and investment implications. It answers the fundamental question: **What is happening in this industry and where are the best investment opportunities?**
+
+Sector analysis is foundational to equity research. Before you can evaluate whether Apple is a good investment, you need to understand the smartphone industry, the services/software ecosystem, and how competitive dynamics are evolving. At sell-side firms, sector reports are published when an analyst first picks up coverage of an industry, when a client requests a landscape view, or when a thematic trend (like "AI infrastructure spending" or "GLP-1 obesity drugs") creates demand for a comprehensive primer.
+
+Investment banks also use sector analysis extensively in M&A advisory. When pitching to sell a company, bankers need to demonstrate deep industry knowledge: who are the potential buyers, what multiples are comparable transactions trading at, and what industry trends support a premium valuation?
+
+## Why It Matters
+
+- **Context for stock picking**: Individual company analysis is meaningless without industry context. A company growing 10% annually is impressive in a 3% growth industry but lagging in a 25% growth industry
+- **Top-down vs. bottom-up**: Some of the most successful investment strategies start with identifying attractive industries before selecting specific stocks within them
+- **M&A advisory**: Investment bankers advising on mergers need to map the competitive landscape, identify potential acquirers, and justify valuation multiples using industry benchmarks
+- **Client value**: Institutional investors pay for sector expertise. An analyst who can explain industry dynamics and identify inflection points is far more valuable than one who only follows individual stocks
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **TAM / SAM / SOM** | Total Addressable Market (entire market), Serviceable Addressable Market (segment the company can reach), Serviceable Obtainable Market (realistic near-term capture) |
+| **Market Structure** | Whether an industry is fragmented (many small players) or consolidated (dominated by a few) |
+| **Value Chain** | The sequence of activities from raw materials to end customer. Understanding where value accrues is essential |
+| **Barriers to Entry** | What prevents new competitors: capital requirements, regulatory licenses, network effects, switching costs, brand loyalty |
+| **Secular Trend** | A long-term structural change (e.g., cloud adoption, aging demographics) vs. a cyclical trend that reverses |
+| **Market Share Dynamics** | Which companies are gaining or losing share, and why -- often the most actionable part of sector analysis |
+| **Trading Multiples** | The P/E, EV/EBITDA, and EV/Revenue at which the sector trades, both currently and historically |
+
+## How It Works
+
+<Steps>
+  <Step title="Step 1: Define Scope">
+    Clarify the sector/subsector boundaries, purpose (client report, internal research, M&A pitch), depth (high-level 5-10 pages vs. deep dive 20-30 pages), angle (neutral landscape vs. thematic thesis), and whether to include private companies.
+  </Step>
+  <Step title="Step 2: Market Overview">
+    **Market Size and Growth**: TAM with source, historical and forecast CAGR, market segmentation by product/geography/customer type. **Industry Structure**: fragmented vs. consolidated, value chain map, business model types, barriers to entry. **Key Trends**: secular tailwinds, headwinds, technology disruption vectors, regulatory developments, M&A consolidation trends.
+  </Step>
+  <Step title="Step 3: Competitive Landscape">
+    Profile the top 5-10 players with revenue, growth, EBITDA margin, market share, and key differentiators. Analyze competitive dynamics: how companies compete (price, product, service, distribution), who is gaining/losing share and why, and disruption risk from new entrants or adjacent players.
+  </Step>
+  <Step title="Step 4: Valuation Context">
+    Map current and historical trading multiples for the sector, identify premium/discount drivers, compile recent M&A transaction multiples, and compare sector valuation to the broader market.
+  </Step>
+  <Step title="Step 5: Investment Implications">
+    Identify the best risk/reward opportunities, thematic bets that can be expressed through the sector, key bull vs. bear debates, and catalysts that could change the sector narrative.
+  </Step>
+  <Step title="Step 6: Deliver Output">
+    Word document or PowerPoint with market overview, competitive landscape map, company comparison table, valuation summary, and key charts. Excel appendix with detailed company data.
+  </Step>
+</Steps>
+
+<Note>
+  Source all market size data -- cite the research firm or methodology. Distinguish between TAM hype and realistic addressable market. A $500B TAM claim without sourcing is marketing, not analysis.
+</Note>
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install equity-research@financial-services-plugins
+```
+
+**Customizing for your use case:**
+
+If your firm has a specific sector report format or if you need to tailor the output for a specific audience (M&A pitch, client report, internal memo), edit the skill file:
+
+```bash
+open ~/.claude/skills/equity-research/sector-overview.md
+```
+
+**Connecting to industry data sources:**
+
+```json
+{
+  "mcpServers": {
+    "industry-data": {
+      "command": "industry-data-mcp",
+      "args": ["--sources", "statista,ibisworld,factset"]
+    }
+  }
+}
+```
+
+**Using your firm's PPT template:**
+
+For PowerPoint output matching your firm's branding, use `/ppt-template` to teach Claude your layout, then reference it when generating sector reports.
+
+## Best Practices
+
+- **Charts are essential**: Market size waterfall, competitive positioning matrix (2x2), valuation scatter plot, and share trend charts make the analysis visually compelling and scannable
+- **Sector overviews age fast**: Note the date prominently and flag any data that may be stale. A sector report with 2-year-old market size data is misleading
+- **Distinguish TAM hype from reality**: Many industries inflate TAM by including tangentially related markets. Be rigorous about what is actually addressable
+- **Tailor the "so what"**: If the report is for an M&A client, focus on who could buy/sell and at what multiples. If for a portfolio manager, focus on which stocks offer the best risk/reward
+- **Map the value chain explicitly**: Show where revenue and profit pools sit across the value chain. This is often the most insightful part of a sector analysis
+- **Include both bulls and bears**: Present the key debate in the sector fairly. Analysts who only present one side lose credibility

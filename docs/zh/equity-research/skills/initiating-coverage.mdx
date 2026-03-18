@@ -1,0 +1,90 @@
+---
+title: "启动覆盖（Initiating Coverage）技能"
+description: "Finance 101：完整的首次覆盖报告工作流程——公司研究、财务建模、估值、图表、报告撰写五步法"
+---
+
+# 首次覆盖技能
+
+## 什么是首次覆盖？
+
+首次覆盖报告（Initiating Coverage Report，简称 IC Report）是卖方研究分析师对一家公司进行的最全面、最深入的研究成果。如果盈利更新报告是"每季度的体检报告"，那么首次覆盖报告就是"第一次全面健康体检"——它涵盖公司的方方面面：商业模式（Business Model）、竞争优势（Competitive Advantages）、管理层（Management Team）、行业格局（Industry Landscape）、财务建模（Financial Modeling）、估值分析（Valuation Analysis），最终得出投资评级（Rating）和目标价（Target Price）。
+
+在高盛、摩根士丹利、摩根大通等顶级投行，一份高质量的首次覆盖报告通常需要 3-6 周完成，报告长度 30-50 页，包含 25-35 张图表和 12-20 张数据表格。分析师需要阅读数年的年报（10-K）和季报（10-Q），建立一个涵盖三表联动（Three-Statement Model）的 Excel 财务模型，进行 DCF（折现现金流）和可比公司分析（Comparable Company Analysis），并最终撰写一份逻辑严密、数据充分的研究报告。
+
+这份报告的意义远超研究本身。对投资银行来说，覆盖一家公司意味着建立了长期关系——未来的 IPO 承销、增发、并购顾问业务都可能由此产生。对分析师个人来说，覆盖范围的扩大和 IC Report 的质量直接影响其在 Institutional Investor（机构投资者）年度排名中的表现。
+
+## 为什么重要
+
+- **卖方分析师**：IC Report 是展示研究深度的标志性工作，直接影响分析师排名和职业发展
+- **投资银行**：覆盖一家公司是建立客户关系、获取未来交易授权的重要一步
+- **机构投资者**：高质量的 IC Report 提供了一个完整的分析框架，帮助首次了解一家公司
+- **公司管理层**：被顶级分析师覆盖本身就是对公司质量的认可，有助于提升市场关注度
+
+## 核心概念
+
+| 中文术语 | 英文术语 | 含义 |
+|---------|---------|------|
+| 首次覆盖报告 | Initiating Coverage Report | 分析师首次正式研究一家公司的全面报告 |
+| 三表联动模型 | Three-Statement Model | 利润表、资产负债表、现金流量表相互关联的财务模型 |
+| 折现现金流 | DCF (Discounted Cash Flow) | 将公司未来现金流折现到今天的估值方法 |
+| 可比公司分析 | Comparable Company Analysis (Comps) | 用同行业公司的估值倍数来估算目标公司价值 |
+| 先例交易 | Precedent Transactions | 参考历史并购交易的估值倍数 |
+| 投资评级 | Rating (Buy/Hold/Sell) | 分析师对股票的投资建议 |
+| 目标价 | Target Price | 分析师预期股票在未来 12 个月可达到的价格 |
+| 估值足球场图 | Football Field Chart | 展示不同估值方法得出的价格区间的汇总图 |
+
+## 工作流程
+
+<Warning>
+  **本技能采用单任务模式。** 每次请求只执行一个任务，五个任务需分别执行。
+</Warning>
+
+| 任务 | 名称 | 前置条件 | 输出 |
+|------|------|---------|------|
+| **1** | 公司研究（Company Research） | 公司名称/股票代码 | 6,000-8,000 字文档 |
+| **2** | 财务建模（Financial Modeling） | 10-K 或财务数据 | Excel 模型（6 个工作表） |
+| **3** | 估值分析（Valuation Analysis） | 任务 2 的财务模型 | 估值分析 + 目标价 |
+| **4** | 图表生成（Chart Generation） | 任务 1、2、3 | 25-35 张 PNG/JPG 图表 |
+| **5** | 报告组装（Report Assembly） | 所有前续任务 | 30-50 页 DOCX 报告 |
+
+**任务依赖关系：**
+
+```
+任务 1：公司研究（独立）  ──┐
+任务 2：财务建模（独立）  ──┤
+                           ├─→ 任务 3：估值分析
+                                    ↓
+                              任务 4：图表生成
+                                    ↓
+                              任务 5：报告组装
+```
+
+## 如何添加到本地环境
+
+```bash
+claude plugin install equity-research@financial-services-plugins
+```
+
+安装后可自定义覆盖报告参数：
+
+```bash
+# 设置默认报告格式标准
+claude config set equity-research.ic-standard "goldman-sachs"
+
+# 设置默认字体
+claude config set equity-research.font "Times New Roman"
+
+# 设置图表分辨率
+claude config set equity-research.chart-dpi 300
+```
+
+## 最佳实践
+
+<Tip>
+  - **任务 1 和任务 2 可并行**：公司研究和财务建模没有相互依赖关系，可以同时进行
+  - **数据时效性**：确保使用最新的年报和季报数据，过期数据会导致模型和估值不准确
+  - **质量标准**：所有输出应达到顶级投行机构标准——全面、详尽、量化、有据可查
+  - **来源透明**：每个数据点都需要可追溯的来源和可点击超链接
+  - **审核流程**：每个任务完成后应审核输出，确认无误后再继续下一个任务
+  - **最低页数要求**：最终报告至少 30 页、10,000 字——低于此标准不符合机构要求
+</Tip>

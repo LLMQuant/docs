@@ -1,0 +1,47 @@
+---
+title: "盈利预览（Earnings Preview）命令"
+description: "Finance 101：分析师如何在财报发布前做准备？构建情景分析与关注指标"
+---
+
+# 盈利预览命令
+
+## 什么是盈利预览？
+
+盈利预览（Earnings Preview）是分析师在公司发布季度财报之前所做的"备考"工作。如果说盈利分析是"考后评分"，那么盈利预览就是"考前押题"。分析师需要回答一个核心问题：**这次财报发布，什么最重要？**
+
+在华尔街，真正推动股价的往往不是绝对的业绩好坏，而是相对于市场预期的偏差。因此，盈利预览的核心在于：梳理当前的一致预期（Consensus Estimates），识别市场最关注的 3-5 个关键指标，并构建牛市（Bull Case）、基准（Base Case）和熊市（Bear Case）三种情景。许多顶级买方机构的组合经理（Portfolio Manager）会在财报前阅读这类前瞻分析，用于调整仓位和管理风险。
+
+**使用方式：** `/equity-research:earnings-preview [公司股票代码]`
+
+## 命令工作流程
+
+加载 `earnings-preview` 技能，依据以下内容构建财报前分析：
+- 一致预期（Consensus Estimates）
+- 关键关注指标（Key Metrics to Watch）
+- 牛市/基准/熊市情景分析（Bull/Base/Bear Scenarios）
+
+若已提供股票代码，直接使用；否则询问用户即将发布财报的目标公司。
+
+<Note>
+  盈利预览用于财报发布**前**，帮助投资者设置仓位方向、建立多空情景并识别将驱动股价反应的关键因素。
+</Note>
+
+## 输出内容
+
+一页式财报前瞻，包含：
+- 公司、季度、财报日期与发布时间（盘前/盘后）
+- 一致预期估值表
+- 关键关注指标（按重要性排序）
+- 牛市/基准/熊市情景表（含股价反应预判）
+- 催化剂清单
+- 交易设置：近期股价表现、期权隐含波动区间（Implied Move）
+
+## 输出自定义
+
+```bash
+# 基本用法
+/equity-research:earnings-preview AAPL
+
+# 指定关注主题
+/equity-research:earnings-preview TSLA --focus "margins and delivery guidance"
+```

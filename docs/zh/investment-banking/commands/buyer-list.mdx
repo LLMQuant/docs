@@ -1,0 +1,50 @@
+---
+title: "买方名单（Buyer List）命令"
+description: "Finance 101：如何识别战略买家 vs 财务买家——构建潜在收购方名单"
+---
+
+# 买方名单命令
+
+## 什么是买方名单？
+
+买方名单（Buyer List，也叫 Buyer Universe）是卖方并购流程中的关键起点工具。当投资银行被授权代表客户出售一家公司时，第一个战略性问题就是："谁可能想买？"买方名单就是对这个问题的系统性回答。
+
+潜在买家通常分为两大类。**战略买家（Strategic Buyers）** 是那些因为业务协同效应（Synergies）而对目标公司感兴趣的运营型企业——可能是直接竞争对手（想获取市场份额）、相邻市场玩家（想进入新领域）、纵向整合者（想控制供应链）或大型平台公司（想通过补强收购填补能力缺口）。**财务买家（Financial Buyers）** 主要是私募股权基金（Private Equity, PE），他们的目标是以合理价格收购公司、通过运营改善和杠杆（Leverage）提升价值，然后在 3-7 年后出售获利。
+
+构建买方名单是一门"质量优于数量"的艺术——精心研究的 30-40 个高匹配度买家，远优于 200 个泛泛罗列的名字。
+
+**使用方式：** `/investment-banking:buyer-list [公司或行业]`
+
+## 命令工作流程
+
+加载 `buyer-list` 技能，构建潜在战略买家和财务买家宇宙。
+
+若已提供公司或行业信息，直接使用；否则询问用户目标公司的详细情况。
+
+<Note>
+  质量优于数量。同时，需检查直接竞争对手的反垄断风险（Antitrust Risk），并标注可能面临监管审查的买家。
+</Note>
+
+## 买家类型
+
+<CardGroup cols={2}>
+  <Card title="战略买家（Strategic Buyers）">
+    直接竞争对手、相邻市场玩家、纵向整合者及平台构建者。关注战略匹配度和协同效应。
+  </Card>
+  <Card title="财务买家（Financial Buyers / PE）">
+    平台型投资者、补强型买家（Add-On / Bolt-On）和成长型股权投资方。关注回报率和退出策略。
+  </Card>
+</CardGroup>
+
+## 输出自定义
+
+```bash
+# 基本用法
+/investment-banking:buyer-list "mid-market industrial services company"
+
+# 指定买家类型侧重
+/investment-banking:buyer-list "SaaS company" --focus "PE buyers with software portfolios"
+
+# 指定市场
+/investment-banking:buyer-list "Acme Corp" --market "US and Europe"
+```

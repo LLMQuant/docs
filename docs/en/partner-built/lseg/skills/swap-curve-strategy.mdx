@@ -1,0 +1,55 @@
+---
+title: "Swap Curve Strategy Analysis"
+description: "Analyze the interest rate swap curve, overlay government and inflation curves, and identify curve trade opportunities"
+---
+
+## What is Swap Curve Strategy?
+
+Interest rate swaps are the most widely traded derivatives in the world, with hundreds of trillions of dollars in notional outstanding. In a standard **interest rate swap**, one party agrees to pay a fixed interest rate and receive a floating rate (e.g., SOFR in USD, ESTR in EUR) for a specified period. The **swap curve** plots the fixed rates at which these swaps can be transacted across different maturities.
+
+The swap curve is critically important because it reflects the market's collective expectation of future interest rates and credit conditions. The **2s10s slope** (the difference between the 10-year and 2-year swap rate) is one of the most watched indicators in fixed income. A steep curve suggests the market expects rates to rise or the economy to strengthen; a flat or inverted curve suggests expectations of rate cuts or economic weakness.
+
+**Curve trades** involve taking positions at different points on the curve to profit from changes in its shape. A **steepener** profits when the curve gets steeper (long the front end, short the back end). A **flattener** profits when the curve flattens. A **butterfly** combines three tenors to profit from changes in curvature (e.g., 2s5s10s butterfly: long the belly, short the wings). These trades are typically constructed to be **DV01-neutral** (hedged against parallel shifts) so they express a pure view on curve shape.
+
+## Why It Matters
+
+Swap curve analysis is the daily starting point for rates traders, portfolio managers, and macro strategists. It integrates monetary policy expectations, inflation forecasts, credit conditions, and supply/demand dynamics into a single, observable curve. Changes in the swap curve directly impact the pricing of mortgages, corporate bonds, structured products, and virtually every fixed-rate financial instrument.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Swap Rate** | The fixed rate in an interest rate swap that makes the contract's net present value zero at inception |
+| **Swap Spread** | Swap rate minus government bond yield at the same maturity -- measures credit/funding conditions in the banking system |
+| **2s10s Slope** | 10-year swap rate minus 2-year swap rate -- the most common curve slope measure |
+| **Butterfly** | A three-legged trade (e.g., 2s5s10s) that expresses a view on curve curvature |
+| **DV01** | Dollar Value of 01 -- the P&L from a 1 basis point change in interest rates; used to size curve trades neutrally |
+| **Real Rate** | Nominal swap rate minus inflation breakeven rate -- indicates whether monetary policy is restrictive or accommodative |
+| **Carry and Roll-Down** | The return from holding a curve trade as time passes (carry from coupon/funding, roll-down from curve shape) |
+
+## How It Works
+
+<Steps>
+  <Step title="Discover Swap Templates">Call `ir_swap` in list mode for the target currency. Identify available indices and tenors.</Step>
+  <Step title="Build Swap Curve">Call `ir_swap` in price mode for standard tenors (2Y, 5Y, 7Y, 10Y, 20Y, 30Y). Extract par swap rate and DV01.</Step>
+  <Step title="Overlay Government Curve">Call `interest_rate_curve` (list then calculate). Compute swap spread at each tenor.</Step>
+  <Step title="Inflation Decomposition">Call `inflation_curve` (search then calculate). Compute real rate = nominal minus inflation breakeven.</Step>
+  <Step title="Compute Curve Metrics">From the swap curve: 2s10s slope, 5s30s slope, 2s5s10s butterfly. Classify curve shape (normal/flat/inverted/humped).</Step>
+  <Step title="Synthesize">Combine into analysis with swap curve table, swap spreads, real rate decomposition, curve metrics, and trade recommendations with DV01-neutral sizing.</Step>
+</Steps>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install lseg@financial-services-plugins
+```
+
+Customize by adding your firm's historical curve metrics, preferred trade structures, or risk limits.
+
+## Best Practices
+
+- Always include DV01-neutral sizing for trade recommendations -- a steepener without sizing guidance is incomplete
+- Include carry and roll-down estimates for any trade recommendation
+- Compare current curve metrics to historical ranges to assess relative value
+- Real rate decomposition adds critical context -- a steep nominal curve with flat real rates tells a different story than a steep nominal curve with steep real rates
+- For cross-currency analysis, compare swap curves across currencies to identify relative opportunities

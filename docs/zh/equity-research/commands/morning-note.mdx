@@ -1,0 +1,39 @@
+---
+title: "晨报（Morning Note）命令"
+description: "Finance 101：什么是晨报？买方交易员每天早上最先看什么"
+---
+
+# 晨报命令
+
+## 什么是晨报？
+
+晨报（Morning Note）是卖方研究分析师每天清晨向买方客户发送的简短市场通讯。在华尔街的工作节奏中，每天早上 7:00 的晨会（Morning Meeting / Morning Call）是一天工作的起点。在这个 15-30 分钟的会议上，销售团队（Sales）、交易员（Traders）和研究分析师快速交换信息：隔夜发生了什么？哪些公司发布了财报？有什么值得关注的新闻？今天有什么交易机会？
+
+晨报就是这个会议的书面版本。它必须在 2 分钟内读完——组合经理（Portfolio Manager）和交易员没有时间阅读长篇大论。一份好的晨报有三个特征：**简洁**（不超过一页）、**有观点**（不只是转述新闻，要表达分析师的判断）、**可操作**（告诉读者应该怎么做）。
+
+**使用方式：** `/equity-research:morning-note`
+
+## 命令工作流程
+
+本命令将自动执行，无需额外参数。加载晨报技能后，将生成：
+- 隔夜重要发展的简明摘要
+- 覆盖标的的财报反应快评（Flash Comment）
+- 关键市场驱动因素
+- 可操作的交易思路（Trade Ideas）
+
+<Tip>
+  晨报设计为 2 分钟内可读完的简明格式，采用 7 点晨会标准——内容简洁、有观点、可操作。
+</Tip>
+
+## 输出自定义
+
+```bash
+# 基本用法（自动生成当日晨报）
+/equity-research:morning-note
+
+# 指定关注板块
+/equity-research:morning-note --sector "technology"
+
+# 包含宏观背景
+/equity-research:morning-note --include-macro
+```

@@ -1,0 +1,52 @@
+---
+title: "量化筛选（Screening）命令"
+description: "Finance 101：如何系统性地发现投资机会？量化筛选与主题研究"
+---
+
+# 量化筛选命令
+
+## 什么是量化筛选？
+
+量化筛选（Stock Screening）是投资想法生成（Idea Generation）的第一步。面对全球数千只上市股票，分析师不可能一一深入研究，因此需要先用量化指标"筛"出一批值得深入分析的候选标的。这就像是用筛子过沙——通过设定一组财务和估值条件，快速缩小范围。
+
+不同的投资风格使用不同的筛选标准。价值投资者（Value Investor）可能关注低市盈率（P/E）、高自由现金流收益率（FCF Yield）；成长投资者（Growth Investor）可能寻找收入加速增长、利润率扩张的公司；做空分析师则可能筛选应收账款增速超过收入增速、内部人士大量减持的"红旗"信号。
+
+重要的是，筛选结果只是起点，不是终点。通过量化筛选的公司还需要进行基本面分析（Fundamental Analysis），验证数字背后的商业逻辑是否成立。
+
+**使用方式：** `/equity-research:screen [筛选条件，例如"被低估的中盘科技股"]`
+
+## 命令工作流程
+
+加载 `idea-generation` 技能，运行量化筛选或主题研究。
+
+若已提供筛选条件，直接使用；否则询问用户的筛选偏好（多/空方向、行业、风格、主题）。
+
+## 支持的筛选类型
+
+<CardGroup cols={2}>
+  <Card title="价值筛选（Value Screen）">
+    低市盈率（P/E）、低 EV/EBITDA、高自由现金流收益率（FCF Yield >5%）、内部人士买入
+  </Card>
+  <Card title="成长筛选（Growth Screen）">
+    收入增长 >15%、利润增长 >20%、收入加速增长、利润率持续扩张
+  </Card>
+  <Card title="质量筛选（Quality Screen）">
+    连续 5 年收入增长、稳定利润率、ROE >15%、低负债率（Low Leverage）
+  </Card>
+  <Card title="做空筛选（Short Screen）">
+    收入下滑、利润率压缩、应收账款/库存异常增长、内部人士减持
+  </Card>
+</CardGroup>
+
+## 输出自定义
+
+```bash
+# 自然语言描述
+/equity-research:screen "undervalued mid-cap tech stocks"
+
+# 指定具体参数
+/equity-research:screen --style value --sector technology --market-cap mid
+
+# 主题型筛选
+/equity-research:screen --theme "AI infrastructure beneficiaries"
+```

@@ -1,0 +1,62 @@
+---
+title: "融资摘要（Funding Digest）"
+description: "使用标普 Capital IQ 数据生成专业的单页PPT，汇总交易流和融资轮次信息"
+---
+
+# 每周交易流摘要
+
+## 什么是交易流摘要（Funding Digest）？
+
+交易流摘要（Funding Digest / Deal Flow Summary）是金融专业人士用来追踪特定行业或市场融资活动（Funding Activity）的周期性报告。它汇总了近期的风险投资（Venture Capital, VC）融资轮次、私募股权（Private Equity）交易和并购（M&A）活动，帮助投资者、企业发展（Corporate Development）团队和行业分析师了解资本流向（Capital Flows）、估值趋势（Valuation Trends）和市场热点（Market Themes）。
+
+本技能使用标普全球 Capital IQ 数据，生成分析师质量的**单页PowerPoint**，汇总所关注行业或公司的近期融资轮次信息。
+
+## 适用场景
+
+- "给我本周的交易流摘要（Weekly Deal Flow Summary）"
+- "[行业] 每周融资回顾"
+- "[行业] 最近有哪些交易？"
+- "交易汇总" / "资本市场更新（Capital Markets Update）"
+
+## 工作流程
+
+<Steps>
+  <Step title="确定覆盖范围与时间段">
+    确定行业、特定公司和时间段（默认：过去7天）
+  </Step>
+  <Step title="构建公司宇宙（Company Universe）">
+    种子公司 → 预验证标识符 → 通过竞争对手扩展 → 目标每个行业15-40家
+  </Step>
+  <Step title="拉取融资轮次（Funding Rounds）">
+    分批查询融资数据，提取交易ID、日期、金额、估值（Valuation）、领投方（Lead Investors）、轮次类型（Round Type）
+  </Step>
+  <Step title="识别亮点与趋势">
+    标记重要交易（≥1亿美元轮次、Down Round、新晋独角兽 Unicorn、估值跳升）。提炼3-5个关键要点（Key Takeaways）
+  </Step>
+  <Step title="生成PPTX">
+    使用 `pptxgenjs` 创建单页PowerPoint——统计卡片、关键要点和交易明细表
+  </Step>
+</Steps>
+
+## 幻灯片布局
+
+```
++-------------------------------------------------------------+
+|  交易流摘要（Deal Flow Summary）                               |
+|  [时间段] · [行业]                              [日期]         |
+|--------------------------------------------------------------|
+|  融资总额    轮次数    平均投前估值    最大轮次                   |
+|  $X.XB      N        $X.XB         $X.XB                    |
+|                                                              |
+|  关键要点（Key Takeaways）                                    |
+|  1. ...  2. ...  3. ...                                      |
+|                                                              |
+|  重要交易（Notable Deals）                                    |
+|  公司 | 类型 | 日期 | 金额 | 投前估值 | 投后估值                |
+|  [页脚：数据来源：标普全球 Capital IQ | AI免责声明]              |
++-------------------------------------------------------------+
+```
+
+<Note>
+**AI免责声明（必填）：** "分析由AI生成 — 请确认所有输出（AI-generated analysis — verify all outputs）" 必须出现在幻灯片页脚中。
+</Note>

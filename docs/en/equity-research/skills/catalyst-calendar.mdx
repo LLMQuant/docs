@@ -1,0 +1,96 @@
+---
+title: "catalyst-calendar"
+description: "Build and maintain a calendar of upcoming catalysts across a coverage universe -- earnings, conferences, regulatory decisions, and macro events"
+---
+
+## What is a Catalyst Calendar?
+
+A **catalyst calendar** is a structured tracking system for upcoming events that could move stock prices across an analyst's coverage universe. It maps out earnings dates, product launches, regulatory decisions, industry conferences, and macroeconomic data releases on a timeline, with assessments of each event's expected impact and implications for portfolio positioning.
+
+In professional investing, a catalyst is any event that could cause the market to reprice a stock -- either because it reveals new information (earnings results, FDA approval, court ruling) or because it changes the narrative (management departure, strategic pivot, activist involvement). Catalysts are the bridge between fundamental analysis ("this stock is undervalued") and actionable timing ("the market will recognize this undervaluation when X happens").
+
+Event-driven hedge funds like Paulson & Co, Greenlight Capital, and Elliott Management build their entire strategies around catalysts. Even long-only fundamental investors at firms like Capital Group or T. Rowe Price use catalyst calendars to manage risk, time entries, and prepare for volatility events.
+
+## Why It Matters
+
+- **Preparation beats reaction**: Knowing that a company reports earnings next Tuesday lets you prepare a preview note, update your model, and brief PMs -- rather than scrambling after the fact
+- **Risk management**: Binary events (FDA approvals, court rulings) can cause 20%+ moves. Knowing they are coming lets you size positions appropriately or hedge
+- **Competitive advantage**: The analyst who can tell a PM "three things happening in the next two weeks that matter for your portfolio" is far more valuable than one who only reacts to news
+- **Pattern recognition**: Over time, tracking catalysts and their outcomes builds intuition about how markets respond to different event types
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Binary Event** | An event with two discrete outcomes (approve/reject, beat/miss) that causes a large, immediate price move |
+| **Earnings Season** | The 3-week period each quarter when most companies report results (Jan, Apr, Jul, Oct) |
+| **Investor Day / Analyst Day** | Company-hosted event to present long-term strategy -- can be a positive or negative catalyst |
+| **Lockup Expiration** | Date when post-IPO shareholders can first sell their stock, often causing downward pressure |
+| **Pre-Announce** | When a company discloses results (positive or negative) ahead of the scheduled date |
+| **Conference Attendance** | Which companies present at industry conferences can signal strategic intentions |
+| **FOMC Meeting** | Federal Reserve interest rate decisions that affect all equities, especially financials and growth stocks |
+
+## How It Works
+
+<Steps>
+  <Step title="Step 1: Define Coverage Universe">
+    Specify the list of companies to track, sector/industry focus, whether to include macro events, and the time horizon (next 2 weeks, month, or quarter).
+  </Step>
+  <Step title="Step 2: Gather Catalysts Across Four Categories">
+    **Earnings & Financial**: quarterly dates, investor days, capital markets days, debt maturities. **Corporate**: product launches, FDA approvals, contract renewals, M&A milestones, management transitions, lockup expirations. **Industry**: conferences, trade shows, regulatory rulings, industry data releases. **Macro**: FOMC meetings, jobs/CPI/GDP releases, central bank decisions globally.
+  </Step>
+  <Step title="Step 3: Build the Calendar View">
+    Organize events in a structured table with date, event description, company/sector, event type, impact rating (High/Medium/Low), current positioning, and notes.
+  </Step>
+  <Step title="Step 4: Generate Weekly Preview">
+    Each week, produce a forward-looking summary: this week's key events with consensus expectations and your view, next week's preview, and position implications including any pre-positioning recommendations or risk management ahead of binary events.
+  </Step>
+  <Step title="Step 5: Deliver Output">
+    Excel workbook with calendar view and sortable columns, weekly preview note (markdown), and optional Google Calendar integration.
+  </Step>
+</Steps>
+
+<Warning>
+  Earnings dates shift frequently. Always verify against company IR pages and Bloomberg/FactSet closer to the date. A calendar with wrong dates is worse than no calendar.
+</Warning>
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install equity-research@financial-services-plugins
+```
+
+**Customizing for your coverage:**
+
+Edit the skill file to include your specific coverage universe and event categories:
+
+```bash
+open ~/.claude/skills/equity-research/catalyst-calendar.md
+```
+
+**Connecting to calendar data:**
+
+```json
+{
+  "mcpServers": {
+    "earnings-calendar": {
+      "command": "earnings-calendar-mcp",
+      "args": ["--provider", "factset"]
+    }
+  }
+}
+```
+
+**Building recurring templates:**
+
+Some catalysts are recurring (monthly industry data like auto sales, retail same-store sales). Build a template and auto-populate these so you only need to update non-recurring events.
+
+## Best Practices
+
+- **Color-code by impact**: Red = high impact (could move stock 5%+), Yellow = moderate (1-3% potential), Green = routine (informational)
+- **Track pre-announce risk**: Some companies have a history of pre-announcing. Note this pattern in the calendar
+- **Note conference attendance**: Which companies are presenting at an industry conference -- and which are conspicuously absent -- can signal strategic intent
+- **Archive past catalysts with outcomes**: Did the stock actually move as expected? Over time, this builds pattern recognition about which events matter and which do not
+- **Check fund vintage for PE sponsors**: A financial sponsor nearing end of investment period may be more motivated to act, making their portfolio companies more likely to pursue M&A or IPO events
+- **Update weekly at minimum**: A stale calendar is worse than no calendar. Set a recurring time each Friday to refresh for the upcoming week

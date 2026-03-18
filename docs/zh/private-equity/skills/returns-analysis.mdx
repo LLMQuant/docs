@@ -1,0 +1,72 @@
+---
+title: "PE回报分析（Returns Analysis）技能"
+description: 为私募股权交易评估构建IRR/MOIC敏感性分析表——回报驱动因素详解
+---
+
+# 回报分析技能
+
+## 什么是PE回报分析？
+
+PE回报分析是量化评估一笔杠杆收购（LBO, Leveraged Buyout）投资回报的核心工具。PE基金的回报来源可以分解为三个驱动因素，理解它们的相对贡献是评估交易质量的关键：
+
+**EBITDA增长**——通过收入增长和利润率提升使企业的盈利能力增加。这是最"真实"的价值创造，因为它来自企业基本面的改善。例如，进入时EBITDA为1000万美元，退出时增长到1800万美元，这部分增长直接转化为股权价值。
+
+**估值倍数扩张（Multiple Expansion）**——退出时的EV/EBITDA倍数高于进入时。这可能来自企业质量的提升（如从项目型收入转向经常性收入）、市场热度变化或通过平台化建设（Platform Build）重新定位企业。但倍数扩张具有不确定性，保守的投资者通常假设"倍数不变"（即退出倍数等于进入倍数）。
+
+**去杠杆效应（Deleveraging）**——PE收购通常使用大量债务融资（通常为EBITDA的4-6倍），在持有期内用企业的自由现金流（Free Cash Flow）偿还债务。随着债务减少，更大比例的企业价值归属于股权持有者，产生杠杆放大效应。这就是为什么PE的股权回报率通常高于纯股权投资。
+
+IRR（Internal Rate of Return，内部收益率）和MOIC（Multiple on Invested Capital，投资回报倍数）是PE行业两个最核心的回报指标。IRR考虑了资金的时间价值——更快退出意味着更高IRR；MOIC则衡量绝对的资金倍增——不考虑时间因素。两者需要结合使用：一个2年3倍的交易IRR很高但绝对回报有限，一个8年3倍的交易MOIC相同但IRR大幅降低。
+
+## 为什么重要
+
+回报分析是PE投资决策的量化基础。投委会（IC）需要理解在不同假设下交易的回报特征：如果增长不及预期怎么办？如果退出倍数收缩怎么办？如果无法按计划偿还债务怎么办？敏感性分析（Sensitivity Analysis）正是通过系统性地变动关键假设，展示回报对各因素的敏感程度，帮助决策者理解最好和最坏的情况。
+
+## 核心概念
+
+| 术语 | 英文 | 说明 |
+|------|------|------|
+| 内部收益率 | IRR (Internal Rate of Return) | 使投资净现值为零的折现率，年化回报指标 |
+| 投资回报倍数 | MOIC (Multiple on Invested Capital) | 退出权益价值 / 投入权益资本 |
+| 杠杆收购 | LBO (Leveraged Buyout) | 使用债务+股权收购企业的经典PE策略 |
+| 去杠杆 | Deleveraging | 用经营现金流偿还收购债务 |
+| 估值倍数扩张 | Multiple Expansion | 退出倍数高于进入倍数 |
+| 回报归因瀑布 | Returns Attribution Waterfall | 将总回报分解为增长/倍数/去杠杆三部分的可视化 |
+| 敏感性分析 | Sensitivity Analysis | 改变关键假设测试对回报的影响 |
+
+## 工作流程
+
+<Note>
+  **触发条件**：当用户提及"回报分析"、"IRR敏感性"、"MOIC分析表"、"这笔交易的回报是多少"、"建模回报"或"快速测算"时自动激活。
+</Note>
+
+### 第一步：收集交易输入数据
+**进入端**：进入EBITDA（LTM或NTM）、进入倍数（EV/EBITDA）、企业价值（Enterprise Value）、权益出资
+**融资结构**：优先级债务（Senior Debt）、次级债务/夹层（Mezzanine）、总杠杆比率
+**运营假设**：收入CAGR（年复合增长率）、EBITDA利润率走势、CapEx占比、营运资本变动
+**退出端**：持有期（Holding Period）、退出倍数
+
+### 第二步：基准情景（Base Case）回报
+计算MOIC、IRR、现金回报倍数，呈现回报归因瀑布（EBITDA增长、倍数扩张/收缩、去杠杆贡献）
+
+### 第三步：敏感性分析表
+构建双维敏感性矩阵：进入倍数 vs. 退出倍数、EBITDA增长率 vs. 退出倍数、杠杆比率 vs. 退出倍数、持有期 vs. 退出倍数
+
+### 第四步：场景分析（Scenario Analysis）
+乐观（Upside）、基准（Base）、悲观（Downside）三情景对比
+
+### 第五步：输出
+Excel工作簿（含假设、回报测算、敏感性分析表），以及投委会演示用一页纸回报摘要
+
+## 如何添加到本地环境
+
+```bash
+claude plugin install private-equity@financial-services-plugins
+```
+
+可通过 `/returns` 命令触发。支持直接输入交易参数或从已有分析中提取。可自定义敏感性分析的维度和区间。
+
+## 最佳实践
+
+<Note>
+  始终同时展示扣费前（Gross）和扣费后（Net of Fees）的回报。管理层跟投（Management Rollover）和联合投资（Co-Investment）会改变权益出资金额。分红再贷款（Dividend Recapitalization）或中间期分配会显著影响IRR。不要忘记交易成本（通常为EV的2-4%）。税务考虑（资产交易 vs. 股权交易、338(h)(10)选择权）可能影响税后回报。
+</Note>

@@ -1,0 +1,87 @@
+---
+title: "财富管理（Wealth Management）插件概览"
+description: 什么是财富管理？财务规划、投资管理、税务优化、遗产规划——面向高净值个人和家族的全方位金融服务
+---
+
+# 财富管理（Wealth Management）入门指南
+
+<Note>
+  本插件由 Anthropic FSI 团队构建，当前版本为 0.1.0。
+</Note>
+
+## 什么是财富管理（Wealth Management）？
+
+财富管理（Wealth Management）是面向高净值个人（HNWI, High-Net-Worth Individual，通常指可投资资产超过100万美元）和家族提供的综合性金融服务。与简单的投资管理不同，财富管理涵盖了客户财务生活的方方面面——投资管理（Investment Management）、财务规划（Financial Planning）、税务优化（Tax Planning）、遗产规划（Estate Planning）、风险管理（Risk Management）和慈善捐赠规划（Philanthropic Planning）。
+
+财富管理的核心理念是"以客户为中心"——每位客户的目标、风险承受能力（Risk Tolerance）、人生阶段和家庭情况各不相同，因此需要高度个性化的解决方案。一位刚刚创业成功退出的40岁企业家、一对即将退休的60岁夫妇、一个需要跨代传承的家族——他们需要的财富管理方案截然不同。
+
+财富管理顾问（Wealth Advisor / Financial Advisor）在这一过程中扮演"财务医生"的角色，定期与客户会面（通常每季度一次），审查投资组合表现，更新财务计划，提供主动建议。优秀的财富管理不在于追求最高回报，而在于帮助客户实现人生目标——确保退休时有足够的收入、子女教育资金充足、遗产高效传承、税务负担最小化。
+
+## 服务对象
+
+财富管理服务主要面向以下群体：
+
+- **高净值个人（HNWI）和超高净值个人（UHNWI）**：可投资资产超过100万或1000万美元的个人
+- **家族（Family）**：包含多代人、多个家庭成员的复杂财务安排
+- **企业家和高管**：涉及股权薪酬（Equity Compensation）、集中持仓（Concentrated Position）管理等特殊需求
+- **退休人员**：需要收入规划（Income Planning）和资产保值（Wealth Preservation）
+
+## 功能概述
+
+<CardGroup cols={2}>
+  <Card title="客户审阅准备（Client Review）" icon="users">
+    为季度审阅、年度检视或临时客户会议生成投资组合业绩分析（Performance Review）、资产配置（Asset Allocation）审查和谈话要点
+  </Card>
+  <Card title="财务规划（Financial Planning）" icon="calculator">
+    构建或更新全面的财务计划，涵盖退休预测（Retirement Projection）、教育资金（529 Plan）、遗产规划（Estate Planning）和现金流分析
+  </Card>
+  <Card title="投资组合再平衡（Portfolio Rebalancing）" icon="scale-balanced">
+    分析资产配置漂移（Drift），生成税务友好（Tax-Efficient）的再平衡交易建议
+  </Card>
+  <Card title="客户报告（Client Report）" icon="file-chart-line">
+    生成专业的客户绩效报告（Performance Report），适用于季度或年度分发
+  </Card>
+  <Card title="投资提案（Investment Proposal）" icon="presentation-screen">
+    为潜在客户（Prospect）创建个性化投资提案，涵盖推荐配置和预期收益
+  </Card>
+  <Card title="税损收割（Tax-Loss Harvesting）" icon="scissors">
+    扫描应税账户（Taxable Account）中的可收割亏损，建议替代证券并管理洗售规则（Wash Sale Rules）窗口期
+  </Card>
+</CardGroup>
+
+## 命令列表
+
+| 命令 | 描述 |
+|------|------|
+| `/client-review` | 为客户审阅会议（Client Review Meeting）做准备 |
+| `/financial-plan` | 构建或更新财务计划（Financial Plan） |
+| `/rebalance` | 分析配置漂移（Drift）并生成再平衡交易 |
+| `/client-report` | 生成客户绩效报告（Performance Report） |
+| `/proposal` | 为潜在客户（Prospect）创建投资提案 |
+| `/tlh` | 识别税损收割（Tax-Loss Harvesting）机会 |
+
+## 核心技能
+
+- **客户审阅准备**（Client Review）：为客户会议准备投资组合业绩摘要和谈话要点
+- **财务规划**（Financial Plan）：构建全面的财务规划——退休、教育、遗产、风险
+- **投资组合再平衡**（Portfolio Rebalance）：分析资产配置漂移（Drift）并生成交易建议
+- **客户报告**（Client Report）：生成专业的客户绩效报告
+- **投资提案**（Investment Proposal）：为潜在客户（Prospect）创建个性化提案
+- **税损收割**（Tax-Loss Harvesting）：识别税损收割机会并管理洗售规则（Wash Sale Rules）
+
+## 快速开始
+
+<Steps>
+  <Step title="准备客户审阅">
+    使用 `/client-review [客户姓名]` 生成会议材料包
+  </Step>
+  <Step title="更新财务计划">
+    使用 `/financial-plan [客户姓名]` 构建或更新财务规划
+  </Step>
+  <Step title="执行再平衡（Rebalancing）">
+    使用 `/rebalance [客户姓名或账户]` 分析配置漂移并生成交易建议
+  </Step>
+  <Step title="年末税务规划（Year-End Tax Planning）">
+    使用 `/tlh [客户姓名或账户]` 扫描税损收割机会
+  </Step>
+</Steps>

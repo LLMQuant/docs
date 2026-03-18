@@ -1,0 +1,82 @@
+---
+title: "Deal Sourcing"
+description: "PE deal sourcing workflow — discover target companies, check CRM for existing relationships, and draft personalized founder outreach emails"
+---
+
+## What is Deal Sourcing?
+
+Deal sourcing is the process of finding companies to invest in. It is the starting point of every PE deal and arguably the most important driver of fund performance. The best investments often come not from competitive auctions run by investment banks, but from proprietary relationships where the PE firm has built trust with a founder or CEO over months or years before a transaction happens.
+
+There are two primary sourcing channels. **Intermediated deals** come through investment banks and brokers who run a formal sale process, often contacting dozens of potential buyers in a competitive auction. **Proprietary deals** come from the firm's own outreach -- identifying attractive companies, building relationships with founders, and being the trusted partner when the owner is ready to explore a transaction. Proprietary deals typically result in lower purchase prices and better terms because there is less competition.
+
+The modern PE sourcing engine combines systematic market mapping (identifying every company in a target sector/geography), CRM tracking (logging every interaction with founders and intermediaries), and persistent but respectful outreach. Many deals take 2-3 years of relationship building before they transact.
+
+## Why It Matters
+
+The sourcing pipeline is the lifeblood of a PE firm. Firms that source well get access to better companies at better prices. Firms that rely solely on auction processes end up paying top dollar and competing against dozens of other buyers.
+
+Top PE firms like Vista Equity Partners, Thoma Bravo, and Hg Capital have built dedicated sourcing teams that operate like enterprise sales organizations -- with territory coverage, call quotas, CRM hygiene, and pipeline metrics. Lower middle market firms rely more on personal networks and regional relationships.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Proprietary Deal** | A deal sourced directly by the PE firm, without an intermediary running a competitive auction |
+| **Intermediated / Auction** | A deal run by an investment bank, where multiple potential buyers compete in a structured process |
+| **CIM** | Confidential Information Memorandum -- the marketing document sent to potential buyers in an intermediated process |
+| **Cold Outreach** | Contacting a founder or CEO who has not expressed interest in selling, to begin a relationship |
+| **CRM** | Customer Relationship Management system -- tracks all interactions with founders, intermediaries, and portfolio companies |
+| **Market Map** | A comprehensive list of every company in a target sector, geography, and size range |
+
+## How It Works
+
+<Steps>
+  <Step title="Define Target Criteria">
+    Specify sector/industry focus (e.g., "B2B SaaS in healthcare"), deal parameters (revenue range, EBITDA range, growth profile, geography), and ownership type (founder-owned, PE-backed, corporate carve-out).
+  </Step>
+  <Step title="Discover Companies">
+    Research and identify potential target companies matching criteria. Use web search, industry reports, conference attendee lists, trade publications, and competitor landscapes. Output a shortlist of 5-8 companies with: name, description, estimated revenue/size, location, founder/CEO name, website, and why they fit the thesis.
+  </Step>
+  <Step title="CRM Check">
+    Before outreach, check if the company or founder already exists in the firm's CRM. Search email (Gmail) for prior correspondence, search Slack for internal mentions or discussions, and flag any existing relationships, prior passes, or known context.
+  </Step>
+  <Step title="Draft Founder Outreach">
+    Write personalized cold emails to founders/CEOs. Keep it professional but warm (4-6 sentences max), reference something specific about their company, and include a soft ask for a brief conversation. Never use generic templates.
+  </Step>
+</Steps>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install private-equity@financial-services-plugins
+```
+
+To customize sourcing for your firm:
+
+```markdown
+## Firm Introduction
+[Your Firm Name] is a [size] private equity firm focused on [sectors].
+We partner with founders of companies doing [$X-$Y] in revenue.
+Our approach is [describe -- e.g., "operator-friendly, long-term partnership"].
+
+## Outreach Style
+- Tone: [Professional but casual / Formal / Conversational]
+- Length: 4-6 sentences
+- Always reference: [specific product, recent news, market position]
+- Never mention: [valuation, multiples, aggressive transaction language]
+```
+
+Connect your Gmail and Slack via MCP servers for automatic CRM checks. Optionally connect PitchBook, LinkedIn Sales Navigator, or your firm's proprietary CRM for richer company data.
+
+## Best Practices
+
+<Warning>
+Never send emails without explicit user approval. Always present the shortlist for user review before drafting outreach.
+</Warning>
+
+- Prioritize quality over quantity -- 5 well-researched targets beat 20 generic ones
+- Subject lines should be short and specific; reference the company or sector, not "Investment Opportunity"
+- No attachments on first touch; include a clear but low-pressure call to action
+- If the user has sent prior outreach emails, study them to match tone and style
+- Track every outreach interaction in your CRM -- the relationship you build today may convert in 2-3 years
+- Follow up once after 7-10 days if no response, then respect the silence

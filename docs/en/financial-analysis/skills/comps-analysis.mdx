@@ -1,0 +1,164 @@
+---
+title: "Comps Analysis Skill"
+description: "Learn comparable company analysis from scratch -- why we compare companies, how to select peers, key multiples like EV/EBITDA and P/E, and how to interpret results for investment decisions."
+---
+
+# Comps Analysis Skill
+
+## What is Comparable Company Analysis?
+
+Comparable company analysis -- universally called "comps" in finance -- is a valuation method based on a simple idea: **similar companies should be worth similar amounts relative to their earnings, revenue, or other financial metrics.** If five enterprise software companies with similar growth profiles trade at a median of 15x EBITDA, then a sixth similar company should trade at roughly the same multiple.
+
+This is the financial equivalent of pricing a house by looking at what similar houses in the neighborhood sold for. You would not price a 3-bedroom house in San Francisco by looking at 1-bedroom apartments in Detroit -- you would find comparable properties with similar features, location, and condition. The same logic applies to companies.
+
+Comps are arguably the most widely used valuation method in finance because they are intuitive, market-based, and fast to produce. Every investment banking analyst learns to build comps in their first weeks on the job. But the simplicity is deceptive -- the quality of a comps analysis depends entirely on two things: selecting truly comparable peers and choosing the right metrics.
+
+Why compare companies at all? Because no company exists in a vacuum. Investors allocate capital across alternatives. If Company A trades at 20x EBITDA and Company B (with similar fundamentals) trades at 12x, there is either a reason for the premium (faster growth, stronger moat, better management) or Company A is overvalued and Company B is undervalued. Comps help you identify these discrepancies.
+
+## Why It Matters
+
+Comps analysis is used in nearly every financial services workflow:
+
+- **Investment bankers** use comps to advise clients on fair offer prices for M&A transactions. "Based on where your peers trade, a fair acquisition price would be 12-14x EBITDA."
+- **Equity researchers** use comps to determine whether a stock is over- or under-valued relative to its peer group.
+- **IPO teams** use comps to set the offering price for new public listings -- the "IPO valuation" is largely derived from where comparable public companies trade.
+- **PE firms** use comps to evaluate entry and exit multiples for potential acquisitions.
+- **IC presentations** almost always include a comps table to provide market context for the valuation discussion.
+
+If you do comps poorly -- selecting inappropriate peers, using the wrong time periods, or mixing up metrics -- you will anchor your analysis on misleading numbers and reach flawed conclusions.
+
+## Key Concepts
+
+| Term | Definition | Why It Matters |
+|------|-----------|---------------|
+| **EV/EBITDA** | Enterprise Value divided by EBITDA. The most commonly used valuation multiple. | Allows comparison across companies with different capital structures because EV accounts for debt and EBITDA excludes interest. |
+| **EV/Revenue** | Enterprise Value divided by Revenue. Used for high-growth or unprofitable companies. | When a company has negative EBITDA, you cannot use EV/EBITDA. Revenue multiples are the fallback. |
+| **P/E Ratio** | Price per share divided by Earnings per share (or Market Cap / Net Income). | The classic equity valuation metric. Easy to understand but distorted by capital structure, tax rates, and non-recurring items. |
+| **Enterprise Value (EV)** | Market Cap + Net Debt. The total value of the business available to all capital providers. | Using EV in multiples (vs. just market cap) makes comparisons capital-structure-neutral. |
+| **LTM** | Last Twelve Months. The most recent four quarters of financial data. | Ensures you are comparing companies on the most current data, not outdated annual figures. |
+| **NTM** | Next Twelve Months. Forward estimates based on analyst consensus. | Forward multiples incorporate expected growth, making them more relevant for high-growth companies. |
+| **Median** | The middle value when all data points are sorted. | More robust than average (mean) because it is not skewed by outliers. Always use median for comps statistics. |
+| **Rule of 40** | Revenue Growth % + EBITDA Margin %. Used for SaaS companies. | A SaaS company scoring above 40 is considered healthy. Below 40 signals either insufficient growth or poor profitability. |
+
+## How It Works
+
+**Triggers automatically when:** users need to build a comparable company analysis, benchmark a company against peers, or establish market-based valuation ranges.
+
+### Step 1: Clarify Purpose
+
+Always establish context first:
+- **"What is the key question?"** -- Valuation, growth comparison, efficiency benchmarking?
+- **"Who is the audience?"** -- IC presentation, quick reference, detailed memo?
+- **"What is the context?"** -- M&A advisory, investment decision, sector overview?
+
+### Step 2: Select Peers
+
+Select 4-6 comparable companies based on:
+- **Similar business model** -- Same industry, similar revenue mix
+- **Similar scale** -- Market cap within a reasonable range (typically 0.5x to 3x the target)
+- **Same industry/sector** -- GICS classification as a starting point
+- **Geographic comparability** -- US-to-US, not US-to-emerging-market
+
+<Tip>
+  When in doubt, exclude the company. Better to have 3 perfect comps than 6 questionable ones. A comp that is not truly comparable will distort your statistics and mislead your audience.
+</Tip>
+
+### Step 3: Gather Data
+
+Using available MCP sources (S&P Global, FactSet, Daloopa preferred), pull:
+- **Operating metrics:** Revenue, Growth, Gross Margin, EBITDA, EBITDA Margin
+- **Valuation:** Market Cap, Enterprise Value, EV/Revenue, EV/EBITDA, P/E
+- **Industry-specific metrics** (Rule of 40 for SaaS, ROE for financials, etc.)
+
+<Warning>
+  **Data Source Hierarchy:**
+  1. MCP data sources (S&P Global, FactSet, Daloopa) -- use exclusively if available
+  2. Bloomberg Terminal, SEC EDGAR filings -- only if MCPs are unavailable
+  3. **Never use web search** as a primary data source for institutional-grade analysis
+</Warning>
+
+### Step 4: Build the Analysis
+
+**Operating Statistics Section:**
+- Company data rows with revenue, growth, margins
+- Statistics block: Max, 75th Percentile, Median, 25th Percentile, Min
+
+**Valuation Multiples Section:**
+- Market Cap, EV, EV/Revenue, EV/EBITDA, P/E
+- Same statistical summary
+
+**Industry-Specific Metrics:**
+
+| Industry | Must-Have Metrics |
+|----------|-----------------|
+| Software/SaaS | Revenue Growth, Gross Margin, Rule of 40, ARR, Net Dollar Retention |
+| Manufacturing | EBITDA Margin, Asset Turnover, CapEx/Revenue |
+| Financial Services | ROE, ROA, Efficiency Ratio, P/E |
+| Retail | Revenue Growth, Gross Margin, Inventory Turnover, Same-Store Sales |
+| Healthcare | R&D/Revenue, Pipeline Value |
+
+### Step 5: Formatting and Delivery
+
+**Formula rules:**
+- Every derived value (margin, multiple, statistic) MUST be an Excel formula referencing input cells
+- The only hardcoded values are raw input data (revenue, EBITDA, share price)
+- Every hardcoded input gets a cell comment with its source
+- Blue font = inputs, Black font = formulas
+
+**Statistics that need statistical summary:** Revenue Growth %, Gross Margin %, EBITDA Margin %, EV/Revenue, EV/EBITDA, P/E
+
+**Statistics that do NOT need summary:** Revenue $, EBITDA $, Market Cap $, EV $ (not comparable across different-sized companies)
+
+## How to Add to Your Local Context
+
+<Steps>
+  <Step title="Install the Plugin">
+    ```bash
+    claude plugin install financial-analysis@financial-services-plugins
+    ```
+  </Step>
+  <Step title="Customize Peer Selection">
+    Edit `skills/comps-analysis/SKILL.md`:
+
+    ```markdown
+    ## Firm-Specific Peer Selection Rules
+    1. Always include our core coverage universe first
+    2. Exclude companies with market cap < $500M
+    3. All comps must include NTM estimates, not just LTM
+    4. For healthcare, check with sector team before finalizing peers
+    ```
+  </Step>
+  <Step title="Set Preferred Metrics">
+    Add your firm's standard metrics:
+
+    ```markdown
+    ## Our Standard Metrics
+    - Always include FCF Yield alongside P/E
+    - Report both LTM and NTM multiples
+    - Include Net Dollar Retention for all SaaS comps
+    ```
+  </Step>
+  <Step title="Configure Data Sources">
+    Edit `.mcp.json` to point to your firm's data provider. If your firm uses Bloomberg instead of FactSet:
+
+    ```json
+    {
+      "mcpServers": {
+        "bloomberg": {
+          "url": "https://mcp.bloomberg.com/mcp",
+          "headers": { "Authorization": "Bearer YOUR_KEY" }
+        }
+      }
+    }
+    ```
+  </Step>
+</Steps>
+
+## Common Pitfalls
+
+- **Mixing market cap and enterprise value** -- EV/EBITDA and P/E are fundamentally different metrics because EV includes debt and market cap does not. Do not mix them in the same comparison.
+- **Inconsistent time periods** -- All companies must use the same period (all LTM or all FY2024). Mixing quarterly and annual data produces meaningless comparisons.
+- **Including non-comparable companies** -- A SaaS company and a hardware manufacturer are not comps, even if they are in the same "technology" sector.
+- **Using averages instead of medians** -- One outlier can dramatically skew an average. Always use median for comps statistics.
+- **Ignoring negative EBITDA** -- If a company has negative EBITDA, its EV/EBITDA multiple is meaningless. Use EV/Revenue instead.
+- **Hardcoding numbers into formulas** -- Every derived value must reference source cells. Hardcoded multiples cannot be audited or updated.

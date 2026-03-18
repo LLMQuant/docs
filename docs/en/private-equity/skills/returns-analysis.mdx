@@ -1,0 +1,96 @@
+---
+title: "Returns Analysis"
+description: "Build IRR/MOIC sensitivity tables for PE deal evaluation across entry multiple, leverage, exit multiple, growth, and hold period scenarios"
+---
+
+## What is PE Returns Analysis?
+
+Returns analysis is the quantitative backbone of every PE investment decision. It answers the fundamental question: "If we buy this company at this price, with this capital structure, grow it according to our plan, and sell it at a certain multiple, what return do we earn on our equity?"
+
+PE returns differ from public market returns because PE firms use **leverage** (borrowed money) to amplify equity returns, hold investments for **defined periods** (typically 3-7 years), and actively **manage the companies** they own. This creates three distinct return drivers: (1) **EBITDA growth** -- the company's earnings increase, (2) **multiple expansion** -- the company is sold at a higher multiple than it was purchased at, and (3) **debt paydown** -- the company's cash flow pays down acquisition debt, increasing the equity value.
+
+Understanding how these three drivers interact is essential. A deal with 2.5x MOIC driven primarily by EBITDA growth is fundamentally different (and generally safer) than one driven by multiple expansion or aggressive leverage.
+
+## Why It Matters
+
+Returns analysis drives every aspect of the deal. It determines the maximum price the firm should pay (the price at which returns fall below the minimum hurdle). It informs financing decisions (how much leverage is prudent). It stress-tests the investment thesis (what happens if growth disappoints or exit multiples compress). And it provides the basis for IC approval -- the committee needs to see attractive returns under realistic assumptions.
+
+At most PE firms, the minimum return thresholds are approximately 20%+ gross IRR and 2.5x+ gross MOIC for a control buyout. Growth equity and minority investments may have different thresholds.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **IRR** (Internal Rate of Return) | The annualized return that makes the net present value of all cash flows equal to zero; accounts for timing of investments and distributions |
+| **MOIC** (Multiple on Invested Capital) | Exit equity value divided by equity invested; a simple measure of total return regardless of timing |
+| **Entry Multiple** | The EV/EBITDA multiple paid to acquire the company (e.g., buying at 8x EBITDA) |
+| **Exit Multiple** | The EV/EBITDA multiple at which the company is sold (e.g., selling at 10x EBITDA) |
+| **Leverage** | The amount of debt used to finance the acquisition, expressed as a multiple of EBITDA (e.g., 4x leverage means total debt = 4x EBITDA) |
+| **Multiple Expansion** | Selling at a higher multiple than you paid; a key return driver but not something a PE firm can fully control |
+| **Returns Attribution** | Breaking down total returns into the portion from EBITDA growth, multiple expansion/contraction, and debt paydown |
+| **Sensitivity Table** | A matrix showing how returns change as two variables move simultaneously (e.g., entry multiple vs. exit multiple) |
+
+## How It Works
+
+<Steps>
+  <Step title="Gather Deal Inputs">
+    **Entry:** Entry EBITDA (LTM or NTM), entry multiple, enterprise value, net debt at close, equity check size, transaction fees.
+    **Financing:** Senior debt (multiple, rate, amortization), subordinated debt, total leverage, equity contribution.
+    **Operations:** Revenue growth rate, EBITDA margin trajectory, capex as % of revenue, working capital changes, debt paydown schedule.
+    **Exit:** Hold period, exit multiple, exit EBITDA (calculated from growth assumptions).
+  </Step>
+  <Step title="Calculate Base Case Returns">
+    Compute entry EV, equity invested, exit EBITDA, exit EV, net debt at exit, exit equity value, MOIC, IRR, and cash-on-cash. Show the returns waterfall: EBITDA growth contribution, multiple expansion/contraction, debt paydown, and fee/expense drag.
+  </Step>
+  <Step title="Build Sensitivity Tables">
+    Create 2-way sensitivity matrices: Entry Multiple vs. Exit Multiple, EBITDA Growth vs. Exit Multiple, Leverage vs. Exit Multiple, and Hold Period vs. Exit Multiple. Each cell shows IRR / MOIC.
+  </Step>
+  <Step title="Run Scenario Analysis">
+    Build Bull / Base / Bear scenarios with varying revenue CAGR, exit EBITDA margin, exit multiple, and compute MOIC and IRR for each.
+  </Step>
+  <Step title="Output">
+    Excel workbook with assumptions tab, returns calculation, sensitivity tables with conditional coloring, and scenario summary. One-page returns summary suitable for IC deck.
+  </Step>
+</Steps>
+
+## Key Formulas
+
+- **MOIC** = Exit Equity Value / Equity Invested
+- **IRR** = solve for r: Equity Invested x (1 + r)^n = Exit Equity Value (adjusted for interim cash flows)
+- **Returns Attribution:**
+  - Growth: (Exit EBITDA - Entry EBITDA) x Exit Multiple / Equity
+  - Multiple: (Exit Multiple - Entry Multiple) x Entry EBITDA / Equity
+  - Leverage: Debt paydown over hold period / Equity
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install private-equity@financial-services-plugins
+```
+
+Customize the returns model:
+
+```markdown
+## Default Assumptions
+- Transaction fees: 3% of EV
+- Management rollover: [specify if standard for your firm]
+- Minimum IRR threshold: 20% gross
+- Minimum MOIC threshold: 2.5x gross
+- Default hold period: 5 years
+- Default exit multiple: entry multiple (no expansion assumed)
+```
+
+Connect to your firm's financial model templates or Excel add-ins for seamless integration with existing LBO models.
+
+## Best Practices
+
+<Warning>
+Do not forget transaction costs (typically 2-4% of EV) -- they reduce Day 1 equity value. Management rollover and co-invest change the equity check -- ask if relevant.
+</Warning>
+
+- Always show returns both gross and net of fees/carry where applicable
+- The most conservative assumption is no multiple expansion -- base case should work at flat multiples
+- Dividend recaps or interim distributions affect IRR significantly -- include if planned
+- Tax considerations (asset vs. stock deal, 338(h)(10) election) can materially affect after-tax returns
+- Sensitivity tables should highlight the cells where returns fall below hurdle rates -- this tells the IC where the deal breaks
+- Always include a "downside" scenario that stress-tests the deal -- what does the return look like if growth is flat and multiples compress?

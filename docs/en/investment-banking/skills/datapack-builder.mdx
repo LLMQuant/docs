@@ -1,0 +1,174 @@
+---
+title: "datapack-builder"
+description: "Build professional financial data packs from CIMs, SEC filings, web search, or MCP servers -- 8-tab Excel workbooks ready for investment committee review"
+---
+
+## What is a Financial Data Pack?
+
+A **financial data pack** (or data book) is a standardized Excel workbook that organizes a company's financial and operational data into a consistent, analysis-ready format. It is a foundational deliverable in private equity, investment banking, and asset management -- used for M&A due diligence, investment committee presentations, and portfolio company monitoring.
+
+The concept is straightforward: financial data comes from many sources (CIMs, SEC filings, management presentations, industry reports) in inconsistent formats. A data pack normalizes this information into a standard 8-tab structure that any financial professional can immediately navigate: Executive Summary, Historical Financials, Balance Sheet, Cash Flow, Operating Metrics, Segment Performance, Market Analysis, and Investment Highlights.
+
+Data packs are critical in private equity, where firms evaluate hundreds of potential acquisitions per year. A standardized format allows investment committee members to quickly compare opportunities and make informed decisions. At firms like KKR, Blackstone, Apollo, and Carlyle, data packs are the starting point for every investment discussion.
+
+## Why It Matters
+
+- **Standardization enables comparison**: When every deal is presented in the same format, investment committee members can quickly compare opportunities across different industries and sizes
+- **Data accuracy is non-negotiable**: Financial models built on incorrect data produce incorrect valuations and bad investment decisions. The data pack is where accuracy is first established
+- **Due diligence efficiency**: A well-organized data pack accelerates the diligence process by answering common questions upfront and providing a clear audit trail to source documents
+- **Institutional memory**: Data packs created for deals that did not close remain valuable references for future opportunities in the same sector
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **EBITDA** | Earnings Before Interest, Taxes, Depreciation, and Amortization -- the standard profitability metric in PE and M&A |
+| **Adjusted EBITDA** | EBITDA with normalization adjustments for non-recurring items, owner compensation, and other pro forma items |
+| **Add-back** | An adjustment that increases EBITDA (e.g., removing a one-time restructuring charge). Must be clearly justified |
+| **Quality of Earnings (QoE)** | Independent accountant's report that validates adjusted EBITDA and identifies accounting issues |
+| **Blue/Black/Green Font Convention** | Industry-standard color coding: Blue = hardcoded inputs, Black = formulas, Green = links to other sheets |
+| **Bridge Analysis** | A walk from reported EBITDA to adjusted EBITDA, showing each add-back or deduction |
+| **Investment Committee (IC)** | The senior group at a PE firm that approves investment decisions. Data packs are created for their review |
+
+## How It Works
+
+<Steps>
+  <Step title="Phase 1: Document Processing and Data Extraction">
+    Analyze source materials (uploaded documents, web search, MCP server data). Locate 3-5 years of historical financial statements. Identify management projections if included. Note fiscal year end date. Extract income statement, balance sheet, cash flow statement, operating metrics, and market/industry data. Note all page references for traceability.
+  </Step>
+  <Step title="Phase 2: Data Normalization and Standardization">
+    Ensure consistent line item names across all years. Identify and document one-time charges. Create Adjusted EBITDA reconciliation if needed. Apply format detection logic (currency for financial data, no dollar signs for operational data, percentage format for rates). Verify data integrity: confirm subtotals, verify balance sheet balances (Assets = Liabilities + Equity), check cash flow ties to balance sheet changes.
+  </Step>
+  <Step title="Phase 3: Build Excel Workbook">
+    Create the 8-tab workbook with proper formatting: headers bold and left-aligned, financial data in currency format ($#,##0.0), operational data in number format (#,##0 without $), percentages as 0.0%, years as text (to prevent "2,024"), negatives in parentheses, and blue/black/green font color coding throughout.
+  </Step>
+  <Step title="Phase 4: Scenario Building (if projections included)">
+    Build Management Case (as provided), Base Case (risk-adjusted with conservative haircuts), and optionally a Downside Case (stress test for covenant compliance).
+  </Step>
+  <Step title="Phase 5: Quality Control and Validation">
+    Verify every number traces to source, all calculations are formula-based (no hardcoded values), subtotals are correct, years display without commas, financial data has $ signs, operational data does not, percentages display correctly, and all tabs are present and sequenced.
+  </Step>
+  <Step title="Phase 6: Final Delivery">
+    Deliver as `CompanyName_DataPack_YYYY-MM-DD.xlsx` with all documentation of normalization adjustments and source citations.
+  </Step>
+</Steps>
+
+## Standard 8-Tab Structure
+
+| Tab | Purpose | Key Content |
+|-----|---------|-------------|
+| **1. Executive Summary** | One-page overview | Company overview, investment highlights, financial snapshot, transaction overview |
+| **2. Historical Financials** | Complete P&L | Revenue breakdown, gross profit, EBITDA, net income (3-5 years) |
+| **3. Balance Sheet** | Full balance sheet | Assets, liabilities, equity, working capital calculation; must balance |
+| **4. Cash Flow Statement** | Cash flows | Operating/investing/financing, reconciliation from net income |
+| **5. Operating Metrics** | Non-financial KPIs | Unit volumes, customer counts, utilization, retention -- NO dollar signs |
+| **6. Segment Performance** | Revenue by segment | Segment revenue, profitability, and segment-specific KPIs |
+| **7. Market Analysis** | Industry context | Market size, competitive landscape, benchmarks, regulatory environment |
+| **8. Investment Highlights** | Narrative | Competitive strengths, growth opportunities, risk factors, investment thesis |
+
+## Essential Formatting Rules
+
+<Accordion title="Rule 1: Financial Data = Currency Format with $">
+  Applies to: Revenue, Sales, Income, EBITDA, Profit, Loss, Cost, Expense, Cash, Debt, Assets, Liabilities, Equity, Capex
+
+  Format: `$#,##0.0` for millions, `$#,##0` for thousands
+
+  Negatives: `$(123.0)` NOT `-$123`
+</Accordion>
+
+<Accordion title="Rule 2: Operational Data = Number Format, NO $">
+  Applies to: Units, Stores, Locations, Employees, Customers, Square Feet, Properties, Headcount
+
+  Format: `#,##0` with commas, no dollar sign
+</Accordion>
+
+<Accordion title="Rule 3: Percentages = Percentage Format">
+  Applies to: Margin, Growth, Rate, Yield, Return, Utilization, Occupancy
+
+  Format: `0.0%`
+
+  Display: `15.0%` NOT `0.15`
+</Accordion>
+
+<Accordion title="Rule 4: Years = Text Format">
+  Display: `2020, 2021, 2022, 2023A, 2024E` -- never `2,024`
+
+  Use text or custom format to prevent comma insertion
+</Accordion>
+
+<Accordion title="Rule 5: All Calculations Must Be Formula-Based">
+  Never hardcode calculated values. Every subtotal, total, ratio, and derived metric must reference the cells it is computed from. This ensures the model updates correctly when inputs change.
+</Accordion>
+
+## Font Color Coding (Mandatory)
+
+| Color | Use |
+|-------|-----|
+| **Blue (RGB: 0,0,255)** | ALL hardcoded inputs (historical data, assumptions) |
+| **Black (RGB: 0,0,0)** | ALL formulas and calculations |
+| **Green (RGB: 0,128,0)** | Links to other sheets |
+
+<Note>
+  This color convention is an industry standard across PE and IB. It allows any reviewer to immediately distinguish between inputs (which can be changed) and calculations (which should not be overridden).
+</Note>
+
+## Industry-Specific Adaptations
+
+<Accordion title="Technology / SaaS">
+  Key metrics: ARR, MRR, customer count, CAC, LTV, churn rate (gross and net), net revenue retention, Rule of 40 (Growth % + EBITDA Margin %), magic number.
+</Accordion>
+
+<Accordion title="Manufacturing / Industrial">
+  Key metrics: production capacity, capacity utilization %, units produced by product line, inventory turns, gross margin by product line, order backlog.
+</Accordion>
+
+<Accordion title="Real Estate / Hospitality">
+  Key metrics: properties/rooms/square footage, occupancy rates, ADR (Average Daily Rate), RevPAR, NOI, cap rates, FF&E reserve.
+</Accordion>
+
+<Accordion title="Healthcare / Services">
+  Key metrics: locations/facilities, providers/employees, patients/visits, revenue per visit, payor mix %, same-store growth %.
+</Accordion>
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install investment-banking@financial-services-plugins
+```
+
+**Customizing for your firm:**
+
+If your firm has a specific data pack template or additional required tabs, edit the skill file:
+
+```bash
+open ~/.claude/skills/investment-banking/datapack-builder.md
+```
+
+Add your firm's specific tab structure, formatting preferences, and normalization methodology.
+
+**Connecting to data sources:**
+
+```json
+{
+  "mcpServers": {
+    "sec-edgar": {
+      "command": "edgar-mcp-server",
+      "args": ["--user-agent", "YourFirm research@yourfirm.com"]
+    },
+    "data-provider": {
+      "command": "financial-data-mcp",
+      "args": ["--provider", "capitaliq", "--api-key", "YOUR_KEY"]
+    }
+  }
+}
+```
+
+## Best Practices
+
+- **Zero tolerance for data errors**: Trace every number to its source document with a page reference. One wrong number undermines the credibility of the entire data pack
+- **Formula-based calculations only**: Never hardcode a calculated value. If revenue is the sum of three segments, use `=B5+B6+B7`, not a typed number. This prevents errors when inputs change
+- **Verify the balance sheet balances**: Assets must equal Liabilities + Equity. This is the most basic integrity check and should be confirmed for every historical period
+- **Normalization transparency**: Every EBITDA add-back must be documented with what was adjusted, why, the dollar impact, the source document, and an assessment of recurrence risk
+- **Be skeptical of recurring "non-recurring" items**: If a company takes restructuring charges every year, they are not truly non-recurring. Do not add them back to adjusted EBITDA
+- **Test formulas before delivery**: Spot-check calculated values by computing them manually. Formula errors in delivered data packs are embarrassing and potentially costly

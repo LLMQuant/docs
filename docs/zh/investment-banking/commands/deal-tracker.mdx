@@ -1,0 +1,46 @@
+---
+title: "交易追踪（Deal Tracker）命令"
+description: "Finance 101：投资银行中的交易生命周期管理——从授权到交割的里程碑追踪"
+---
+
+# 交易追踪器命令
+
+## 什么是交易追踪？
+
+在投资银行中，一个团队通常同时执行多笔交易（Deals），每笔交易都有自己的时间表、截止日期和行动项目。交易追踪器（Deal Tracker）是管理这种复杂性的核心工具——它帮助团队清晰地了解每笔交易的当前阶段、即将到来的里程碑、逾期的行动项目以及潜在的风险。
+
+一笔典型的卖方并购交易会经历以下阶段：**预授权（Pre-Mandate）** → **已授权（Mandated）** → **营销阶段（Marketing）** → **意向书阶段（IOI Phase）** → **尽职调查（Due Diligence）** → **最终竞价（Final Bids）** → **签约（Signing）** → **交割（Closing）**。每个阶段都有关键的里程碑和截止日期，任何延误都可能影响整个交易的进度。
+
+在投行的周报和团队会议中，交易追踪器是核心讨论材料之一。副总裁（VP）和董事总经理（MD）会审查所有在执行交易的状态，识别存在风险的交易，并确保资源分配合理。
+
+**使用方式：** `/investment-banking:deal-tracker`
+
+## 命令工作流程
+
+加载 `deal-tracker` 技能，可以：
+- 查看所有在执交易的状态概览
+- 更新特定交易的里程碑进展
+- 管理跨交易的行动项目
+- 生成每周交易审查摘要（Weekly Deal Review）
+- 识别即将到来的截止日期和逾期项目
+
+## 交易阶段
+
+```
+预授权（Pre-Mandate） → 已授权（Mandated） → 营销阶段（Marketing） →
+意向书阶段（IOI Phase） → 尽职调查（Due Diligence） →
+最终竞价（Final Bids） → 签约（Signing） → 交割（Closing）
+```
+
+## 输出自定义
+
+```bash
+# 查看所有在执交易
+/investment-banking:deal-tracker
+
+# 更新特定交易
+/investment-banking:deal-tracker --deal "Project Atlas" --update "CIM draft completed"
+
+# 生成周报
+/investment-banking:deal-tracker --weekly-review
+```

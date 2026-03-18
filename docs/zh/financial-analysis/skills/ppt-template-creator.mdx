@@ -1,0 +1,122 @@
+---
+title: "PPT 模板创建器技能"
+description: "Finance 101：如何创建可复用的 PowerPoint 模板技能 —— 让 Claude 学习你的品牌规范"
+---
+
+# PPT 模板创建器（PPT Template Creator）
+
+## 什么是模板 Skill？
+
+在金融行业，每家机构都有自己的品牌演示文稿模板 —— 特定的字体、颜色方案、Logo 位置和布局结构。投行分析师在制作 Pitch Book 时，必须严格遵循公司的模板规范。
+
+PPT 模板创建器是一个"元技能" —— 它不是创建演示文稿，而是**创建创建演示文稿的技能**。它分析你提供的 PowerPoint 模板，提取精确的布局信息（幻灯片尺寸、占位符坐标、内容区域边界），然后生成一个自包含的 Skill 文件。之后 Claude 每次创建演示文稿时，都会使用这个 Skill 来确保输出匹配你的品牌规范。
+
+## 为什么重要
+
+- **品牌一致性** —— 确保团队所有成员产出的演示文稿风格统一
+- **效率提升** —— 不再需要手动调整格式，Claude 自动处理布局和占位符
+- **减少返工** —— 一次设置，永久使用。避免每次都手动修正格式问题
+- **跨团队标准化** —— 多个团队可以共享同一个模板 Skill
+
+## 核心概念
+
+| 中文术语 | 英文术语 | 说明 |
+|---------|---------|------|
+| 模板 | Template (.pptx/.potx) | 包含预定义布局、字体和颜色的 PowerPoint 文件 |
+| 布局 | Layout | 幻灯片的结构模板（封面、内容、双栏等） |
+| 占位符 | Placeholder | 模板中预留的内容位置（标题、正文、页脚等） |
+| 内容区域 | Content Area | 自定义内容可以安全放置的区域边界 |
+| 布局索引 | Layout Index | 每个布局的编号，用于在代码中指定布局 |
+| 元技能 | Meta-Skill | 用于创建其他技能的技能 |
+
+## 工作流程
+
+<Steps>
+  <Step title="用户提供模板">
+    接受 `.pptx` 或 `.potx` 格式的模板文件。
+  </Step>
+  <Step title="分析模板">
+    提取布局、占位符位置和幻灯片尺寸。使用 Python 代码精确测量每个占位符的坐标：
+
+    ```python
+    from pptx import Presentation
+
+    prs = Presentation(template_path)
+    print(f"尺寸: {prs.slide_width/914400:.2f}\" x {prs.slide_height/914400:.2f}\"")
+
+    for idx, layout in enumerate(prs.slide_layouts):
+        print(f"\n[{idx}] {layout.name}:")
+        for ph in layout.placeholders:
+            ph_idx = ph.placeholder_format.idx
+            left = ph.left / 914400
+            top = ph.top / 914400
+            print(f"    idx={ph_idx}, x={left:.2f}\", y={top:.2f}\"")
+    ```
+  </Step>
+  <Step title="初始化 Skill 结构">
+    创建 Skill 目录：
+    ```
+    [公司名]-ppt-template/
+    ├── SKILL.md          # 包含精确坐标的完整说明
+    └── assets/
+        └── template.pptx # 模板文件
+    ```
+  </Step>
+  <Step title="生成 SKILL.md">
+    写入完整的说明文件，包含所有布局信息、占位符映射和代码示例。
+
+    **关键：** SKILL.md 必须是自包含的，包含所有必要信息，不依赖外部参考。
+  </Step>
+  <Step title="用示例验证">
+    生成一份样例演示文稿来确认 Skill 正常工作 —— 封面页、内容页、多级层次结构的要点。
+  </Step>
+  <Step title="打包交付">
+    将 Skill 打包交付给用户。
+  </Step>
+</Steps>
+
+## 内容区域的确定
+
+**关键技术点：** 内容区域并不总是紧接在副标题占位符之后开始。很多模板在副标题和内容区域之间有视觉边框或预留空间。
+
+最佳方法是查找 OBJECT 类型的占位符（type=7），它的 `y` 坐标才是内容真正应该开始的位置：
+
+```python
+# 查找 OBJECT 占位符确定真正的内容起始位置
+for idx, layout in enumerate(prs.slide_layouts):
+    for ph in layout.placeholders:
+        if ph.placeholder_format.type == 7:  # OBJECT type
+            top = ph.top / 914400
+            print(f"Layout [{idx}]: 内容起始 y={top:.2f}\"")
+```
+
+## 如何添加到本地环境
+
+```bash
+# 安装插件
+claude plugin install financial-analysis@financial-services-plugins
+```
+
+**定制建议：**
+
+```markdown
+## 模板定制
+
+### 中国金融机构常见模板特点
+- 封面通常包含中英文双语标题
+- 页脚包含"保密"或"仅供内部使用"等声明
+- 部分机构使用 16:9 宽屏格式，部分使用 4:3
+- Logo 位置通常在左上角或右下角
+```
+
+## 最佳实践
+
+- **模板文件放在 assets/ 目录** —— 始终与 Skill 捆绑
+- **SKILL.md 自包含** —— 所有说明都嵌入文件中，不引用外部文档
+- **不手动添加项目符号** —— 使用 `paragraph.level` 控制层次结构
+- **先删除现有幻灯片** —— 创建新演示文稿时，先清除模板中的示例页
+- **用占位符 idx 引用** —— idx 值是模板特定的，必须从实际文件中提取
+
+<Note>
+  此技能创建的是 **Skill**（技能），不是演示文稿。如果你想使用已有的模板 Skill 创建演示文稿，直接描述你需要的内容，Claude 会自动使用对应的模板。
+</Note>

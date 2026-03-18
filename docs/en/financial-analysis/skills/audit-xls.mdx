@@ -1,0 +1,171 @@
+---
+title: "Audit XLS Skill"
+description: "Learn why Excel auditing matters in finance, the common errors that plague financial models, and how to systematically audit spreadsheets from formula checks to full model integrity reviews."
+---
+
+# Audit XLS Skill
+
+## What is Excel Auditing?
+
+Excel auditing is the process of systematically reviewing a spreadsheet for errors -- broken formulas, hardcoded values that should be formulas, inconsistent calculations, and structural problems that could produce incorrect outputs. In financial services, where spreadsheet models drive investment decisions worth millions or billions of dollars, auditing is not optional -- it is a critical quality control step.
+
+Financial models are complex systems. A typical 3-statement model might have thousands of cells with interdependent formulas across multiple tabs. Over weeks of development, multiple people edit the model: an analyst builds the initial version, an associate adds a scenario, a VP pastes in updated numbers, and an MD requests a last-minute change. Each edit creates opportunities for error:
+
+- A formula gets pasted over with a hardcoded number (looks right today but will not update when assumptions change)
+- A SUM range misses a newly inserted row (totals are wrong but look plausible)
+- Someone changes a formula in one row but not in the row below it (inconsistent patterns)
+- A cross-tab reference breaks when a tab gets renamed or a row gets inserted
+- A circular reference is introduced without anyone noticing
+
+These errors are especially dangerous because they are often **silent** -- the model still runs, the numbers look plausible, and the output seems reasonable. But the answer is wrong.
+
+## Why It Matters
+
+The stakes of spreadsheet errors in finance are enormous:
+
+- **Investment decisions** -- A DCF model with a broken formula might value a company at $50 per share instead of $35, leading to a recommendation to overpay for an acquisition.
+- **Client deliverables** -- A comps table with pasted-over formulas cannot be updated when new data arrives. The analyst will need to rebuild it from scratch.
+- **Regulatory filings** -- Models used for fairness opinions or SEC filings face legal scrutiny. Errors can have regulatory and legal consequences.
+- **Internal credibility** -- Presenting a model to an investment committee and having someone find an error undermines the entire analysis.
+
+Research has consistently shown that the majority of complex spreadsheets contain errors. In finance, where models routinely have 10,000+ formula cells, the probability of at least one error is extremely high. Systematic auditing catches these errors before they cause harm.
+
+## Key Concepts
+
+| Term | Definition | Why It Matters |
+|------|-----------|---------------|
+| **Hardcoded Override** | A cell that should contain a formula but instead has a typed number. | The #1 source of silent bugs. The number looks right today but will not update when assumptions change. |
+| **Formula Error** | Excel error values: #REF!, #VALUE!, #N/A, #DIV/0!, #NAME? | These are obvious when you look at them but easy to miss in a large model, especially on tabs you rarely visit. |
+| **Inconsistent Formula** | A formula that breaks the pattern of its neighbors in a row or column. | If rows 5-9 all use =B*C but row 7 uses =B*D, that is likely an error. |
+| **Off-by-One Range** | A SUM or AVERAGE that misses the first or last row of the intended range. | Common when rows are inserted or deleted. The total looks plausible but is wrong. |
+| **Circular Reference** | A formula that directly or indirectly references itself. | Can be intentional (interest calculations) or accidental. Accidental circulars produce incorrect results. |
+| **Balance Sheet Balance** | Assets = Liabilities + Equity. | If this does not hold for every period, the model has a structural error. Nothing else matters until this is fixed. |
+| **Cash Tie-Out** | CF Ending Cash = BS Cash for every period. | If cash does not tie, there is a missing cash flow item or a broken link between statements. |
+
+## How It Works
+
+**Triggers when:** "audit this sheet", "check my formulas", "find formula errors", "debug model", "model won't balance", or "something's off in my model."
+
+### Step 1: Determine Scope
+
+| Scope | What It Covers |
+|-------|---------------|
+| **Selection** | Just the currently selected range -- quick formula checks |
+| **Sheet** | The current active sheet -- formula-level checks only |
+| **Model** | The whole workbook -- formula checks plus financial model integrity (BS balance, cash tie-out, roll-forwards, logic sanity) |
+
+### Step 2: Formula-Level Checks (All Scopes)
+
+| Check | What to Look For |
+|-------|----------------|
+| Formula errors | #REF!, #VALUE!, #N/A, #DIV/0!, #NAME? |
+| Hardcodes inside formulas | =A1*1.05 -- the 1.05 should be a cell reference |
+| Inconsistent formulas | A formula that breaks the pattern of its neighbors |
+| Off-by-one ranges | SUM/AVERAGE that misses the first or last row |
+| Pasted-over formulas | Cell that looks like a formula but is actually hardcoded |
+| Circular references | Intentional or accidental |
+| Broken cross-sheet links | References to cells that moved or were deleted |
+| Unit/scale mismatches | Thousands mixed with millions |
+| Hidden rows/tabs | Could contain overrides or stale calculations |
+
+### Step 3: Model-Integrity Checks (Model Scope Only)
+
+**Balance Sheet:**
+- Total Assets = Total Liabilities + Equity (every period)
+- Retained Earnings rolls forward correctly
+- If the BS does not balance, quantify the gap per period and trace the break point
+
+**Cash Flow Statement:**
+- CF Ending Cash = BS Cash (every period)
+- CFO + CFI + CFF = Change in Cash
+- D&A, CapEx, and working capital changes tie to source schedules
+
+**Income Statement:**
+- Revenue build ties to segment/product detail
+- Tax expense = Pre-tax income x tax rate
+- Share count ties to dilution schedule
+
+**Model-Type-Specific Bugs:**
+
+<Accordion title="DCF Bugs">
+  - Discount rate applied to wrong period (mid-year vs. end-of-year convention)
+  - Terminal value not discounted back to present value
+  - WACC uses book values instead of market values
+  - FCF includes interest expense (should be unlevered)
+  - Tax shield double-counted
+</Accordion>
+
+<Accordion title="LBO Bugs">
+  - Debt paydown does not match cash sweep mechanics
+  - PIK interest not accruing to principal balance
+  - Management rollover not reflected in equity returns
+  - Exit multiple applied to wrong EBITDA (LTM vs NTM)
+  - Transaction fees not deducted from Day 1 equity
+</Accordion>
+
+<Accordion title="Merger Model Bugs">
+  - Accretion/dilution uses wrong share count (pre- vs. post-deal)
+  - Synergies not phased in over the integration period
+  - Purchase price allocation does not balance
+  - Foregone interest income on cash not included
+</Accordion>
+
+<Accordion title="3-Statement Model Bugs">
+  - Working capital changes have wrong sign (increase in AR should be negative on CF)
+  - Depreciation does not match PP&E schedule
+  - Debt maturity schedule does not match principal payments
+  - Dividends exceed net income without explanation
+</Accordion>
+
+### Step 4: Report
+
+Output a findings table with severity levels:
+
+| Severity | Meaning |
+|----------|---------|
+| **Critical** | Wrong output -- BS does not balance, formula broken, cash does not tie |
+| **Warning** | Risky -- hardcodes, inconsistent formulas, edge-case failures |
+| **Info** | Style/best-practice -- color coding, layout, naming conventions |
+
+<Warning>
+  Claude reports findings but does not change anything without explicit permission. Report first, fix on request.
+</Warning>
+
+## How to Add to Your Local Context
+
+<Steps>
+  <Step title="Install the Plugin">
+    ```bash
+    claude plugin install financial-analysis@financial-services-plugins
+    ```
+  </Step>
+  <Step title="Add Firm Audit Standards">
+    Edit `skills/audit-xls/SKILL.md`:
+
+    ```markdown
+    ## Firm Audit Standards
+    - All models must pass BS balance check before IC presentation
+    - Tolerance for rounding differences: $0.01M maximum
+    - Flag any formula referencing more than 3 tabs (complexity risk)
+    - Check for VBA macros and note any macro-driven calculations
+    ```
+  </Step>
+  <Step title="Set Color Convention">
+    ```markdown
+    ## Our Color Convention
+    - Blue (#0000FF): hardcoded inputs
+    - Black (#000000): formulas
+    - Green (#008000): cross-tab links
+    - Purple (#800080): same-tab links
+    - Flag any cell that violates this convention
+    ```
+  </Step>
+</Steps>
+
+## Best Practices
+
+- **BS balance first** -- If the balance sheet does not balance, everything downstream is suspect. Fix this before looking at anything else.
+- **Search for hardcodes aggressively** -- They are the #1 source of silent bugs and the hardest to find because the numbers look correct.
+- **Check sign conventions** -- Positive vs. negative for cash outflows is extremely common and creates errors that look plausible.
+- **Test edge cases** -- Set revenue growth to 0% and negative. Set EBITDA to negative. See if the model breaks.
+- **Check hidden tabs** -- Hidden worksheets can contain overrides, stale calculations, or circular reference breakers that affect visible outputs.

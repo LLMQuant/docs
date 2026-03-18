@@ -1,0 +1,81 @@
+---
+title: "Client Report"
+description: "Generate professional client-facing performance reports with portfolio returns, allocation breakdowns, and market commentary"
+---
+
+## What is a Client Performance Report?
+
+A client performance report is a formal document that summarizes a client's investment results, portfolio composition, and financial planning progress for a specific period. It is the primary tangible deliverable that clients receive from their wealth manager -- and for many clients, it is the lens through which they judge the advisory relationship.
+
+Reports serve multiple purposes: they demonstrate accountability (here is exactly how your money performed), build confidence (here is how your portfolio compares to benchmarks), and drive engagement (here are the actions we are taking on your behalf). The best reports tell a story -- not just presenting numbers, but connecting performance to the client's goals and the broader market context.
+
+## Why It Matters
+
+Clear, professional reporting differentiates advisors. In an industry where performance data is available from any custodian statement, the value of advisor-generated reports lies in the **context, commentary, and planning narrative** layered on top. A custodian statement says "Your portfolio returned 8.2%." An advisor report says "Your portfolio returned 8.2%, outperforming the benchmark by 1.1%. This was driven by our overweight in technology stocks. We remain on track for your retirement goal with an 91% probability of success."
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Time-Weighted Return (TWR)** | The standard method for calculating portfolio performance, which removes the effect of external cash flows (contributions and withdrawals) |
+| **Benchmark** | A market index or blended index used to evaluate portfolio performance (e.g., 60% S&P 500 / 40% Bloomberg Agg) |
+| **Net of Fees** | Performance calculated after deducting advisory fees -- the return the client actually experienced |
+| **Performance Attribution** | Breaking down total return into which asset classes, sectors, or positions contributed positively or negatively |
+| **Market Commentary** | Advisor's summary of market events during the period and how they affected the portfolio |
+
+## How It Works
+
+<Steps>
+  <Step title="Set Report Parameters">
+    Client name, household, reporting period (quarter, YTD, annual), accounts to include, benchmark (from IPS), and firm branding.
+  </Step>
+  <Step title="Calculate Performance">
+    Household summary and per-account performance (QTD, YTD, 1-Year, 3-Year, 5-Year, ITD) vs. benchmark. Performance should be net of fees unless compliance requires gross.
+  </Step>
+  <Step title="Build Allocation Overview">
+    Current allocation by asset class with visual (pie chart or bar chart), showing portfolio vs. benchmark weights.
+  </Step>
+  <Step title="Detail Holdings">
+    Each security with asset class, shares, price, value, percentage of portfolio, and period return.
+  </Step>
+  <Step title="Write Market Commentary">
+    Brief market summary tailored to the client's level of sophistication. What happened, how it affected the portfolio, and the advisor's outlook. No jargon for retail clients; more technical for sophisticated investors.
+  </Step>
+  <Step title="Summarize Activity and Planning">
+    Trades executed, contributions, withdrawals, dividends, fees, rebalancing activity. Progress toward financial goals. Upcoming action items and next review date.
+  </Step>
+</Steps>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install wealth-management@financial-services-plugins
+```
+
+Customize for your practice:
+
+```markdown
+## Report Template
+- Firm logo: [path/to/logo]
+- Color scheme: [primary, secondary]
+- Standard disclosures: [your compliance-approved text]
+- Benchmark options: [list of benchmarks by client type]
+
+## Client Segments
+- Simplified: 4-page report, no holdings detail, plain language
+- Standard: 8-page report, full detail, moderate technical language
+- Sophisticated: 12-page report, attribution analysis, technical commentary
+```
+
+Connect to your portfolio management system (Orion, Black Diamond, Tamarac) for automated data extraction.
+
+## Best Practices
+
+<Warning>
+Performance must be calculated net of fees unless client/compliance requires gross. Always include appropriate disclaimers (past performance, risk factors).
+</Warning>
+
+- Reports should be consistent across clients -- use a standard template
+- Match the level of detail to the client -- some want every holding, others want a one-page summary
+- Benchmark selection matters -- use the benchmark from the IPS, not whatever looks best
+- Review for compliance approval before first distribution of a new template

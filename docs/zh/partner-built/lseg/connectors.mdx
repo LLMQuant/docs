@@ -1,0 +1,67 @@
+---
+title: LSEG连接器参考
+description: LFA MCP服务器工具完整参考手册——债券、外汇、曲线、互换、期权和量化分析工具详解
+---
+
+# 连接器
+
+本插件连接**LFA MCP服务器**，该服务器提供来自LSEG（伦敦证券交易所集团，London Stock Exchange Group）的金融分析工具。所有工具由单一MCP服务器提供——无需额外连接器。
+
+## 什么是MCP连接器？
+
+MCP（Model Context Protocol）连接器是将外部数据源和分析工具与AI助手集成的标准化接口。通过LSEG MCP连接器，用户可以在对话中直接获取实时金融数据、执行复杂计算和构建分析报告，无需在多个系统之间切换。
+
+## 工具类别
+
+| 类别 | 工具 | 描述 |
+|------|------|------|
+| 债券定价（Bond Pricing） | `bond_price`, `bond_future_price` | 债券和债券期货的定价、收益率（Yield）、久期（Duration）、凸性（Convexity）、DV01 |
+| 外汇定价（FX Pricing） | `fx_spot_price`, `fx_forward_price` | 即期汇率（Spot Rate）和远期汇率（Forward Rate）定价 |
+| 利率曲线（IR Curves） | `interest_rate_curve`, `inflation_curve` | 政府债券收益率曲线（Yield Curve）和通胀盈亏平衡（Inflation Breakeven） |
+| 信用曲线（Credit Curves） | `credit_curve` | 按发行人类型分类的信用利差曲线（Credit Spread Curve） |
+| 外汇曲线（FX Curves） | `fx_forward_curve` | 外汇远期点数（Forward Points）曲线 |
+| 期权（Options） | `option_value`, `option_template_list` | 含希腊字母（Greeks）的期权估值 |
+| 互换（Swaps） | `ir_swap` | 利率互换（Interest Rate Swap）定价——票面利率（Par Rate）、DV01、NPV（净现值） |
+| 波动率曲面（Vol Surface） | `fx_vol_surface`, `equity_vol_surface` | 外汇和股票隐含波动率（Implied Volatility）曲面 |
+| 量化分析（QA） | `qa_ibes_consensus`, `qa_company_fundamentals`, `qa_historical_equity_price`, `qa_macroeconomic` | 分析师预估、基本面、价格、宏观数据 |
+| 时间序列 | `tscc_historical_pricing_summaries` | 历史定价摘要——日内和分钟级数据 |
+| 固定收益分析（YieldBook） | `yieldbook_bond_reference`, `yieldbook_cashflow`, `yieldbook_scenario`, `fixed_income_risk_analytics` | 债券参考数据、现金流预测、情景分析、OAS（期权调整利差）/久期 |
+
+## 完整工具参考
+
+### 债券域（Bond Domain）
+- **`bond_price`** — 债券定价和分析。支持ISIN、RIC、CUSIP或AssetId。返回收益率（Yield）、久期（Duration）、凸性（Convexity）、DV01（每基点美元价值）、应计利息（Accrued Interest）。支持假设情景覆盖（What-if Scenarios）。
+- **`bond_future_price`** — 债券期货定价。返回公允价值（Fair Value）、CTD（Cheapest-to-Deliver，最廉价可交割债券）识别、交割篮子（Delivery Basket）、转换因子（Conversion Factor）和合约DV01。
+
+### 外汇域（FX Domain）
+- **`fx_spot_price`** — ISO货币对的即期汇率（Spot Rate）。返回中间价/买入价/卖出价（Mid/Bid/Ask）。
+- **`fx_forward_price`** — 特定期限的外汇远期汇率（Forward Rate）。返回远期点数（Forward Points）、远期汇率和套利收益（Carry Yield）。
+
+### 曲线域（Curve Domain）
+- **`interest_rate_curve`** — 政府债券收益率曲线（Yield Curve）。返回票面利率（Par Rate）/零息利率（Zero Rate）、折现因子（Discount Factor）、远期利率（Forward Rate）。
+- **`credit_curve`** — 信用利差曲线。按国家和发行人类型搜索，计算利差期限结构（Spread Term Structure）。
+- **`inflation_curve`** — 通胀盈亏平衡曲线（Inflation Breakeven Curve）。计算盈亏平衡利率和实际收益率（Real Yield）。
+- **`fx_forward_curve`** — 外汇远期点数曲线。计算所有标准期限的远期点数。
+
+### 互换域（Swap Domain）
+- **`ir_swap`** — 利率互换（Interest Rate Swap）定价。两阶段：按货币/基准利率索引列出模板，然后定价。返回票面互换利率（Par Swap Rate）、DV01、NPV（净现值）。
+
+### 期权域（Options Domain）
+- **`option_value`** — 支持普通期权（Vanilla）、障碍期权（Barrier）、二元期权（Binary）和亚式期权（Asian）。返回权利金（Premium）、完整希腊字母（Delta、Gamma、Vega、Theta、Rho）。
+- **`option_template_list`** — 列出可用的定价期权模板。
+
+### 波动率域（Volatility Domain）
+- **`fx_vol_surface`** — 使用SABR模型生成外汇波动率曲面。返回跨期限和Delta执行价的波动率。
+- **`equity_vol_surface`** — 股票/指数隐含波动率曲面。支持RIC和RICROOT格式。
+
+### 量化分析域（QA Domain）
+- **`qa_ibes_consensus`** — IBES分析师一致性预估——EPS（每股收益）、收入、EBITDA、DPS（每股股息）。含前瞻性预估、分析师人数、分散度（Dispersion）。
+- **`qa_company_fundamentals`** — 已报告的公司财务数据——损益表（Income Statement）、资产负债表（Balance Sheet）。
+- **`qa_historical_equity_price`** — 历史股价——OHLCV（开高低收量）、总回报（Total Return）和Beta（贝塔值）。
+- **`qa_macroeconomic`** — 宏观经济指标——GDP、CPI（消费者价格指数）、失业率等。
+
+### 固定收益分析域（YieldBook Domain）
+- **`yieldbook_bond_reference`** — 债券参考数据：证券类型、行业、评级（Rating）、票息（Coupon）、到期日（Maturity）、发行人（Issuer）。
+- **`yieldbook_cashflow`** — 债券现金流预测：未来票息和本金支付计划。
+- **`yieldbook_scenario`** — 情景分析：平行利率移动（Parallel Shift）下的价格/收益率变化。
+- **`fixed_income_risk_analytics`** — 风险分析：OAS（Option-Adjusted Spread，期权调整利差）、有效久期（Effective Duration）、关键利率久期（Key Rate Duration）、凸性（Convexity）。

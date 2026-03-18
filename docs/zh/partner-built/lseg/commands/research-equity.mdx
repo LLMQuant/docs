@@ -1,0 +1,27 @@
+---
+title: /research-equity
+description: 股票研究快照——一致性预估、基本面和价格表现
+---
+
+# /research-equity
+
+股票研究（Equity Research）是通过系统化分析公司的基本面（Fundamentals）、市场预期（Consensus Estimates）和估值指标（Valuation Metrics），形成投资观点的过程。分析师一致性预估（IBES Consensus）反映了卖方分析师对公司未来盈利的集体判断——理解市场在预期什么（并找出市场可能出错的地方）是主动投资（Active Investing）获取超额收益（Alpha）的基础。
+
+> 本命令使用LSEG量化分析（IBES Consensus）、历史定价和宏观经济数据工具。完整工具参考请见 [连接器文档](../connectors)。
+
+## 工作流程
+
+1. **收集输入**：股票代码（IBES代码格式，如AAPL、MSFT）
+2. **获取一致性预估（Consensus）**：EPS（每股收益）、收入、EBITDA、DPS（每股股息）——FY1和FY2
+3. **提取历史基本面**：3-5年收入增长、利润率趋势、杠杆率（Leverage）
+4. **评估价格表现**：YTD收益率、1年收益率、52周区间、Beta
+5. **宏观背景**：GDP、CPI和政策利率——宏观环境是顺风（Tailwind）还是逆风（Headwind）
+6. **综合分析**：一致性预估表、估值指标（远期P/E = 股价/一致性EPS）、投资观点摘要
+
+## 输出格式
+
+以投资观点摘要开篇，随后通过表格展示一致性预估、财务数据和估值指标。
+
+## 相关技能
+
+本命令使用 [股票研究技能](../skills/equity-research) 进行深入分析。

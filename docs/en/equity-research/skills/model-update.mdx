@@ -1,0 +1,119 @@
+---
+title: "model-update"
+description: "Update financial models with new quarterly data, guidance changes, or revised assumptions and recalculate valuation"
+---
+
+## What is a Financial Model Update?
+
+A **financial model** is an Excel spreadsheet that projects a company's future financial performance -- revenue, expenses, earnings, and cash flow -- based on a set of assumptions. Equity research analysts build models when they initiate coverage, then **update** them every time new information arrives: quarterly earnings results, revised management guidance, changed macroeconomic conditions, or company-specific events like acquisitions or restructurings.
+
+Model updating is not simply "plugging in new numbers." It is an analytical process that requires understanding **why** actuals differed from estimates, deciding which assumptions need to change, and flowing those changes through the entire model to arrive at updated forward estimates and a revised price target. A model update after earnings might change revenue assumptions for the next 8 quarters, which cascades through margins, EPS, cash flow, and ultimately the DCF valuation and price target.
+
+At institutional research firms, model accuracy is how analysts are judged. Bloomberg and FactSet publish consensus estimates (the average of all analysts' forecasts), and investors track which analysts are consistently closest to actual results. Keeping your model current after every data point is what maintains credibility.
+
+## Why It Matters
+
+- **Price target integrity**: Your investment recommendation (Buy/Hold/Sell) rests on your price target, which rests on your model. A stale model means a stale recommendation
+- **Client credibility**: When a PM calls asking "what's your updated EPS estimate?", having a current answer vs. "I haven't updated yet" makes or breaks the relationship
+- **Estimate revision signal**: Changes in analyst estimates are one of the strongest predictors of stock price movement. Upward revisions drive stocks higher; downward revisions drive them lower
+- **Learning**: Understanding why your estimates were wrong improves forecasting accuracy over time
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Actuals vs. Estimates** | Comparing what the company actually reported against what you forecasted |
+| **Guidance** | Management's own forward-looking projections, which may differ from analyst estimates |
+| **Consensus** | The average of all sell-side analysts' estimates, published by Bloomberg/FactSet |
+| **Estimate Revision** | A change to your forward estimates, which is tracked and influences investor sentiment |
+| **GAAP vs. Adjusted** | GAAP follows accounting standards; Adjusted (or Non-GAAP) excludes items like stock-based compensation or restructuring charges |
+| **Run-Rate** | Annualizing the most recent quarter's results to estimate full-year performance |
+| **Bridge Analysis** | Showing the walk from old estimates to new estimates, item by item |
+| **Non-Recurring Items** | One-time charges or gains that should not be projected forward |
+
+## How It Works
+
+<Steps>
+  <Step title="Step 1: Identify What Changed">
+    Determine the update trigger: earnings release (new quarterly actuals), guidance change (company updated outlook), estimate revision (analyst changing assumptions from new data), macro update (interest rates, FX, commodity prices), or event-driven (M&A, restructuring, new product, management change).
+  </Step>
+  <Step title="Step 2: Plug New Data">
+    **After earnings:** Update every line item with reported actuals. Compare prior estimate vs. actual for revenue, gross margin, operating expenses, EBITDA, and EPS. Update segment detail, balance sheet changes (cash, debt, share count), and cash flow items (capex, working capital). Note any non-recurring items that should be excluded from forward projections.
+  </Step>
+  <Step title="Step 3: Revise Forward Estimates">
+    Based on new data, adjust forward estimates. Show old vs. new clearly in a bridge format:
+
+    | | Old FY Est | New FY Est | Change | Reason |
+    |--|-----------|-----------|--------|--------|
+    | Revenue | $X.XB | $X.XB | +X% | Stronger pricing |
+    | EBITDA | $X.XB | $X.XB | +X% | Margin beat flows through |
+    | EPS | $X.XX | $X.XX | +X% | Operating leverage |
+  </Step>
+  <Step title="Step 4: Recalculate Valuation">
+    Flow updated estimates through to valuation: recalculate DCF fair value with new cash flow projections, update P/E and EV/EBITDA price targets with new estimates, and derive the updated price target. Show old vs. new valuation and explain the change.
+  </Step>
+  <Step title="Step 5: Summarize and Recommend">
+    Write a concise summary: what changed, why, and what it means for the stock. Determine whether to maintain or change the rating, state the new price target with methodology, and calculate upside/downside to the current stock price.
+  </Step>
+</Steps>
+
+<Tip>
+  Always reconcile your estimates to the company's reported figures before projecting forward. Non-recurring items should be separately identified and handled consistently across all periods.
+</Tip>
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install equity-research@financial-services-plugins
+```
+
+**Customizing for your firm's model structure:**
+
+If your firm uses a standard model template (most do), edit the skill file to match your layout:
+
+```bash
+open ~/.claude/skills/equity-research/model-update.md
+```
+
+Add your firm's specific line items, segment structure, and valuation methodology preferences.
+
+**Connecting to existing models:**
+
+To work with Excel models stored on a shared drive or cloud service, configure file access:
+
+```json
+{
+  "mcpServers": {
+    "file-access": {
+      "command": "file-server-mcp",
+      "args": ["--root", "/path/to/models"]
+    }
+  }
+}
+```
+
+**Using your firm's consensus data:**
+
+To compare your estimates against consensus in real-time, configure your data provider:
+
+```json
+{
+  "mcpServers": {
+    "consensus": {
+      "command": "factset-estimates-mcp",
+      "args": ["--api-key", "YOUR_KEY"]
+    }
+  }
+}
+```
+
+## Best Practices
+
+- **GAAP vs. Adjusted consistency**: Note whether your estimates are GAAP or adjusted, and handle non-recurring items consistently across all periods. Mixing the two is a common error
+- **Track your revision history**: Maintain a log of every estimate change with the date and reason. This shows your analytical progression and helps identify systematic biases
+- **Separate signal from noise**: If the quarter was noisy (one-time charges, accounting changes, FX impacts), separate these from the underlying business trends in your estimate changes
+- **Check consensus after updating**: How do your revised estimates compare to the Street? Being materially above or below consensus is worth noting and explaining
+- **Share count matters**: Dilution from stock-based compensation, convertible debt, or buybacks can materially affect EPS even when net income is unchanged
+- **Model the balance sheet**: Cash generation, debt paydowns, and capital returns matter for equity value. Do not just model the income statement
+- **Flag key sensitivities**: After updating, note which assumptions your price target is most sensitive to. This helps PMs understand the risk/reward

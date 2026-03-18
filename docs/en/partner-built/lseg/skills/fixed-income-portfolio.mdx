@@ -1,0 +1,57 @@
+---
+title: "Fixed Income Portfolio Analysis"
+description: "Review fixed income portfolios by pricing multiple bonds, retrieving reference data, analyzing cashflows, and running scenario analysis"
+---
+
+## What is Fixed Income Portfolio Analysis?
+
+A fixed income portfolio is a collection of bonds managed together to achieve investment objectives -- income generation, capital preservation, liability matching, or total return. Unlike analyzing a single bond, portfolio analysis requires computing **aggregate metrics** (weighted average yield, duration, credit quality), understanding **composition** (sector, rating, maturity, and currency breakdowns), projecting **cash flows** (when income and principal payments arrive), and **stress testing** (how the portfolio responds to interest rate changes).
+
+The dominant risk factor in fixed income portfolios is **duration** -- the portfolio's sensitivity to interest rate changes. A portfolio with a duration of 5 years will lose approximately 5% of its value if rates rise by 1%. This makes duration management the most important decision in fixed income portfolio construction.
+
+**Credit quality** is the second major risk factor. Higher-yielding bonds (corporate bonds, high-yield bonds) offer more income but carry greater default risk. The portfolio's average credit rating, sector concentration, and individual issuer exposures must be monitored.
+
+## Why It Matters
+
+Fixed income portfolios are at the core of institutional investing. Pension funds, insurance companies, endowments, and sovereign wealth funds hold trillions of dollars in bonds. Each of these institutions needs to understand the risk profile of their portfolio, project future cash flows (especially for liability matching), and stress-test against adverse scenarios.
+
+For portfolio managers, the analysis provides the foundation for active management decisions: which sectors to overweight or underweight, how to position duration relative to a benchmark, and where to take or reduce credit risk.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Duration** | The portfolio's sensitivity to interest rate changes, expressed in years. Modified duration estimates the percentage price change for a 1% rate move |
+| **DV01** | Dollar Value of 01 -- the dollar P&L from a 1 basis point change in interest rates |
+| **Convexity** | The curvature of the price/yield relationship. Positive convexity means the portfolio gains more from rate declines than it loses from rate increases |
+| **Yield to Worst (YTW)** | The lowest potential yield across all call dates and maturity -- the most conservative yield measure for callable bonds |
+| **Key Rate Duration** | Duration decomposed by maturity bucket, showing sensitivity to specific parts of the yield curve |
+| **Cashflow Waterfall** | A timeline of all future coupon and principal payments, showing when cash arrives and where concentration risks exist |
+| **Scenario Analysis** | Estimating portfolio P&L under hypothetical interest rate movements (e.g., parallel shift of +100bp) |
+
+## How It Works
+
+<Steps>
+  <Step title="Price All Bonds">Call `bond_price` for all holdings. Extract yield, duration, DV01, convexity, spread per bond. Compute portfolio-level weighted averages.</Step>
+  <Step title="Enrich with Reference Data">Call `yieldbook_bond_reference` for each bond. Build sector, rating, maturity, and currency breakdowns.</Step>
+  <Step title="Project Cashflows">Call `yieldbook_cashflow` for the portfolio. Aggregate into quarterly waterfall. Flag periods with concentrated maturities.</Step>
+  <Step title="Run Scenarios">Call `yieldbook_scenario` with standard shocks (-200bp to +200bp). Identify top risk contributors.</Step>
+  <Step title="Curve Context">Call `interest_rate_curve` for spread-to-curve context.</Step>
+  <Step title="Synthesize">Combine into a portfolio review with summary metrics, composition analysis, cashflows, and scenario P&L.</Step>
+</Steps>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install lseg@financial-services-plugins
+```
+
+Customize by adding your benchmark composition, investment guidelines (duration bands, sector limits, credit quality floors), and preferred scenario assumptions.
+
+## Best Practices
+
+- Always compute portfolio metrics as market-value weighted averages
+- Frame analysis relative to a benchmark when available -- active duration, active credit exposure
+- Cashflow concentration is an underappreciated risk -- flag any quarter with >15% of portfolio maturing
+- For portfolios with callable bonds, use OAS and effective duration rather than modified duration
+- Scenario analysis should include both parallel shifts and non-parallel scenarios (bull steepener, bear flattener)

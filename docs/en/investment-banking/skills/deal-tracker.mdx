@@ -1,0 +1,113 @@
+---
+title: "deal-tracker"
+description: "Track multiple live deals with milestones, action items, and weekly deal review summaries across an entire deal pipeline"
+---
+
+## What is Deal Lifecycle Management?
+
+**Deal lifecycle management** is the process of tracking every active M&A engagement from initial mandate through closing. An investment banking team may have 5-15 active deals at any time, each at a different stage -- from early-stage pitching to CIM distribution to final bid negotiation to regulatory approval. Without structured tracking, critical milestones slip, action items are forgotten, and deals lose momentum.
+
+A deal tracker serves as the central nervous system of a deal team. It maintains a **pipeline view** showing all active engagements at a glance, a **milestone tracker** for each deal with 18 standard milestones (from engagement letter to closing), an **action item list** with owners and due dates, and **weekly deal review summaries** that keep senior bankers informed and teams accountable.
+
+At most investment banks, the **weekly deal review meeting** (typically Monday morning) is one of the most important recurring meetings. The deal tracker provides the foundation for this meeting -- each deal is reviewed, status is updated, blockers are identified, and action items are assigned.
+
+## Why It Matters
+
+- **Risk management**: A deal where milestones are slipping is a deal at risk. The tracker provides early warning so the team can intervene before momentum is lost
+- **Accountability**: Action items without owners and due dates do not get done. The tracker creates accountability by making assignments explicit and visible
+- **Team coordination**: Multiple people work on every deal. The tracker ensures everyone knows current status, upcoming deadlines, and their specific responsibilities
+- **Revenue forecasting**: The pipeline view shows deal stage, expected size, and probability of close -- essential for revenue planning at the group level
+- **Institutional memory**: When team members rotate (common in banking), the deal tracker preserves process history and context
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Pipeline View** | A summary of all active deals showing stage, size, probability, and next milestone |
+| **Milestone** | A key step in the deal process (e.g., CIM distributed, IOIs received, exclusivity granted) |
+| **Action Item** | A specific task with an owner, due date, and priority level |
+| **Deal Stage** | Where the deal sits in the lifecycle: Pre-mandate, Engaged, Marketing, IOI, Diligence, Final Bids, Signing, Close |
+| **Code Name** | Project name used for confidentiality (e.g., "Project Phoenix") |
+| **At Risk** | A deal where milestones are slipping or progress has stalled |
+
+## How It Works
+
+<Steps>
+  <Step title="Step 1: Deal Setup">
+    For each deal, capture: deal name/code name, client (seller or buyer), deal type (sell-side, buy-side, financing, restructuring), bank's role (lead advisor, co-advisor, fairness opinion), expected deal size, current stage, team members (MD, VP, Associate, Analyst), and key dates (engagement, CIM distribution, IOI deadline, management meetings, final bid deadline, target close).
+  </Step>
+  <Step title="Step 2: Milestone Tracking">
+    Track 18 standard milestones per deal with target date, actual date, status (On Track / At Risk / Delayed / Complete), and notes:
+
+    1. Engagement letter signed
+    2. CIM/teaser drafted
+    3. Buyer list approved
+    4. Teaser distributed
+    5. NDA execution
+    6. CIM distributed
+    7. IOI deadline
+    8. IOIs received/reviewed
+    9. Shortlist selected
+    10. Management meetings
+    11. Data room opened
+    12. Final bid deadline
+    13. Bids received/reviewed
+    14. Exclusivity granted
+    15. Confirmatory diligence
+    16. Purchase agreement signed
+    17. Regulatory approval
+    18. Close
+  </Step>
+  <Step title="Step 3: Action Item Management">
+    Maintain a running action item list across all deals with: action description, deal name, owner, due date, priority (P0/P1/P2), and status (Open/Done/Blocked).
+  </Step>
+  <Step title="Step 4: Weekly Deal Review">
+    For each active deal, produce: one-line status update, key developments this week, upcoming milestones (next 2 weeks), blockers or risks, and action items for next week. For the pipeline summary: total active deals by stage, deals at risk, new mandates/pitches in pipeline, and expected closings this quarter.
+  </Step>
+  <Step title="Step 5: Deliver Output">
+    Excel workbook with pipeline overview (all deals, one row each), per-deal milestone tracker tabs, action item master list, and weekly review summary. Optional: markdown summary for email/Slack distribution.
+  </Step>
+</Steps>
+
+<Warning>
+  Update the tracker weekly at minimum -- stale trackers are worse than no tracker. A tracker showing last week's status is misleading and erodes trust in the system.
+</Warning>
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install investment-banking@financial-services-plugins
+```
+
+**Customizing for your firm:**
+
+If your firm has a specific deal tracking system, milestone template, or reporting format, edit the skill file:
+
+```bash
+open ~/.claude/skills/investment-banking/deal-tracker.md
+```
+
+Add your firm's specific milestone list, priority categories, and weekly review format.
+
+**Connecting to CRM/deal management systems:**
+
+```json
+{
+  "mcpServers": {
+    "deal-system": {
+      "command": "deal-crm-mcp",
+      "args": ["--database", "your-deal-system"]
+    }
+  }
+}
+```
+
+## Best Practices
+
+- **Flag slipping milestones early**: Raising a flag 2 weeks before a deadline is helpful. Raising it the day after is useless
+- **Action items must have owners AND due dates**: "Someone should draft the process letter" is not an action item. "John drafts process letter by Friday" is
+- **Keep the pipeline view clean**: Archive closed and dead deals separately. The active view should show only live engagements
+- **Track buyer/investor feedback**: Note patterns in feedback -- if 3 buyers raise the same concern, it needs to be addressed in the process
+- **Use the tracker to prepare for weekly meetings**: Senior bankers should be able to read the tracker and walk into the deal review meeting fully briefed
+- **Revenue forecasting**: Assign a probability of close to each deal and use the pipeline view for revenue planning. Update probabilities honestly -- do not inflate them to look good

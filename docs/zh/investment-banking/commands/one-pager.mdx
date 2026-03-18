@@ -1,0 +1,48 @@
+---
+title: "条带分析 / 单页公司概况（Strip Profile）命令"
+description: "Finance 101：投资银行中的单页公司档案——如何在一页内展示一家公司的全貌"
+---
+
+# 公司档案单页命令
+
+## 什么是单页公司档案？
+
+单页公司档案（Strip Profile 或 One-Pager）是投资银行中最常用的标准化文件之一。顾名思义，它是在一张 PowerPoint 幻灯片上浓缩展示一家公司所有关键信息的工具——包括公司概况、业务描述、关键财务数据、估值指标和近期动态。
+
+单页档案的使用场景非常广泛：它可能出现在路演材料（Pitch Deck）中作为目标公司的介绍，可能被用作并购交易中潜在目标/买家的快速参考，也可能在内部会议上用于快速建立对一家公司的基本认知。在高盛、摩根士丹利等投行，单页档案的制作标准极为严格——信息密度高、格式统一、数据准确、视觉整洁。一位繁忙的董事总经理（MD）应该能在 30 秒内从这一页中理解一家公司的完整故事。
+
+**使用方式：** `/investment-banking:one-pager [公司名称或股票代码]`
+
+## 命令工作流程
+
+<Steps>
+  <Step title="收集公司信息">
+    若已提供公司名称或股票代码，直接使用；否则询问目标公司。
+  </Step>
+  <Step title="检查可用 PPT 模板">
+    检查是否有现有的品牌 PPT 模板。若有则使用模板；否则使用标准专业格式。
+  </Step>
+  <Step title="创建单页档案">
+    四象限布局（4:3 纵横比）：
+    - 左上：公司概况（Company Overview）
+    - 右上：业务与市场定位（Business & Positioning）
+    - 左下：关键财务数据（Key Financials）
+    - 右下：股价走势/股东结构（Stock Performance / Ownership）
+  </Step>
+  <Step title="视觉审查与交付">
+    转换为图片预览，检查文字重叠和数据完整性，提供 PPTX 文件。
+  </Step>
+</Steps>
+
+## 输出自定义
+
+```bash
+# 基本用法
+/investment-banking:one-pager AAPL
+
+# 指定模板
+/investment-banking:one-pager MSFT --template "goldman-sachs-style"
+
+# 多公司批量生成
+/investment-banking:one-pager "AAPL,MSFT,GOOGL" --batch
+```

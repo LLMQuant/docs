@@ -1,0 +1,57 @@
+---
+title: "FX Carry Trade Analysis"
+description: "Evaluate FX carry trade opportunities by combining spot rates, forward points, interest rate differentials, volatility surface analysis, and historical price trends"
+---
+
+## What is an FX Carry Trade?
+
+The FX carry trade is one of the most well-known strategies in currency markets. At its core, it exploits interest rate differentials between countries. You borrow in a low-yielding currency (the "funding" currency) and invest in a high-yielding currency (the "target" currency). As long as the exchange rate does not move against you by more than the interest rate differential, you profit.
+
+For example, if Japanese interest rates are 0.5% and Australian rates are 4.5%, going long AUD/JPY earns approximately 4% per year in carry. This carry is embedded in the FX forward market: high-yielding currencies trade at a forward discount (the forward rate is below the spot rate), so holding a long forward position captures the interest rate differential.
+
+Carry trades are fundamentally **short-volatility** strategies. They earn steady, small returns most of the time but suffer sharp losses when volatility spikes -- typically during risk-off events, financial crises, or sudden central bank policy shifts. The carry-to-vol ratio (annualized carry divided by ATM implied volatility) is the key metric for assessing whether the carry is worth the risk.
+
+**G10 carry** (trading among major developed-market currencies like USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF, NOK, SEK) offers lower carry but more liquidity and less tail risk. **EM carry** (emerging market currencies like BRL, MXN, ZAR, TRY, INR) offers higher carry but comes with credit risk, capital controls, and political risk.
+
+## Why It Matters
+
+Carry is one of the most persistent risk premia in financial markets. Academic research shows that carry strategies have generated positive returns over long periods, making it a core building block for many macro hedge funds and FX desks. However, the returns are not free -- they compensate for the risk of sudden, large adverse moves.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Forward Points** | The difference between the forward rate and the spot rate, reflecting the interest rate differential between two currencies |
+| **Annualized Carry** | The interest rate differential expressed as an annualized percentage return |
+| **Carry-to-Vol Ratio** | Annualized carry divided by ATM implied volatility -- the key risk-adjusted metric (>0.5 is generally attractive) |
+| **Risk Reversal** | The difference in implied vol between an out-of-the-money call and put at the same delta -- measures directional skew in the options market |
+| **Butterfly** | The difference between the average of out-of-the-money put and call vols and the ATM vol -- measures tail risk pricing |
+| **Funding Currency** | The low-interest-rate currency you borrow in (classic: JPY, CHF) |
+| **Target Currency** | The high-interest-rate currency you invest in (classic: AUD, NZD, EM currencies) |
+
+## How It Works
+
+<Steps>
+  <Step title="Get Spot Rate">Call `fx_spot_price`. Note bid-ask spread as a liquidity indicator.</Step>
+  <Step title="Price the Forward">Call `fx_forward_price` at target tenor. Compute annualized carry from forward points.</Step>
+  <Step title="Map Carry Curve">Call `fx_forward_curve` (list then calculate). Compute annualized carry at each tenor. Identify the sweet-spot tenor with best risk-adjusted carry.</Step>
+  <Step title="Assess Vol Risk">Call `fx_vol_surface`. Extract ATM vol, 25-delta risk reversal (skew), butterfly (tail risk). Compute carry-to-vol ratio.</Step>
+  <Step title="Historical Context">Call `tscc_historical_pricing_summaries` for 1Y daily data. Assess 52-week range, trend, and positioning.</Step>
+  <Step title="Synthesize">Combine into a carry profile with recommendation, carry-to-vol ratio, vol signals, and historical context.</Step>
+</Steps>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install lseg@financial-services-plugins
+```
+
+Customize by adding your preferred carry pairs, risk limits, carry-to-vol thresholds, or EM-specific risk factors.
+
+## Best Practices
+
+- A carry-to-vol ratio above 0.5 is generally considered attractive; below 0.3 is unattractive
+- Always check the risk reversal -- a strongly negative risk reversal signals the market is pricing downside risk in the carry currency
+- Rising implied vol is the primary risk signal for carry trades
+- Consider the macro backdrop: carry trades perform best in low-vol, risk-on environments
+- For EM carry, assess sovereign credit risk and capital control risk separately

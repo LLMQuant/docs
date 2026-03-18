@@ -1,0 +1,116 @@
+---
+title: "盈利分析（Earnings Analysis）技能"
+description: "Finance 101：深入讲解如何分析季度财报——超预期/低于预期分析、利润率趋势、指引变化与预期修正"
+---
+
+# 盈利分析技能
+
+## 什么是盈利分析？
+
+盈利分析（Earnings Analysis）是股票研究分析师在公司发布季度财报后进行的系统性评估工作。这不仅仅是看一眼"公司赚了多少钱"那么简单——分析师需要拆解每一个关键财务指标，将实际数字与华尔街的一致预期（Consensus Estimates）进行对比，分析差异产生的原因，判断这些差异是一次性的还是可持续的，最终更新对公司未来的预测和投资建议。
+
+在实际工作中，盈利分析的时间压力极大。当一家公司在美股收盘后（After Market Close）发布财报时，分析师通常需要在当晚完成初步分析并在第二天早上的晨会上向客户汇报，然后在 24-48 小时内发布正式的盈利更新报告。在财报季（Earnings Season）的高峰期，一位分析师可能同时覆盖 15-20 家公司，工作强度可想而知。
+
+对于初学者来说，理解盈利分析的关键在于理解"预期"。股票价格已经反映了市场对公司未来业绩的预期，因此重要的不是公司赚了多少，而是相对于预期赚了多少。一家公司盈利同比增长 50%，但如果市场预期增长 60%，股价仍然可能下跌——因为增长"低于预期"。
+
+## 为什么重要
+
+盈利分析是连接公司基本面和股票价格的关键桥梁。以下角色在日常工作中高度依赖盈利分析：
+
+- **卖方研究分析师（Sell-Side Analysts）**：在高盛、摩根士丹利、摩根大通等机构，分析师必须在财报后迅速产出更新报告，维护其在机构投资者中的影响力和排名（如 Institutional Investor 排名）
+- **买方组合经理（Buy-Side Portfolio Managers）**：对冲基金和共同基金的投资经理依赖盈利分析来决定是否增持、减持或清仓一个持仓
+- **买方交易员（Buy-Side Traders）**：需要在财报发布后的盘前/盘后交易中快速做出执行决策
+- **卖方销售团队（Sales & Trading）**：需要在晨会上向客户传达分析师的关键观点
+
+## 核心概念
+
+| 中文术语 | 英文术语 | 含义 |
+|---------|---------|------|
+| 超预期 | Beat | 实际业绩高于一致预期 |
+| 低于预期 | Miss | 实际业绩低于一致预期 |
+| 一致预期 | Consensus Estimates | 卖方分析师预测的中位数/平均值 |
+| 每股收益 | EPS (Earnings Per Share) | 净利润除以总股本 |
+| 指引 | Guidance | 公司管理层对未来业绩的预期展望 |
+| 利润率 | Margin | 利润占收入的百分比（毛利率、营业利润率、净利润率） |
+| 预期修正 | Estimate Revision | 分析师根据新数据调整预测 |
+| 财报电话会议 | Earnings Call | 管理层与分析师的季度业绩讨论会 |
+| 基点 | Basis Point (bps) | 1个基点 = 0.01%，用于衡量利润率变化 |
+
+## 工作流程
+
+<Steps>
+  <Step title="数据收集（30-60 分钟）">
+    <Warning>
+      训练数据可能已过期。开始前务必：
+      1. 记录今天的日期
+      2. 搜索"[公司] 最新盈利结果"
+      3. 确认财报发布时间在近 3 个月内
+      4. 验证电话会议记录日期与发布日期一致
+    </Warning>
+
+    必须收集的数据：
+    - 盈利公告（Earnings Release / Press Release）
+    - SEC EDGAR 的 10-Q 文件（Quarterly Filing）
+    - 财报电话会议记录（Earnings Call Transcript）
+    - 投资者演示文稿（Investor Presentation）
+    - 一致预期数据（Bloomberg/FactSet Consensus）
+  </Step>
+  <Step title="超预期/低于预期分析（Beat/Miss Analysis）">
+    逐项指标进行对比：
+    - 收入（Revenue）：整体及分业务部门
+    - 每股收益（EPS）：GAAP 和非 GAAP 口径
+    - 利润率（Margins）：毛利率、营业利润率、EBITDA 利润率
+    - 关键运营指标（KPIs）：因行业而异
+    - 指引（Guidance）：上调、维持还是下调
+  </Step>
+  <Step title="图表生成（8-12 张）">
+    创建聚焦季度趋势和新变化的图表：
+    - 季度收入走势（Revenue Trend）
+    - 季度 EPS 走势
+    - 利润率趋势（Margin Trends）
+    - 业务部门收入结构（Revenue Mix）
+    - 超预期/低于预期摘要（Beat/Miss Summary）
+    - 预测修订（Estimate Revisions）
+    - 估值图表（Valuation Chart）
+  </Step>
+  <Step title="报告创建（8-12 页）">
+    - 第 1 页：含评级（Rating）和目标价（Target Price）的盈利摘要
+    - 第 2-3 页：详细业绩分析
+    - 第 4-5 页：关键指标与指引
+    - 第 6-7 页：更新后的投资论点（Investment Thesis）
+    - 第 8-10 页：估值与预测（Valuation & Estimates）
+  </Step>
+  <Step title="质量检查与交付">
+    在交付前核查内容、格式、准确性和时效性。
+  </Step>
+</Steps>
+
+## 如何添加到本地环境
+
+```bash
+claude plugin install equity-research@financial-services-plugins
+```
+
+安装后，你可以通过以下方式自定义盈利分析的默认行为：
+
+```bash
+# 设置默认数据源偏好
+claude config set equity-research.data-source "bloomberg"
+
+# 设置默认报告格式
+claude config set equity-research.report-format "detailed"
+
+# 设置默认字体
+claude config set equity-research.font "Times New Roman"
+```
+
+## 最佳实践
+
+<Tip>
+  - **速度与质量并重**：财报后 24-48 小时内发布——但错误的快速报告不如正确的报告
+  - **区分信号与噪音**：一次性费用（One-Time Charges）不应影响对公司长期价值的判断
+  - **关注指引变化**：指引（Guidance）往往比历史业绩更能影响股价
+  - **来源必须可追溯**：每个数据点都必须标注来源和可点击超链接
+  - **量化表达**：不说"收入强劲增长"，而说"收入同比增长 23%，超出一致预期 3.2%"
+  - **保持客观**：即使你的评级是"买入"，也要公正分析不利数据点
+</Tip>

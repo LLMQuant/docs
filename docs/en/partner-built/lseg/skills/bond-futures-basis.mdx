@@ -1,0 +1,61 @@
+---
+title: "Bond Futures Basis Analysis"
+description: "Analyze bond futures basis by pricing futures, identifying CTD bonds, and evaluating basis trading opportunities"
+---
+
+## What is Bond Futures Basis?
+
+Bond futures are standardized contracts traded on exchanges (like Eurex for Bunds, CME for Treasuries) that represent an agreement to deliver a government bond at a future date. Unlike equity futures which reference a single underlying, bond futures allow delivery of any bond from a **delivery basket** -- a defined set of bonds meeting specific criteria (maturity range, coupon type).
+
+The **basis** is the price difference between a cash (physical) bond and its futures-equivalent value. Because any bond in the delivery basket can be delivered, the futures contract is priced off the **cheapest-to-deliver (CTD)** bond -- the one that is most economical for the short (seller) to deliver. The CTD drives the futures price and is the most important bond to track.
+
+The **implied repo rate** is the annualized return earned from buying the cash bond, simultaneously selling the future, and delivering at expiration. It represents the "financing rate" embedded in the basis. Comparing implied repo to the actual market repo rate reveals whether the basis is cheap or rich:
+
+- **Implied repo > market repo**: the basis is cheap (futures are rich relative to cash). Buying the basis (buy cash, sell futures) is potentially profitable.
+- **Implied repo < market repo**: the basis is rich (futures are cheap relative to cash). Selling the basis (sell cash, buy futures) is potentially profitable.
+
+## Why It Matters
+
+Basis trading is one of the most important relative value strategies in government bond markets. It is used by hedge funds, proprietary trading desks, and market makers to exploit mispricings between the cash and futures markets. The basis also matters for portfolio managers who use futures to manage duration -- understanding whether futures are rich or cheap affects hedging costs.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **CTD (Cheapest-to-Deliver)** | The bond from the delivery basket that minimizes the cost of fulfilling the futures contract obligation |
+| **Conversion Factor** | An adjustment factor that normalizes different bonds in the delivery basket to a standard coupon; it accounts for the fact that different bonds have different coupons and maturities |
+| **Gross Basis** | Cash bond price minus (futures price x conversion factor) -- the raw price difference |
+| **Net Basis (BNOC)** | Gross basis minus carry -- represents the value of the delivery option embedded in the futures contract |
+| **Implied Repo Rate** | The financing rate that equates the cash bond price today to the futures delivery price, accounting for coupon income and financing costs |
+| **Delivery Option** | The short's right to choose which bond to deliver and when; this option has value when the CTD could change |
+| **Carry** | The net income from holding the cash bond (coupon received minus financing cost) until futures delivery |
+
+## How It Works
+
+<Steps>
+  <Step title="Price the Future">Call `bond_future_price` with the contract RIC. Extract CTD identification, conversion factors, delivery basket, contract DV01, and delivery dates.</Step>
+  <Step title="Price the CTD Bond">Call `bond_price` for the CTD. Extract clean/dirty price, yield, duration, DV01.</Step>
+  <Step title="Compute Basis Metrics">From the two outputs, compute gross basis, carry, net basis (BNOC), and implied repo rate. Compare implied repo to market short-term rate.</Step>
+  <Step title="Yield Curve Context">Call `interest_rate_curve` -- use short-end rate as repo proxy for the implied repo comparison.</Step>
+  <Step title="Historical Context">Call `tscc_historical_pricing_summaries` for both future and CTD (3M daily). Assess basis trend, volatility, and current percentile.</Step>
+  <Step title="Sovereign Credit">Call `credit_curve` for the relevant sovereign to check for credit-driven basis distortions.</Step>
+</Steps>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install lseg@financial-services-plugins
+```
+
+Customize by adding your firm's repo rate source, preferred futures contracts, or basis trading risk limits.
+
+## Best Practices
+
+<Tip>
+Lead with the basis trade assessment (long/short/neutral) and implied repo comparison. Follow with detailed analytics tables.
+</Tip>
+
+- The net basis represents embedded delivery option value -- it should generally be positive. A negative net basis is unusual and may signal a trading opportunity or a data issue.
+- CTD switches happen when yield levels change significantly -- be aware of the CTD's distance from the "switch point"
+- Historical basis context (current percentile vs. 3M and 6M averages) is essential for assessing whether current levels are attractive
+- Basis trades require careful position sizing because the cash bond and future have different DV01s -- use the conversion factor and DV01 ratio

@@ -1,0 +1,28 @@
+---
+title: /analyze-fx-carry
+description: 外汇套利交易（FX Carry Trade）机会评估——即期、远期、波动率和历史背景
+---
+
+# /analyze-fx-carry
+
+外汇套利交易（FX Carry Trade）是全球外汇市场中最经典的交易策略之一。其核心逻辑是：借入低利率货币（如日元JPY、瑞士法郎CHF），买入高利率货币（如澳元AUD、新兴市场货币EM），赚取两者之间的利差（Interest Rate Differential）。这一利差反映在外汇远期点数（Forward Points）中——远期汇率与即期汇率的差异。套利交易的主要风险是即期汇率的不利波动（Spot Risk），因此套利/波动率比率（Carry-to-Vol Ratio）是衡量风险调整后吸引力的核心指标。
+
+> 本命令使用LSEG外汇定价、远期曲线（Forward Curve）、波动率曲面（Vol Surface）和历史数据工具。完整工具参考请见 [连接器文档](../connectors)。
+
+## 工作流程
+
+1. **收集输入**：货币对（如USDJPY、AUDUSD）、目标期限（默认3个月）
+2. **获取即期汇率（Spot Rate）**：调用 `fx_spot_price`
+3. **远期汇率定价（Forward Pricing）**：调用 `fx_forward_price` 计算年化套利收益（Annualized Carry）
+4. **绘制套利曲线（Carry Curve）**：调用 `fx_forward_curve` 展示各期限的套利特征，识别"甜点"期限（Sweet Spot）
+5. **波动率风险评估**：调用 `fx_vol_surface` 提取ATM（平价）波动率，计算套利/波动率比率（Carry/Vol Ratio）
+6. **历史即期背景**：调用 `tscc_historical_pricing_summaries` 评估52周区间和趋势
+7. **综合分析**：套利/波动率比率、整体评估（有吸引力/一般/缺乏吸引力）
+
+## 输出格式
+
+以套利/波动率比率和整体评估开篇，随后展示套利期限结构表、波动率曲面快照和历史背景。
+
+## 相关技能
+
+本命令使用 [外汇套利交易技能](../skills/fx-carry-trade) 进行深入分析。

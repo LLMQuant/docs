@@ -1,0 +1,112 @@
+---
+title: "私募股权（Private Equity）插件概览"
+description: 什么是私募股权？PE基金如何运作：募资、投资、管理、退出。基金生命周期与关键指标详解。
+---
+
+# 私募股权（Private Equity）入门指南
+
+<Note>
+  本插件由 Anthropic FSI 团队构建，当前版本为 0.1.0。
+</Note>
+
+## 什么是私募股权（Private Equity）？
+
+私募股权（Private Equity，简称PE）是一种另类投资（Alternative Investment）形式，指通过非公开市场向企业注入资本以获取所有权或控制权。与公开市场股票投资不同，PE投资者通常直接参与企业的战略和运营管理，通过提升企业价值来实现投资回报。全球PE行业管理资产规模已超过数万亿美元，是资本市场中最具影响力的力量之一。
+
+PE基金通常采用有限合伙（Limited Partnership）结构：普通合伙人（General Partner, GP）负责基金管理和投资决策，有限合伙人（Limited Partner, LP）——如养老金、主权财富基金（Sovereign Wealth Fund）、大学捐赠基金（Endowment）和家族办公室（Family Office）——提供大部分资金。GP收取管理费（Management Fee，通常为承诺资本的1.5-2%）和业绩分成（Carried Interest，通常为利润的20%），但需先满足优先回报率（Preferred Return / Hurdle Rate，通常8%）。
+
+PE投资策略多样，涵盖杠杆收购（Leveraged Buyout, LBO）、成长股权（Growth Equity）、风险投资（Venture Capital, VC）、困境投资（Distressed Investing）和二级市场交易（Secondaries）。其中杠杆收购是最经典的PE策略——GP使用股权加债务的方式收购成熟企业，通过运营改善和战略调整提升价值后退出。
+
+## PE基金生命周期
+
+一只典型PE基金的生命周期为10-12年，可分为四个阶段：
+
+**第一阶段：募资（Fundraising）**——GP向LP路演，展示投资策略、团队经验和历史业绩。LP签署承诺出资协议（Capital Commitment），但资金并非一次性到位，而是在投资期内按需缴款（Capital Call / Drawdown）。
+
+**第二阶段：投资（Investment Period）**——通常为基金成立后的3-5年。GP筛选项目（Deal Screening）、进行尽职调查（Due Diligence）、与投资委员会（Investment Committee, IC）讨论后完成交割（Closing）。每只基金通常投资8-15家被投企业（Portfolio Company）。
+
+**第三阶段：管理与增值（Value Creation）**——GP深度参与被投企业的管理，推动收入增长、利润率提升、战略并购（Add-on Acquisition）和运营改善。这一阶段通常持续3-7年。
+
+**第四阶段：退出（Exit）**——GP通过IPO（首次公开募股）、战略出售（Trade Sale）、二次收购（Secondary Buyout）或股息再贷款（Dividend Recapitalization）等方式变现投资，将收益分配给LP。
+
+## 关键指标
+
+| 指标 | 英文全称 | 说明 |
+|------|---------|------|
+| IRR | Internal Rate of Return（内部收益率） | 考虑资金时间价值的年化回报率，PE行业最核心的业绩衡量指标 |
+| MOIC | Multiple on Invested Capital（投资回报倍数） | 退出时获得的总价值除以投入资本，不考虑时间因素 |
+| TVPI | Total Value to Paid-In（总价值对实缴资本比） | （已分配价值 + 剩余价值）/ 已缴款资本 |
+| DPI | Distributions to Paid-In（已分配对实缴资本比） | 已分配给LP的现金 / 已缴款资本，衡量实际"落袋"回报 |
+| RVPI | Residual Value to Paid-In（剩余价值对实缴资本比） | 未退出投资的估值 / 已缴款资本 |
+
+## 功能概述
+
+本插件为私募股权专业人士提供完整的交易生命周期支持：
+
+<CardGroup cols={2}>
+  <Card title="项目筛选与来源" icon="magnifying-glass">
+    快速筛选入库项目，发现目标企业，并撰写个性化创始人触达邮件
+  </Card>
+  <Card title="尽职调查（Due Diligence）" icon="clipboard-list">
+    生成定制化尽调清单，准备管理层会议及专家访谈问题
+  </Card>
+  <Card title="投资委员会备忘录（IC Memo）" icon="file-lines">
+    起草结构化IC备忘录，综合尽调发现、财务分析与交易条款
+  </Card>
+  <Card title="回报分析" icon="chart-line">
+    构建IRR（内部收益率）/MOIC（投资回报倍数）敏感性分析表，模拟多场景下的回报
+  </Card>
+  <Card title="价值创造计划（Value Creation Plan）" icon="rocket">
+    制定收购后价值创造路线图，包含EBITDA改善桥与百日计划
+  </Card>
+  <Card title="投资组合监控（Portfolio Monitoring）" icon="chart-bar">
+    跟踪被投企业（Portfolio Company）绩效，对比计划目标，识别关键指标差异
+  </Card>
+</CardGroup>
+
+## 命令列表
+
+| 命令 | 描述 |
+|------|------|
+| `/screen-deal` | 筛选入库交易（CIM或项目摘要） |
+| `/source` | 项目来源（Deal Sourcing）——发现企业并起草创始人触达邮件 |
+| `/dd-checklist` | 生成尽职调查（Due Diligence）清单 |
+| `/dd-prep` | 为尽调会议或专家访谈做准备 |
+| `/ic-memo` | 起草投资委员会备忘录（IC Memo） |
+| `/returns` | 构建IRR（内部收益率）/MOIC（投资回报倍数）敏感性分析表 |
+| `/unit-economics` | 分析单位经济模型（Unit Economics）：ARR同期群、LTV/CAC、客户留存 |
+| `/value-creation` | 制定收购后价值创造计划（Value Creation Plan） |
+| `/portfolio` | 审查被投企业（Portfolio Company）绩效 |
+| `/ai-readiness` | 扫描投资组合中的最高杠杆AI机会 |
+
+## 核心技能
+
+本插件配备以下专业技能模块，在触发条件满足时自动激活：
+
+- **交易筛选**（Deal Screening）：快速评估入库项目流
+- **交易来源**（Deal Sourcing）：PE项目挖掘工作流
+- **尽调清单**（DD Checklist）：全面追踪尽职调查（Due Diligence）进度
+- **尽调会议准备**（DD Meeting Prep）：为管理层会议及专家访谈生成定向问题
+- **投委会备忘录**（IC Memo）：起草结构化投资委员会审批备忘录
+- **回报分析**（Returns Analysis）：构建IRR（内部收益率）/MOIC（投资回报倍数）敏感性分析模型
+- **单位经济模型**（Unit Economics）：分析ARR同期群、LTV（客户终身价值）/CAC（客户获取成本）与留存率
+- **价值创造计划**（Value Creation Plan）：制定收购后运营提升计划
+- **投资组合监控**（Portfolio Monitoring）：跟踪被投企业（Portfolio Company）绩效对比预算
+- **AI就绪度评估**（AI Readiness）：识别投资组合中最具杠杆效应的AI机会
+
+## 快速开始
+
+<Steps>
+  <Step title="筛选入库项目">
+    使用 `/screen-deal [路径至CIM/摘要文件]` 快速评估新项目
+  </Step>
+  <Step title="发掘交易机会">
+    使用 `/source [行业或标准，例如"德克萨斯州工业服务，收入1000-5000万美元"]` 开始项目挖掘
+  </Step>
+  <Step title="推进尽职调查（Due Diligence）">
+    使用 `/dd-checklist [公司名称]` 启动尽调流程，使用 `/dd-prep` 准备会议问题
+  </Step>
+  <Step title="提交投委会材料">
+    使用 `/ic-memo [公司名称]` 起草正式投资建议书
+  </Step>
+</Steps>

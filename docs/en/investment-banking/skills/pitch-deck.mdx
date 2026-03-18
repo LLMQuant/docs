@@ -1,0 +1,120 @@
+---
+title: "pitch-deck"
+description: "Populate investment banking pitch deck templates with data from source files using a 5-phase validation workflow"
+---
+
+## What is a Pitch Deck?
+
+A **pitch deck** is a PowerPoint presentation used by investment bankers to win new business (mandates) and present analysis to clients. In M&A advisory, pitch decks are used to convince a company to hire the bank as their advisor for a sale, acquisition, or other transaction. They typically include market context, comparable transactions, valuation analysis, process recommendations, and the bank's credentials.
+
+Unlike creating slides from scratch, pitch deck work in investment banking often involves **populating existing templates** -- the bank has a standardized slide layout (with firm branding, color schemes, and formatting) and the analyst's job is to fill in the data from source files (Excel models, CSV exports, PDF reports, web research). This skill automates that population process while maintaining institutional quality standards.
+
+At firms like Goldman Sachs, Morgan Stanley, and JPMorgan, pitch book quality is taken extremely seriously. Misaligned tables, inconsistent fonts, or placeholder text left in a delivered deck can damage the bank's reputation and lose a mandate. The 5-phase validation workflow in this skill is designed to catch these issues systematically.
+
+## Why It Matters
+
+- **Revenue generation**: Pitch decks are how banks win mandates. A compelling, polished deck directly translates to revenue
+- **Client impression**: The pitch deck is often the first substantive interaction with a potential client. Quality signals competence
+- **Time efficiency**: Analysts spend enormous hours on pitch book formatting. Automating template population frees time for analysis
+- **Consistency**: Using a validated workflow ensures every deck meets the same quality standard
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Template** | A branded PowerPoint file with pre-designed slide layouts, placeholder areas, and firm styling |
+| **Instruction Box** | A colored box in the template (yellow, orange) containing guidance text like "Insert revenue table here" |
+| **Layout Placeholder** | A neutral-colored box matching the template theme with "Click to add text" -- these are kept and their text replaced |
+| **PptxGenJS** | JavaScript library used to generate and modify PowerPoint files programmatically |
+| **LibreOffice Validation** | Using LibreOffice to convert PPTX to images for visual quality checking (note: rendering may differ from Microsoft PowerPoint) |
+
+## How It Works
+
+<Steps>
+  <Step title="Phase 1: Data Extraction">
+    Create a backup of the original template. Identify all source materials (Excel, CSV, PDF, databases, web sources). Extract relevant data points, validate against originals, standardize units and currency. Note any calculations that need verification.
+  </Step>
+  <Step title="Phase 2: Content Mapping">
+    Open and visually review the template before modifying. Analyze template structure and identify all placeholder areas. Map source data to corresponding template sections. Identify instruction boxes (bright colors with guidance text) vs. layout placeholders (neutral colors). Note any data gaps.
+  </Step>
+  <Step title="Phase 3: Template Population">
+    Remove instruction boxes and create properly formatted content in their place. Populate each section with mapped content. Apply formatting to match template style. Create tables as actual table objects (never pipe/tab-separated text). Create shapes as PowerPoint objects. Insert company logo if provided.
+  </Step>
+  <Step title="Phase 4: Validate, Fix, Repeat">
+    Convert to images for visual validation. Check: text readable against background, tables are actual objects, charts fill designated areas, bullet formatting consistent, font sizes match, no content beyond boundaries, no placeholder formatting retained, same metrics identical across all slides. Run up to 3 fix cycles.
+  </Step>
+  <Step title="Phase 5: Final Verification">
+    Run through the complete quality checklist covering data accuracy, content mapping, formatting, and template compliance. Always include the statement: "This file was validated using LibreOffice. Please review in Microsoft PowerPoint before distribution."
+  </Step>
+</Steps>
+
+<Warning>
+  **LibreOffice does NOT render PowerPoint files accurately.** It will mangle fonts, gradients, shape positions, and some table formatting. Always recommend that the user validate in Microsoft PowerPoint before distributing to clients.
+</Warning>
+
+## Critical Anti-Patterns to Avoid
+
+<Accordion title="Anti-Pattern 1: Populating Data Into Placeholder Boxes">
+  **Problem**: Template has colored instruction boxes (yellow, orange) with guidance text. Data is placed inside the colored box.
+
+  **Why it is wrong**: The colored box IS the placeholder. The output should have different formatting -- typically dark text on white/light background.
+
+  **Fix**: DELETE the instruction box entirely, then create new content with production formatting.
+</Accordion>
+
+<Accordion title="Anti-Pattern 2: Text-Based Tables">
+  **Problem**: Table-like content created using pipe characters (`|`), tabs, or spaces instead of actual table objects.
+
+  **Why it is wrong**: Columns will never align properly and look unprofessional.
+
+  **Fix**: Always create actual PowerPoint table objects using PptxGenJS `addTable()`.
+</Accordion>
+
+<Accordion title="Anti-Pattern 3: Inheriting Placeholder Colors">
+  **Problem**: Placeholder uses light text on colored background. Data is populated but the color scheme is retained.
+
+  **Why it is wrong**: Placeholder colors signal "replace me." Production slides use dark text on light backgrounds for body content.
+
+  **Fix**: When replacing placeholder content, also update the formatting to production style.
+</Accordion>
+
+## How to Add to Your Local Context
+
+```bash
+# Install the plugin
+claude plugin install investment-banking@financial-services-plugins
+```
+
+**Teaching Claude your firm's template:**
+
+Use `/ppt-template` to teach Claude your firm's specific slide layouts, color schemes, font choices, and formatting rules. This is essential for producing output that matches your firm's brand guidelines.
+
+**Customizing the skill:**
+
+```bash
+open ~/.claude/skills/investment-banking/pitch-deck.md
+```
+
+Add your firm's specific quality standards, common slide types, and formatting conventions.
+
+**Connecting to data sources:**
+
+```json
+{
+  "mcpServers": {
+    "file-access": {
+      "command": "file-server-mcp",
+      "args": ["--root", "/path/to/deal-materials"]
+    }
+  }
+}
+```
+
+## Best Practices
+
+- **Always back up the original template** before making any modifications. Copy to `[filename]_backup.pptx`
+- **Understand the template before modifying**: Open and visually review the structure, style, and existing content before touching anything
+- **Tables must be actual table objects**: Never use pipe characters, tabs, or spaces to create columns. Use PptxGenJS `addTable()`
+- **Cross-check numbers across slides**: If revenue appears on slide 3 and slide 7, both must show the same number. Inconsistencies are the most embarrassing errors in pitch books
+- **Font hierarchy matters**: Title (40-48pt bold), Subtitle (18-22pt bold), Section Header (14-16pt), Body (11-14pt), Table Header (10-12pt bold), Table Body (9-11pt), Footnotes (8-9pt italic)
+- **Always validate in PowerPoint**: LibreOffice rendering is unreliable. The final check must be in Microsoft PowerPoint

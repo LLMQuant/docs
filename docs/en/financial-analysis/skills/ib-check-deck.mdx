@@ -1,0 +1,134 @@
+---
+title: "IB Check Deck Skill"
+description: "Learn what presentation QC is, why it matters in investment banking, and how to systematically check decks for number consistency, data-narrative alignment, language polish, and formatting quality."
+---
+
+# IB Check Deck Skill
+
+## What is Deck QC?
+
+In investment banking, presentations (called "decks" or "pitchbooks") are the primary deliverable for client-facing work. A typical pitch deck might contain 30-50 slides with revenue figures, valuation multiples, market data, charts, and narrative text. These decks go through multiple rounds of editing by analysts, associates, VPs, and MDs -- each adding their own changes, often under tight deadlines.
+
+Deck QC (quality control) is the systematic process of checking a finished presentation for errors before it reaches the client. This is not proofreading in the traditional sense -- it is a forensic review that catches the kinds of errors that slip through when multiple people edit a deck over several late nights:
+
+- **Number inconsistencies** -- Revenue is shown as $485M on the executive summary slide but $500M on the financial detail slide. Both numbers were correct at different points in the drafting process, but one did not get updated.
+- **Data-narrative misalignment** -- The text says "margins have expanded significantly" but the chart on the same slide shows margins declining. Someone edited the chart with new data but forgot to update the text.
+- **Language issues** -- Casual phrasing like "pretty good performance" in a client-facing IB deck. Or the same concept referred to as "LBO model" on one slide and "leveraged buyout model" on another.
+- **Formatting drift** -- Revenue shown as "$500M" on one slide and "$500MM" on another. Or dates formatted as "Jan 2024" on one slide and "January 2024" on another.
+
+## Why It Matters
+
+In investment banking, a single wrong number can have serious consequences:
+
+- **Credibility damage** -- If a client spots an inconsistency, they question all the analysis. Trust, once lost, is extremely hard to rebuild.
+- **Deal impact** -- Incorrect financial data in a CIM or management presentation can lead to mispriced transactions, deal breakdowns, or post-closing disputes.
+- **Regulatory risk** -- In SEC filings and fairness opinions, data errors can have legal implications.
+- **Career impact** -- Analysts and associates are expected to catch these errors. Missing them reflects poorly and can affect reviews and promotions.
+
+Junior bankers typically spend hours doing manual QC -- cross-referencing every number on every slide, checking footnotes, validating calculations. This skill automates that process across four dimensions simultaneously.
+
+## Key Concepts
+
+| Term | Definition | Why It Matters |
+|------|-----------|---------------|
+| **Number Consistency** | The same metric should show the same value on every slide where it appears. | The most common QC failure. Revenue cannot be $485M on slide 3 and $500M on slide 15. |
+| **Data-Narrative Alignment** | Claims in the text must be supported by the data on the same or nearby slides. | Someone edits the chart but forgets the text -- or vice versa. This is how decks "lie." |
+| **IB Register** | The professional, formal tone expected in investment banking documents. No contractions, no casual phrasing, no vague quantifiers. | "Very strong performance" is not IB quality. "Revenue grew 23% YoY to $485M" is. |
+| **Unit Normalization** | Converting different representations of the same number to a common format ($500M, $500MM, $500 million = same number). | Simple find-replace misses variants. QC must normalize units to catch all instances. |
+
+## How It Works
+
+**Triggers when:** the user asks to review, check, QC, proof, or do a final pass on a deck, pitch, or client materials.
+
+<Note>
+  This is **read-and-report only** -- Claude does not edit the deck. Review the findings first, then request specific changes.
+</Note>
+
+### Step 1: Read the Deck
+
+Pull text from every slide with slide-level attribution. For each finding, Claude identifies which slide(s) are involved.
+
+### Step 2: Number Consistency
+
+Claude normalizes unit variants ($500M vs $500MM vs $500,000,000), categorizes values (revenue, EBITDA, multiples, margins), and flags when the same metric shows conflicting values on different slides.
+
+Also checks:
+- Calculations are correct (totals sum, percentages add up, growth rates match endpoints)
+- Unit style is consistent throughout (pick one of $M or $MM)
+- Time periods are aligned (FY vs LTM vs quarterly, explicitly labeled)
+
+### Step 3: Data-Narrative Alignment
+
+Maps claims to supporting data:
+- **Trend statements** ("declining margins") -- does the chart actually go that direction?
+- **Market position claims** ("#1 player") -- do revenue and share data support it?
+- **Plausibility** -- "#1 in a $100B market" with $200M revenue implies 0.2% share; that is not #1
+
+### Step 4: Language Polish
+
+Scans for anything that breaks the IB register:
+- Casual phrasing ("pretty good", "a lot of", "very significant")
+- Contractions (shouldn't, can't)
+- Exclamation points
+- Vague quantifiers without numbers ("significant growth")
+- Inconsistent terminology across slides
+
+### Step 5: Visual and Formatting QC
+
+- Missing chart source citations
+- Missing axis labels
+- Typography inconsistencies (font size, weight, color)
+- Number formatting drift (1,000 vs 1K)
+- Date format drift (Jan 2024 vs January 2024)
+- Missing footnotes or disclaimers
+
+### Output Format
+
+Findings are categorized by severity:
+
+| Severity | Description |
+|----------|-------------|
+| **Critical** | Number mismatches, factual errors, data contradicting narrative -- these block client delivery |
+| **Important** | Language issues, missing sources, terminology drift -- should fix before sending |
+| **Minor** | Font sizes, spacing, date formats -- polish |
+
+<Tip>
+  If no critical issues are found, Claude explicitly states "no number inconsistencies found" -- that is a finding, not an absence of one.
+</Tip>
+
+## How to Add to Your Local Context
+
+<Steps>
+  <Step title="Install the Plugin">
+    ```bash
+    claude plugin install financial-analysis@financial-services-plugins
+    ```
+  </Step>
+  <Step title="Add Firm Standards">
+    Edit `skills/ib-check-deck/SKILL.md`:
+
+    ```markdown
+    ## Firm-Specific QC Standards
+    - All decks must include standard disclaimer on the last slide
+    - Revenue figures always in USD millions, never billions
+    - Unit convention: "$M" (not "$MM" or "$ million")
+    - Date format: "January 2024" (not "Jan 2024" or "1/2024")
+    - Source citation format: "Source: [Provider], as of [Month DD, YYYY]"
+    ```
+  </Step>
+  <Step title="Add Required Disclaimers">
+    ```markdown
+    ## Required Disclaimers
+    - Fairness opinion decks: Include regulatory disclaimer on every slide
+    - M&A pitches: Include confidentiality notice on cover slide
+    - All client-facing decks: Include "Preliminary and Confidential" header
+    ```
+  </Step>
+</Steps>
+
+## Best Practices
+
+- **Check the executive summary first** -- This is the slide most likely to have outdated numbers because it gets written early and edited last.
+- **Verify chart source data** -- A chart label might say "$485M" but the actual bar in the chart might represent a different value because the source data was not updated.
+- **Watch for near-miss numbers** -- $485M and $486M might both be "revenue" but from different periods. This is harder to catch than $485M vs $500M.
+- **Check speaker notes** -- Some firms use speaker notes as talking points. If the notes reference outdated numbers, the presenter will quote wrong figures in the meeting.

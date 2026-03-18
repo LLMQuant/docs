@@ -1,0 +1,81 @@
+---
+title: "Portfolio Rebalance"
+description: "Analyze portfolio allocation drift and generate rebalancing trade recommendations across accounts, considering tax implications and wash sale rules"
+---
+
+## What is Portfolio Rebalancing?
+
+Portfolio rebalancing is the process of realigning the weightings of assets in a portfolio to maintain the target asset allocation defined in the client's Investment Policy Statement (IPS). When markets move, allocations drift -- if stocks rise 20% while bonds stay flat, a 60/40 portfolio becomes roughly 65/35. This drift changes the portfolio's risk profile without the client's knowledge or consent.
+
+Rebalancing forces the discipline of selling high and buying low. When stocks become overweight (because they have outperformed), rebalancing sells some of that appreciation and reinvests in the underweight asset class. Over long periods, this discipline has been shown to both control risk and modestly enhance returns.
+
+The complexity lies in **tax-aware implementation**. In tax-advantaged accounts (IRAs, Roth accounts, 401ks), rebalancing is free of tax consequences -- you can trade without triggering capital gains. In taxable accounts, every sale potentially triggers a taxable event. The best advisors rebalance across the household, using tax-advantaged accounts first and coordinating with tax-loss harvesting and cash flows (contributions, withdrawals, dividends) to minimize tax drag.
+
+## Why It Matters
+
+Without rebalancing, portfolios naturally become riskier over time during bull markets (as stocks grow to dominate the allocation) and more conservative during bear markets (as stocks shrink). This is exactly backward -- clients end up with the most risk at market peaks and the least risk at market bottoms. Rebalancing prevents this drift and ensures the portfolio consistently reflects the client's risk tolerance.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Target Allocation** | The ideal percentage split across asset classes, defined in the IPS based on the client's goals and risk tolerance |
+| **Drift** | The difference between current and target allocation, expressed in percentage points or dollars |
+| **Rebalancing Band** | The maximum allowable drift before rebalancing is triggered (typically +/- 3-5 percentage points) |
+| **Asset Location** | Placing assets in the most tax-efficient account type: bonds in IRAs (taxed at ordinary income rates on interest), growth stocks in Roth (tax-free growth), index funds in taxable (tax-efficient) |
+| **Wash Sale** | Buying a "substantially identical" security within 30 days of selling it at a loss, which disallows the loss for tax purposes |
+| **Tax Lot** | A specific purchase of shares with a specific cost basis and holding period; selling the right lots can minimize tax impact |
+
+## How It Works
+
+<Steps>
+  <Step title="Capture Current State">
+    For each account: account type (taxable, IRA, Roth, 401k), holdings with current market value, cost basis (for taxable accounts), and unrealized gains/losses per position.
+  </Step>
+  <Step title="Analyze Drift">
+    Compare current allocation to IPS targets by asset class. Flag positions exceeding the rebalancing band. Calculate dollar amounts over/under for each asset class.
+  </Step>
+  <Step title="Generate Tax-Aware Trade Recommendations">
+    Apply tax-aware rules: rebalance in tax-advantaged accounts first (no tax consequences), avoid selling positions with large short-term gains in taxable accounts, harvest losses where possible while rebalancing, watch for wash sale rules across all accounts, and consider directing new contributions to underweight asset classes instead of trading.
+  </Step>
+  <Step title="Review Asset Location">
+    Optimize which assets are held where: tax-deferred (IRA/401k) for bonds, REITs, and high-turnover funds; Roth for highest expected growth assets; taxable for tax-efficient equity (index funds, ETFs, munis).
+  </Step>
+  <Step title="Output Implementation Plan">
+    Trade list by account with estimated transaction costs and tax impact. Before/after allocation comparison. Net effect on drift.
+  </Step>
+</Steps>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install wealth-management@financial-services-plugins
+```
+
+Customize for your practice:
+
+```markdown
+## Rebalancing Policy
+- Rebalancing bands: +/- 5% for major asset classes, +/- 3% for sub-classes
+- Review frequency: Quarterly at minimum, or when drift exceeds bands
+- Threshold: Do not rebalance if drift-related trades are <$5,000
+
+## Tax-Aware Preferences
+- Prefer IRA trades over taxable trades
+- Avoid realizing short-term gains unless drift exceeds 2x band
+- Coordinate with year-end TLH review
+```
+
+Connect to your portfolio management system for automated drift monitoring and trade generation.
+
+## Best Practices
+
+<Warning>
+Wash sale rules apply across accounts -- coordinate trades across the entire household including retirement accounts and spouse accounts.
+</Warning>
+
+- Do not rebalance for rebalancing's sake -- small drift within bands is fine
+- Tax costs can outweigh rebalancing benefits in taxable accounts -- calculate the breakeven
+- Consider pending cash flows (contributions, withdrawals, RMDs) before trading
+- Check for client-specific restrictions (ESG, concentrated stock, lockups)
+- Document rationale for every trade for compliance records

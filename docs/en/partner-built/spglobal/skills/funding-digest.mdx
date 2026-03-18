@@ -1,0 +1,71 @@
+---
+title: "Funding Digest"
+description: "Generate professional one-page PowerPoint slides summarizing deal flow and funding rounds using S&P Capital IQ data"
+---
+
+## What is a Funding Digest?
+
+A funding digest is a periodic summary of recent investment rounds, acquisitions, and capital markets activity within a specific sector or set of companies. It distills a week's (or month's) worth of deal flow into a single, scannable format -- typically a one-page PowerPoint slide -- that helps investors and corporate strategy teams stay current on market activity without tracking every individual deal announcement.
+
+Funding digests are widely used in venture capital, growth equity, and corporate development. A VC firm tracking the data infrastructure space, for example, needs to know who raised money, at what valuation, led by which investors, and what trends are emerging. A corporate development team might track the same space to identify potential acquisition targets or competitive threats.
+
+## Why It Matters
+
+In fast-moving sectors, deal flow is a leading indicator of market dynamics. A surge in funding rounds signals investor confidence and potential future competition. Down rounds (funding at a lower valuation than the previous round) signal headwinds. New unicorns indicate emerging leaders. Understanding these patterns is essential for making informed investment and strategic decisions.
+
+The funding digest also solves a practical problem: there is too much deal flow for any person to track manually. By automating the data collection, filtering, and formatting, this skill produces an analyst-quality summary in minutes rather than hours.
+
+## Key Concepts
+
+| Term | Definition |
+|------|-----------|
+| **Funding Round** | An investment event where a company raises capital from investors, classified by stage (Seed, Series A, B, C, etc.) |
+| **Pre-Money Valuation** | The company's valuation before the new investment is added |
+| **Post-Money Valuation** | Pre-money valuation plus the amount raised in the current round |
+| **Down Round** | A funding round at a lower valuation than the previous round -- signals the company is worth less than previously thought |
+| **Unicorn** | A private company valued at $1 billion or more |
+| **Lead Investor** | The investor who leads the round, typically contributing the largest share and setting the terms |
+| **Deal Flow** | The aggregate stream of investment opportunities in a given sector or market |
+
+## How It Works
+
+<Steps>
+  <Step title="Establish Coverage">
+    Determine sectors, specific companies, and time period (default: last 7 days).
+  </Step>
+  <Step title="Build Company Universe">
+    Seed companies from domain knowledge, validate identifiers via S&P Global MCP, expand via competitor identification. Target 15-40 resolved companies per sector.
+  </Step>
+  <Step title="Pull Funding Rounds">
+    Query S&P Global for funding rounds in batches. Extract transaction IDs, dates, amounts, valuations, lead investors, and round types.
+  </Step>
+  <Step title="Identify Highlights and Trends">
+    Flag notable deals (rounds >= $100M, down rounds, new unicorns, valuation jumps). Distill 3-5 key takeaways.
+  </Step>
+  <Step title="Generate PPTX">
+    Create a single-slide PowerPoint with summary statistics (total raised, round count, average/largest deal), key takeaways with company logos, and a top deals table with links to Capital IQ.
+  </Step>
+  <Step title="QA">
+    Content QA via markdown conversion, visual QA via PDF rendering, link validation for Capital IQ URLs.
+  </Step>
+</Steps>
+
+## How to Add to Your Local Context
+
+```bash
+claude plugin install spglobal@financial-services-plugins
+```
+
+Customize by editing the skill to define your watched sectors and companies, minimum deal size thresholds, preferred slide layout and branding, and distribution cadence (weekly, bi-weekly, monthly).
+
+## Best Practices
+
+<Warning>
+S&P Global's identifier system has known failure modes. Always pre-validate ALL identifiers before querying funding data. Subsidiaries (e.g., DeepMind, GitHub) have no independent funding rounds.
+</Warning>
+
+- The slide should be readable printed in black and white -- company logos are the only full-color elements
+- Include Capital IQ deal links for every transaction so readers can drill into details
+- AI disclaimer is mandatory: "Analysis is AI-generated -- please confirm all outputs"
+- Batch identifier queries carefully (15-20 at a time) to avoid API issues
+- Down rounds should be highlighted in muted red; standout positive events in muted green

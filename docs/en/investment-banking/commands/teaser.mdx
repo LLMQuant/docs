@@ -1,0 +1,37 @@
+---
+title: "/teaser"
+description: "Draft an anonymous one-page blind teaser for a sell-side M&A process"
+---
+
+## What is a Blind Teaser?
+
+A **blind teaser** (or anonymous teaser) is a one-page document that describes a company for sale *without revealing its identity*. It is the first document distributed in a sell-side M&A process, sent to dozens or even hundreds of potential buyers to gauge initial interest. The name is "blind" because it uses a code name (e.g., "Project Atlas") instead of the company's real name, and describes the business in general enough terms that the identity cannot be determined.
+
+The purpose is simple: find out who is interested before sharing confidential information. Potential buyers who express interest after reading the teaser are then asked to sign an NDA, after which they receive the full CIM. This two-step process protects the seller's confidentiality -- if word leaked that a company was for sale before the process was ready, it could destabilize employees, customers, and the stock price (for public companies).
+
+<Tip>
+  A good teaser creates urgency and curiosity. It should make a buyer think: "I need to learn more about this company." Include enough financial detail to qualify serious buyers, but not so much that tire-kickers waste your time.
+</Tip>
+
+## Command Syntax
+
+```bash
+/teaser [company name]
+```
+
+If a company name is not provided, the command asks for company details to anonymize.
+
+## What It Produces
+
+A one-page anonymous company profile with a deal code name, sector descriptor, investment highlights, financial summary table, and transaction overview -- designed to gauge buyer interest before NDA execution.
+
+## How to Customize
+
+- To match your firm's teaser template, edit the `teaser` skill file
+- To change anonymization rules for specific industries, modify the anonymization checklist in the skill
+
+## Related
+
+- [teaser skill](/en/investment-banking/skills/teaser) -- the skill loaded by this command, including anonymization checklist
+- [/cim command](/en/investment-banking/commands/cim) -- the full CIM distributed after NDA execution
+- [/buyer-list command](/en/investment-banking/commands/buyer-list) -- the buyer universe the teaser is distributed to

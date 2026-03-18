@@ -1,0 +1,58 @@
+---
+title: "/dd-checklist"
+description: "Generate a comprehensive, sector-tailored due diligence checklist with status tracking"
+---
+
+## What is Due Diligence?
+
+Due diligence (DD) is the comprehensive investigation a PE firm conducts before acquiring a company. Think of it as a deep audit of every aspect of the business -- its finances, customers, legal standing, operations, people, technology, and environmental risks. The goal is to confirm (or challenge) the investment thesis, uncover hidden risks, and determine the right price to pay.
+
+DD typically runs 4-12 weeks and involves multiple workstreams operating in parallel. A well-organized checklist ensures nothing falls through the cracks, tracks what has been requested vs. received, and escalates red flags to the deal team.
+
+## Command
+
+```bash
+/dd-checklist [company name]
+```
+
+Loads the `dd-checklist` skill and generates a comprehensive, sector-tailored due diligence checklist with status tracking.
+
+<Tabs>
+  <Tab title="With company name">
+    ```bash
+    /dd-checklist Acme Industrial Services
+    ```
+  </Tab>
+  <Tab title="Without company name">
+    ```bash
+    /dd-checklist
+    ```
+    Claude will ask for the target company, sector, deal type, timeline, and key concerns.
+  </Tab>
+</Tabs>
+
+## What It Produces
+
+A full diligence workstream tracker covering:
+
+- **Financial DD** -- quality of earnings, working capital, debt, capex, tax, audit history
+- **Commercial DD** -- market size, competitive positioning, customer analysis, sales pipeline
+- **Legal DD** -- corporate structure, material contracts, litigation, IP, regulatory compliance
+- **Operational DD** -- management team, IT systems, supply chain, facilities, insurance
+- **HR / People DD** -- org chart, compensation, benefits, key employee risk, union agreements
+- **IT / Technology DD** -- tech stack, technical debt, cybersecurity, data privacy, scalability
+- **Environmental / ESG** -- environmental liabilities, regulatory compliance, ESG risks
+
+Each item tracks: workstream, priority (P0/P1/P2), status, owner, and notes. Status flows from Not Started to Requested to Received to In Review to Complete to Red Flag.
+
+<Note>
+Sector-specific items are added automatically. SaaS companies get ARR quality and SOC2 items; healthcare companies get regulatory approvals and payor mix analysis.
+</Note>
+
+## How to Customize
+
+Edit the `dd-checklist` skill to add your firm's standard DD items, adjust priority levels, or add custom workstreams.
+
+## Related Skill
+
+See the [DD Checklist skill](/en/private-equity/skills/dd-checklist) for full workstream details, the status tracking framework, and sector-specific additions.

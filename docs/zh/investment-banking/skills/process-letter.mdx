@@ -1,0 +1,89 @@
+---
+title: "流程函（Process Letter）技能"
+description: "Finance 101：并购拍卖机制详解——意向书、最终竞价与管理层会议流程函撰写"
+---
+
+# 流程函技能
+
+## 什么是流程函？
+
+流程函（Process Letter）是卖方并购拍卖中的"规则手册"。在一笔竞争性的并购交易中，可能有 10-20 个买家同时参与竞价。如何确保所有买家在同一个框架下竞争？如何设定清晰的截止日期和提交要求？如何维持竞争性张力（Competitive Tension）以推高价格？这些都是流程函需要解决的问题。
+
+并购拍卖通常分为两到三轮。**第一轮**是初步意向书（Indication of Interest, IOI）阶段——买家在阅读 CIM 后提交一个估值区间和初步的交易条件。**第二轮**是尽职调查（Due Diligence）和管理层会议（Management Presentation）阶段——入围的 3-5 个买家深入研究公司并与管理层面对面交流。**最终轮**是约束性报价（Final Bid / Definitive Bid）阶段——买家提交确定的报价、标注过的购买协议草案和融资承诺函。
+
+每个阶段都需要对应的流程函。流程函的专业度直接反映了卖方顾问的能力——清晰、有条理的流程函让买家感受到交易的严肃性和可信度。
+
+## 为什么重要
+
+- **投行团队**：流程函是交易执行的核心文件，设定了整个拍卖的节奏
+- **卖方客户**：通过流程函的条款（如截止日期、评估标准）间接影响最终出价
+- **买方**：流程函告知买方如何参与竞争、如何被评估，以及竞价的关键时间节点
+- **法务团队**：流程函中的承诺和条款需要法律审核
+
+## 核心概念
+
+| 中文术语 | 英文术语 | 含义 |
+|---------|---------|------|
+| 初步意向书 | IOI (Indication of Interest) | 第一轮非约束性报价 |
+| 最终竞价 | Final Bid / Definitive Bid | 最终轮的约束性报价 |
+| 管理层会议 | Management Presentation | 管理层向买家做的面对面展示 |
+| 竞争性张力 | Competitive Tension | 多个买家同时竞价带来的价格上升压力 |
+| 排他期 | Exclusivity Period | 授予一个买家独家谈判权的时间窗口 |
+| 购买协议 | SPA (Stock/Share Purchase Agreement) | 交易的法律合同 |
+| 融资承诺函 | Financing Commitment Letter | 银行出具的融资确认文件 |
+
+## 工作流程
+
+<Steps>
+  <Step title="确认函件类型">
+    - 初始流程函（随 Teaser/CIM 发出）
+    - 意向书（IOI）说明
+    - 最终竞价函（Final Bid Letter）
+    - 管理层会议邀请
+  </Step>
+  <Step title="意向书（IOI）说明内容">
+    1. 简介与流程概述
+    2. IOI 提交要求：估值区间、对价形式、融资来源、DD 需求、时间表
+    3. 提交说明：截止日期、格式、联系方式
+    4. 保密提示和联系方式
+  </Step>
+  <Step title="最终竞价函额外要求">
+    - 标注过的购买协议草案（Marked-Up SPA）
+    - 确定的融资承诺函
+    - 剩余尽职调查事项说明
+    - 排他期条款（Exclusivity Terms）
+    - 反垄断/监管分析（Antitrust Analysis）
+    - 评估标准说明
+  </Step>
+  <Step title="管理层会议邀请">
+    安排说明、与会人员、议程、会议规则
+  </Step>
+  <Step title="输出成果">
+    Word 文档，专业信函格式
+  </Step>
+</Steps>
+
+## 如何添加到本地环境
+
+```bash
+claude plugin install investment-banking@financial-services-plugins
+```
+
+自定义配置：
+
+```bash
+# 设置默认截止日期规则
+claude config set investment-banking.ioi-deadline "3 weeks"
+claude config set investment-banking.final-bid-deadline "4 weeks"
+```
+
+## 最佳实践
+
+<Tip>
+  - **清晰、专业、有条理**：流程函为整个交易定调
+  - **截止日期要合理**：IOI 通常给 2-3 周，最终竞价给 3-4 周
+  - **说明评估标准**：买家希望了解如何被评判（价格、确定性、速度、战略匹配度）
+  - **法务协调**：函件中的任何承诺或条款需要法律审核
+  - **客户确认**：发送前请客户审阅——他们可能希望调整语气或条款
+  - **追踪记录**：记录每封函件的发送对象和时间
+</Tip>

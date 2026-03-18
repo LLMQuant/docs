@@ -1,0 +1,60 @@
+---
+title: "投资委员会备忘录（IC Memo）技能"
+description: 为私募股权交易审批起草结构化投资委员会备忘录
+---
+
+# 投资委员会备忘录技能
+
+## 什么是投资委员会备忘录（IC Memo）？
+
+投资委员会备忘录（IC Memo，即Investment Committee Memorandum）是PE基金内部审批投资决策的核心文件。当投资团队完成尽职调查（Due Diligence）后，需要将所有发现、分析和建议浓缩为一份结构化的书面报告，提交给投资委员会（Investment Committee, IC）审批。IC通常由基金的高级合伙人（Senior Partners）组成，他们依据IC Memo的内容讨论并决定是否批准投资。
+
+一份优秀的IC Memo应当做到三点：第一，清晰呈现投资逻辑（Investment Thesis）——为什么这是一笔好交易；第二，诚实评估风险——可能出什么问题以及如何应对；第三，提供量化支撑——回报分析、敏感性测试和场景分析。IC Memo不是一份销售文档，而是一份帮助决策者做出知情判断的分析报告。
+
+IC Memo的标准结构包括执行摘要（Executive Summary）、公司概况、行业分析、财务分析、投资逻辑（Investment Thesis）、交易条款、回报分析、风险因素和投资建议。对于大型交易，IC Memo可能长达30-50页，附带详细的财务模型和附录。
+
+## 为什么重要
+
+IC Memo是PE基金投资纪律（Investment Discipline）的体现。它迫使投资团队将所有分析系统化、结构化，确保决策基于全面的事实和分析而非直觉。同时，IC Memo也是GP对LP（有限合伙人）受托责任（Fiduciary Duty）的记录——证明每项投资都经过了充分的尽调和审慎的讨论。
+
+## 核心概念
+
+| 术语 | 英文 | 说明 |
+|------|------|------|
+| 投资委员会 | Investment Committee (IC) | PE基金的最高投资决策机构 |
+| 投资逻辑 | Investment Thesis | 为什么这项投资能创造价值的核心论据 |
+| 来源与用途 | Sources & Uses | 交易资金从哪来（债务+股权）和用到哪（收购价格+费用） |
+| 盈利质量 | Quality of Earnings (QoE) | 第三方审计的EBITDA真实性验证 |
+| 敏感性分析 | Sensitivity Analysis | 改变关键假设后对回报的影响测试 |
+
+## 工作流程
+
+<Note>
+  **触发条件**：当用户提及"撰写IC备忘录"、"投资委员会备忘录"、"交易分析报告"、"准备IC材料"或"投资建议备忘录"时自动激活。
+</Note>
+
+### 第一步：收集输入信息
+从用户处收集或从会话中已有分析提取：公司概况、行业/市场背景、历史财务数据（3-5年）、管理团队评估、交易条款（价格、结构、融资）、尽调发现、价值创造计划（Value Creation Plan）/ 百日计划（100-Day Plan）、回报分析
+
+### 第二步：起草备忘录结构
+按标准章节起草：执行摘要（Executive Summary）、公司概况、行业与市场、财务分析、投资逻辑（Investment Thesis）、交易条款与结构、回报分析（含IRR/MOIC的三情景分析）、风险因素、投资建议
+
+### 第三步：输出格式
+默认为Word文档（.docx），财务数据使用表格呈现
+
+## 如何添加到本地环境
+
+```bash
+claude plugin install private-equity@financial-services-plugins
+```
+
+可通过 `/ic-memo` 命令触发。支持导入机构标准备忘录模板，系统将优先使用该模板格式。
+
+## 最佳实践
+
+<Warning>
+  IC Memo应客观平衡——需如实呈现看涨（Bull Case）和看空（Bear Case）双方观点。不要淡化风险，投委会成员最终都会发现问题，诚信至关重要。财务数据应前后一致——核查EBITDA改善桥（EBITDA Bridge）、来源用途（Sources & Uses）是否平衡、回报测算是否正确。
+</Warning>
+
+- 缺少交易条款或回报数据时，先询问而非自行假设
+- 如用户会话中已有筛选、尽调或回报分析的结果，系统将自动整合

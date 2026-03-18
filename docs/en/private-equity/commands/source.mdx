@@ -1,0 +1,55 @@
+---
+title: "/source"
+description: "Source deals — discover companies and draft founder outreach"
+---
+
+## What is Deal Sourcing?
+
+Deal sourcing is how PE firms find companies to invest in. While some deals arrive through investment banks (intermediated or "auction" processes), the most attractive opportunities often come from **proprietary sourcing** -- finding and approaching companies directly before they formally come to market. Firms that source their own deals typically pay lower prices and face less competition.
+
+Sourcing channels include intermediary relationships (investment banks, brokers), proprietary outreach to founders and CEOs, industry conferences, executive networks, and CRM-driven relationship tracking. The best PE firms treat sourcing as a systematic, repeatable process rather than ad-hoc networking.
+
+## Command
+
+```bash
+/source [sector or criteria, e.g. 'industrial services in Texas $10-50M']
+```
+
+Loads the `deal-sourcing` skill and runs a 3-step pipeline: discover target companies, check the CRM for existing relationships, and draft personalized founder outreach emails.
+
+<Tabs>
+  <Tab title="With criteria">
+    ```bash
+    /source industrial services in Texas $10-50M revenue
+    ```
+  </Tab>
+  <Tab title="With sector only">
+    ```bash
+    /source B2B SaaS in healthcare
+    ```
+  </Tab>
+  <Tab title="Without criteria">
+    ```bash
+    /source
+    ```
+    Claude will ask for sector, size, geography, and deal parameters.
+  </Tab>
+</Tabs>
+
+## What It Produces
+
+1. **Company shortlist** -- 5-8 target companies with name, description, estimated revenue, location, and founder details
+2. **CRM check** -- searches your email and Slack for prior correspondence, flags existing relationships or prior passes
+3. **Founder outreach drafts** -- personalized cold emails to founders/CEOs, 4-6 sentences, with a specific hook referencing each company
+
+<Warning>
+Claude will never send outreach emails without your explicit approval. All drafts are presented for review first.
+</Warning>
+
+## How to Customize
+
+Edit the `deal-sourcing` skill to adjust your firm's intro language, investment criteria defaults, and outreach email tone and style.
+
+## Related Skill
+
+See the [Deal Sourcing skill](/en/private-equity/skills/deal-sourcing) for the full pipeline, email guidelines, and example interactions.

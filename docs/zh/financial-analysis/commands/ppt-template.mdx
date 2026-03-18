@@ -1,0 +1,84 @@
+---
+title: "PPT 模板命令"
+description: "从 PowerPoint 模板文件创建可复用的模板技能 —— 让 Claude 学习你的品牌规范"
+---
+
+# `/ppt-template` —— PPT 模板创建
+
+在金融行业，演示文稿的品牌一致性至关重要。每家投行、PE 基金和资管公司都有自己的 PowerPoint 模板 —— 特定的字体、颜色、布局和 Logo 位置。这个命令让 Claude 分析你的 PowerPoint 模板，生成一个可复用的 Skill，此后 Claude 创建的每一份演示文稿都会自动使用你公司的品牌规范。
+
+## 命令语法
+
+```
+/ppt-template [.pptx 或 .potx 文件路径]
+```
+
+**示例：**
+
+```bash
+/ppt-template ./templates/FirmName_Pitch_Template.pptx
+/ppt-template ./templates/Board_Materials_v2.potx
+/ppt-template
+```
+
+如果未提供文件路径，Claude 会要求你提供模板文件。
+
+<Tip>
+  这是每个模板只需运行一次的设置操作。运行后，Claude 之后创建的所有使用该模板的演示文稿都会自动匹配你的品牌规范 —— 无需手动调整格式。
+</Tip>
+
+## 工作流程
+
+<Steps>
+  <Step title="提供模板文件">
+    提供 `.pptx` 或 `.potx` 模板文件路径。模板应包含你希望使用的幻灯片布局和品牌元素。
+  </Step>
+  <Step title="Claude 分析模板">
+    Claude 提取以下信息：
+    - 幻灯片尺寸（宽 x 高，单位英寸）
+    - 可用布局（名称和索引号）
+    - 每个布局的占位符位置（精确的 x、y、宽度、高度坐标）
+    - 内容区域边界（自定义内容可以放置的安全区域）
+    - 标题、副标题、正文和页脚占位符的位置
+  </Step>
+  <Step title="收集额外信息">
+    Claude 会询问：
+    - 公司/模板名称（用于命名 Skill）
+    - 主要用途（Pitch Deck、董事会材料、客户演示等）
+  </Step>
+  <Step title="生成 Skill 结构">
+    创建一个新的 Skill 目录：
+
+    ```
+    [公司名]-ppt-template/
+    ├── SKILL.md          # 包含精确坐标的完整说明
+    └── assets/
+        └── template.pptx # 你的模板文件
+    ```
+  </Step>
+  <Step title="用示例演示文稿验证">
+    Claude 生成一份示例演示文稿，确认 Skill 在打包前正常工作。
+  </Step>
+  <Step title="交付打包的 Skill">
+    Skill 就绪，可以在任何需要使用你公司模板创建演示文稿的会话中使用。
+  </Step>
+</Steps>
+
+## 生成的 Skill 包含什么
+
+生成的 `SKILL.md` 包含：
+
+- **模板元数据** —— 尺寸、布局数量
+- **布局索引表** —— 哪个布局用于封面、内容页、双栏布局等
+- **占位符映射** —— 每个布局中每个占位符的精确 `idx`、类型和 `(x, y)` 位置
+- **内容区域边界** —— 自定义内容的安全区域
+- **Python 代码示例** —— 可直接使用的封面、内容页和自定义内容创建代码
+
+<Note>
+  此命令创建的是 Skill（技能），不是演示文稿。如果你想使用已有的模板 Skill 创建演示文稿，直接用自然语言描述你需要的内容 —— Claude 会自动使用对应的模板 Skill。
+</Note>
+
+## 相关内容
+
+- [PPT 模板创建器技能](/zh/financial-analysis/skills/ppt-template-creator) —— 模板分析和 Skill 生成的完整技术细节
+- [投行演示文稿质检技能](/zh/financial-analysis/skills/ib-check-deck) —— 创建演示文稿后进行质检
