@@ -1,85 +1,92 @@
-# Finance Context 开源金融知识与AI工作流百科
+# Finance Context | 开源金融知识与AI工作流百科
 
-## 👏 欢迎访问 Finance Context [https://financecontext.com/](https://financecontext.com/)
+## 👏 Welcome to Finance Context [https://financecontext.com/](https://financecontext.com/)
 
 > [!NOTE]
+> This project is under active development. Contributions are welcome!
+>
 > 本项目正在持续开发中，欢迎大家参与贡献。
-
-我们致力于金融知识的**开源**与**汉化**，将华尔街投行、PE、买方研究的核心工作流以 Finance 101 教育形式呈现，并结合 AI 插件生态，帮助从业者和学习者掌握金融分析的核心技能。
 
 We are committed to the open-sourcing and localization of financial services knowledge, presenting core Wall Street workflows (investment banking, private equity, equity research, wealth management) as Finance 101 educational guides, combined with AI plugin tooling to help practitioners and learners master financial analysis.
 
+我们致力于金融知识的**开源**与**汉化**，将华尔街投行、PE、买方研究的核心工作流以 Finance 101 教育形式呈现，并结合 AI 插件生态，帮助从业者和学习者掌握金融分析的核心技能。
+
+This project is supported by the [LLMQuant](https://llmquant.com/) community and is a sister project of [Quant Wiki](https://quant-wiki.com/).
+
 本项目由 [LLMQuant](https://llmquant.com/) 社区支持，是 [Quant Wiki](https://quant-wiki.com/) 的姊妹项目。
 
-## **Content**
+## Content
+
+Finance Context covers five core domains in financial services plus partner plugins, providing 230+ pages of bilingual (English & Chinese) Finance 101 educational content:
 
 Finance Context 涵盖金融服务行业五大核心领域 + 合作伙伴插件，提供中英双语 230+ 页 Finance 101 教育内容：
 
-| 模块 | 命令数 | 技能数 | 内容概要 |
+| Module 模块 | Commands 命令 | Skills 技能 | Topics 内容概要 |
 |------|:---:|:---:|------|
-| **金融分析 Financial Analysis** | 8 | 10 | DCF（折现现金流）、Comps（可比公司分析）、LBO（杠杆收购）、三表模型、竞争分析 |
-| **股票研究 Equity Research** | 9 | 9 | 财报分析、启动覆盖、投资论点追踪、晨报、催化剂日历 |
-| **投资银行 Investment Banking** | 7 | 9 | CIM（保密信息备忘录）、并购模型、买方名单、路演材料 |
-| **私募股权 Private Equity** | 10 | 10 | 交易筛选、尽职调查、IC备忘录、回报分析、价值创造计划 |
-| **财富管理 Wealth Management** | 6 | 6 | 客户审阅、财务规划、投资组合再平衡、税损收割 |
-| **LSEG 合作伙伴** | 8 | 8 | 债券相对价值、外汇套利、互换曲线、期权波动率、宏观利率 |
-| **S&P Global 合作伙伴** | — | 3 | 公司简报（Tear Sheet）、融资摘要、业绩预览 |
+| **Financial Analysis 金融分析** | 8 | 10 | DCF, Comps, LBO, 3-Statement Models, Competitive Analysis |
+| **Equity Research 股票研究** | 9 | 9 | Earnings Analysis, Initiating Coverage, Thesis Tracking, Morning Notes, Catalyst Calendar |
+| **Investment Banking 投资银行** | 7 | 9 | CIM, Merger Models, Buyer Lists, Pitch Decks, Deal Tracking |
+| **Private Equity 私募股权** | 10 | 10 | Deal Screening, Due Diligence, IC Memos, Returns Analysis, Value Creation |
+| **Wealth Management 财富管理** | 6 | 6 | Client Reviews, Financial Planning, Portfolio Rebalancing, Tax-Loss Harvesting |
+| **LSEG Partner** | 8 | 8 | Bond Relative Value, FX Carry, Swap Curves, Option Volatility, Macro Rates |
+| **S&P Global Partner** | — | 3 | Tear Sheets, Funding Digests, Earnings Previews |
 
-**每一页都包含：**
-- 🎓 **"什么是[概念]？"** — Finance 101 从零讲起
-- 💼 **"为什么重要"** — 真实职场场景，谁在用、怎么用
-- 📖 **"核心概念"** — 关键术语表（中英对照）
-- ⚙️ **"工作流程"** — 分步教学，解释每一步的 Why
-- 🔧 **"如何添加到本地环境"** — 插件安装、数据源配置、代码示例
-- ✅ **"最佳实践"** — 来自实战的经验总结
+**Every page includes | 每一页都包含：**
+
+- 🎓 **"What is [Concept]?"** — Finance 101 explanation from first principles | Finance 101 从零讲起
+- 💼 **"Why It Matters"** — Real-world context: who uses it, at which firms, in what situations | 真实职场场景
+- 📖 **"Key Concepts"** — Glossary of essential terms (bilingual) | 关键术语表（中英对照）
+- ⚙️ **"How It Works"** — Step-by-step workflow with educational commentary | 分步教学
+- 🔧 **"How to Add to Your Local Context"** — Plugin installation, data source config, code examples | 插件安装与配置
+- ✅ **"Best Practices"** — Tips from real-world usage | 来自实战的经验总结
 
 ## Contributing
 
-我们非常欢迎大家为 Finance Context 贡献内容！
+We welcome contributions to Finance Context! | 我们非常欢迎大家为 Finance Context 贡献内容！
 
-### 如何贡献
+### How to Contribute | 如何贡献
 
-1. **Fork 本仓库** 并克隆到本地
-2. **选择你想贡献的内容**：
-   - 📝 改进现有页面的教育内容（修正错误、增加示例、补充细节）
-   - 🌐 改进中文翻译质量（确保专业术语准确、表达自然）
-   - 📚 添加新的金融概念讲解
-   - 🔧 添加新的工作流或技能
-   - 🐛 修复网站显示问题
-3. **创建分支并提交 PR**
+1. **Fork this repository** and clone it locally | Fork 本仓库并克隆到本地
+2. **Choose what to contribute | 选择你想贡献的内容**：
+   - 📝 Improve existing educational content (fix errors, add examples, expand details) | 改进现有页面
+   - 🌐 Improve Chinese content quality (ensure accurate terminology, natural expression) | 改进中文内容质量
+   - 📚 Add new financial concept explanations | 添加新的金融概念讲解
+   - 🔧 Add new workflows or skills | 添加新的工作流或技能
+   - 🐛 Fix website display issues | 修复网站显示问题
+3. **Create a branch and submit a PR** | 创建分支并提交 PR
 
-### 内容规范
+### Content Guidelines | 内容规范
 
-**英文页面（`docs/en/`）：**
-- 每个技能页面必须包含：What is it? / Why It Matters / Key Concepts / How It Works / How to Add to Your Local Context / Best Practices
-- 使用 Mintlify MDX 组件：`<Note>`, `<Warning>`, `<Tip>`, `<Steps>`, `<CardGroup>`, `<Card>`, `<Accordion>`
+**English pages (`docs/en/`):**
+- Every skill page must include: What is it? / Why It Matters / Key Concepts / How It Works / How to Add to Your Local Context / Best Practices
+- Use Mintlify MDX components: `<Note>`, `<Warning>`, `<Tip>`, `<Steps>`, `<CardGroup>`, `<Card>`, `<Accordion>`
 
-**中文页面（`docs/zh/`）：**
-- 写原创中文教育内容，不要直接翻译英文版
-- 金融术语必须附带英文：例如 DCF（折现现金流）、IRR（内部收益率）、WACC（加权平均资本成本）
-- 可以加入中国市场特有的例子（A股、Wind/Choice 数据源、人民币计价）
+**Chinese pages (`docs/zh/`):**
+- Write original Chinese educational content — do not directly translate the English version | 写原创中文教育内容，不要直接翻译英文版
+- Financial terms must include English in parentheses, e.g., DCF（折现现金流）, IRR（内部收益率）, WACC（加权平均资本成本） | 金融术语必须附带英文
+- Include China-market examples where relevant (A-shares, Wind/Choice data sources, RMB) | 可加入中国市场特有的例子
 
-**文件格式：**
+**File format | 文件格式：**
 ```yaml
 ---
-title: "页面标题"
-description: "一行描述"
+title: "Page Title"
+description: "One-line description"
 ---
 ```
 
-### 目录结构
+### Directory Structure | 目录结构
 
 ```
 docs/
-├── mint.json              # Mintlify 配置文件
-├── logo/                  # Logo 文件
-├── en/                    # 英文内容
+├── mint.json              # Mintlify configuration
+├── logo/                  # Logo files
+├── en/                    # English content
 │   ├── introduction.mdx
 │   ├── getting-started.mdx
 │   ├── financial-analysis/
 │   │   ├── overview.mdx
-│   │   ├── commands/      # 命令页面（简短）
-│   │   └── skills/        # 技能页面（详细教育内容）
+│   │   ├── commands/      # Command pages (concise)
+│   │   └── skills/        # Skill pages (detailed educational content)
 │   ├── equity-research/
 │   ├── investment-banking/
 │   ├── private-equity/
@@ -87,12 +94,14 @@ docs/
 │   └── partner-built/
 │       ├── lseg/
 │       └── spglobal/
-└── zh/                    # 中文内容（镜像英文结构）
+└── zh/                    # Chinese content (mirrors English structure)
     ├── introduction.mdx
     └── ...
 ```
 
-## Local Deploy
+## Local Deploy | 本地部署
+
+Clone the repository and enter the project directory:
 
 首先拉取代码，然后进入项目目录。
 
@@ -101,11 +110,15 @@ git clone https://github.com/LLMQuant/finance-context.git
 cd finance-context
 ```
 
+Install the Mintlify CLI (requires Node.js >= 20):
+
 安装 Mintlify CLI（需要 Node.js >= 20）：
 
 ```bash
 npm install -g mintlify
 ```
+
+Start the local preview:
 
 本地预览：
 
@@ -114,38 +127,43 @@ cd docs
 mintlify dev
 ```
 
+Open `http://localhost:3000` in your browser to preview the site.
+
 浏览器打开 `http://localhost:3000` 即可预览。
 
 ## LICENSE
 
+**Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**
+
 **署名-非商业性使用-相同方式共享 4.0 国际 (CC BY-NC-SA 4.0)**
 
-考虑到金融知识的独特性和保护贡献者的权益，我们使用的[许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-Hans)概要 (但不是替代) 。 [免责声明](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh#).
+Given the unique nature of financial knowledge and to protect contributor rights, we use the [CC BY-NC-SA 4.0 license](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
 
-**您可以自由地：**
+考虑到金融知识的独特性和保护贡献者的权益，我们使用 [CC BY-NC-SA 4.0 许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-Hans)。
 
-- **共享** — 在任何媒介以任何形式复制、发行本作品
-- **演绎** — 修改、转换或以本作品为基础进行创作
+**You are free to | 您可以自由地：**
 
-只要你遵守许可协议条款，许可人就无法收回你的这些权利。
+- **Share** — copy and redistribute the material in any medium or format | 共享 — 在任何媒介以任何形式复制、发行本作品
+- **Adapt** — remix, transform, and build upon the material | 演绎 — 修改、转换或以本作品为基础进行创作
 
-**惟须遵守下列条件：**
+**Under the following terms | 惟须遵守下列条件：**
 
-- **署名** — 您必须给出[适当的署名](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh#)，提供指向本许可协议的链接，同时[标明是否（对原始作品）作了修改](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh#)。您可以用任何合理的方式来署名，但是不得以任何方式暗示许可人为您或您的使用背书。
-- **非商业性使用** — 您不得将本作品用于[商业目的](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh#)。
-- **相同方式共享** — 如果您再混合、转换或者基于本作品进行创作，您必须基于[与原先许可协议相同的许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh#) 分发您贡献的作品。
-- **没有附加限制** — 您不得适用法律术语或者 [技术措施](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh#) 从而限制其他人做许可协议允许的事情。
+- **Attribution** — You must give appropriate credit, provide a link to the license, and indicate if changes were made. | 署名 — 您必须给出适当的署名，提供指向本许可协议的链接，同时标明是否作了修改。
+- **NonCommercial** — You may not use the material for commercial purposes. | 非商业性使用 — 您不得将本作品用于商业目的。
+- **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license. | 相同方式共享 — 如果您再混合、转换或者基于本作品进行创作，您必须基于与原先许可协议相同的许可协议分发您贡献的作品。
+- **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits. | 没有附加限制。
 
-### 声明：
+## A Special Thanks | 特别感谢
 
-- 您不必因为公共领域的作品要素而遵守许可协议，或者您的使用被可适用的 [例外或限制](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh#)所允许。
-- 不提供担保。许可协议可能不会给与您意图使用的所必须的所有许可。例如，其他权利比如[形象权、隐私权或人格权](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh#)可能限制您如何使用作品。
-
-## A Special Thanks
+Finance Context was inspired by the [Anthropic Financial Services Plugins](https://github.com/anthropics/financial-services-plugins). The original plugins provided excellent financial workflow skill and command definitions. We transformed them into Finance 101 educational content with bilingual (English & Chinese) versions, making financial knowledge more open, accessible, and actionable.
 
 Finance Context 的建立深受 [Anthropic Financial Services Plugins](https://github.com/anthropics/financial-services-plugins) 的启发。原始插件提供了优秀的金融工作流技能和命令定义，我们在此基础上将其转化为 Finance 101 教育内容，并提供中英双语版本，使金融知识更加开放、易懂、可用。
 
+Finance Context is a project of the [LLMQuant](https://llmquant.com/) community, alongside [Quant Wiki](https://quant-wiki.com/), dedicated to open-sourcing quantitative finance and AI knowledge.
+
 Finance Context 是 [LLMQuant](https://llmquant.com/) 社区的项目之一，与 [Quant Wiki](https://quant-wiki.com/) 共同致力于量化金融与 AI 知识的开源与普及。
+
+A heartfelt thanks to the Anthropic team, the original plugin contributors, and all members of the LLMQuant community!
 
 在此，我们向 Anthropic 团队、原始插件贡献者以及 LLMQuant 社区的所有成员表示衷心的感谢！
 
