@@ -77,7 +77,6 @@ description: "One-line description"
 ### Directory Structure | 目录结构
 
 ```
-docs/
 ├── mint.json              # Mintlify configuration
 ├── logo/                  # Logo files
 ├── en/                    # English content
@@ -123,7 +122,6 @@ Start the local preview:
 本地预览：
 
 ```bash
-cd docs
 mintlify dev
 ```
 
